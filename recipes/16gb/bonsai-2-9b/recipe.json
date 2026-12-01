@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/bonsai-2-9b",
+  "tier": "16gb",
+  "title": "Ternary-Bonsai-2-9B (`Q2_0` \u00b7 256K)",
+  "badge": "\ud83d\udcda Ultra-Small 256K Long-Context Option",
+  "model_family": "Prism ML Ternary-Bonsai-2-9B (Native Ternary 9B)",
+  "served_alias": "Bonsai-2-9B",
+  "quantization": "Ternary Q2_0 + q8_0 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600+",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 2.8,
+  "peak_rss_gib": 6.99,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro",
+  "chip_notes": "Runs on **M1\u2013M5**. Note: we tested 27B Bonsai variants too, which scored poorly on coding (`1/5`), so stick to [`Groot-19B-A3B`](../groot-19b-a3b/README.md) if coding accuracy is your priority.",
+  "weights": [
+    {
+      "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "revision": "5b2abb02362efbed46bbe204014b02837778b2c2",
+      "files": [
+        "Ternary-Bonsai-2-9B-Q2_0.gguf"
+      ],
+      "local_subdir": "bonsai-2-9b"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "presence_penalty": 1.0
+  },
+  "metrics": {
+    "gates_passed": "6/6",
+    "decode_tps": 26.9,
+    "prefill_tps": 60,
+    "peak_rss_gib": 6.99,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "6-Gate Qualified (Track B not run)",
+    "track_b_score": null,
+    "track_b_raw": null,
+    "track_b_notes": "Passed all 6 qualification gates including 256K long-context recall."
+  }
+}

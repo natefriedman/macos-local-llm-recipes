@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "128gb/cortheon-test-time-scaling",
+  "tier": "128gb",
+  "title": "Cortheon Test-Time Compute Scaling (ReasonForge v5, CodeForge v8 & SpecVerify)",
+  "badge": "🧪 30/30 AIME 2025 · 26/32 LiveCodeBench v6 Hard · 29/30 SpecVerify",
+  "model_family": "Qwen3.8-Flash-Next oQ4e + Inkling-2-Mini EXL3 + ashhart/Cortheon@8b06d65",
+  "served_alias": "Qwen3.8-Flash-Next-oQ4e-mtp + Inkling-2-Mini-EXL3",
+  "quantization": "4-bit oQ4e (verifier) + 2.49 bpw EXL3 (drafter)",
+  "engine": "oMLX + TensorFold + Cortheon",
+  "engine_version": "oMLX 0.8.0 (c=4) + TensorFold 1.3.7 (c=8) + Cortheon@8b06d65",
+  "context_tokens": 131072,
+  "slots": 4,
+  "vision": false,
+  "download_gib": 109.8,
+  "peak_rss_gib": 89.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Physically measured on 128 GB M5 Max (standalone Inkling EXL3 25/30 AIME also fits 24 GB+ Macs)",
+  "chip_notes": "Dual-server SpecVerify uses ~89 GiB combined inside 128 GB unified memory (~11 MiB pageouts). Set a8_prefill_enabled=false on non-M5 Macs.",
+  "weights": [
+    {
+      "repo": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp",
+      "revision": "b1fed839da5132038abb0e09ebf626064b7f8e21",
+      "files": null,
+      "local_subdir": "Qwen3.8-Flash-Next-oQ4e-mtp"
+    },
+    {
+      "repo": "grant-ai/Inkling-2-Mini-EXL3",
+      "revision": "4817f55213852ac0d34f18c6d289dec8ddef07d2",
+      "files": null,
+      "local_subdir": "Inkling-2-Mini-EXL3"
+    }
+  ],
+  "sampling": {
+    "thinking_budget": 1500,
+    "notes": "oMLX c=4 verifier uses TB=1500 for fast multi-branch ReasonForge/CodeForge turns."
+  },
+  "metrics": {
+    "aime25_flash_next": "30/30 (100.0%, +16/-0 vs 14/30 vanilla)",
+    "aime25_specverify": "29/30 (96.7%, 14/14 drafter precision, 9.13s accept wall)",
+    "aime25_inkling_exl3": "25/30 (83.3%, +16/-0 vs 9/30 vanilla, 61.7s avg, 0 swapouts)",
+    "livecodebench_v6_hard": "26/32 (81.25%, +7/-0 vs 19/32 vanilla, 132.1s avg)",
+    "bigcodebench_hard": "9/30 (30.0%, +2/-0 vs 7/30 vanilla)",
+    "decode_tps": 124.5,
+    "prefill_tps": 2625,
+    "swap_growth_mib": 11.0,
+    "gates_passed": "Cortheon doctor 4/4 + 6/6 underlying servers"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "24gb/welp-35b-a3b",
+  "tier": "24gb",
+  "title": "Welp-35B-A3B (`GGUF` \u00b7 256K)",
+  "badge": "\ud83e\udde9 Fast 12 GiB 35B MoE",
+  "model_family": "Quaedra Welp-35B-A3B (35B total, 3B active MoE)",
+  "served_alias": "Welp-35B-A3B-GGUF",
+  "quantization": "Official GGUF + f16 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600+",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 12.0,
+  "peak_rss_gib": 15.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 24 GB+ Macs",
+  "chip_notes": "Runs identically on **M1\u2013M5** Macs.",
+  "weights": [
+    {
+      "repo": "quaedra/Welp-35B-A3B-GGUF",
+      "revision": "3e4a3adbda8df07d2889978170d9955c2e59fb7a",
+      "files": [
+        "Welp-35B-A3B.gguf"
+      ],
+      "local_subdir": "welp-35b-a3b"
+    }
+  ],
+  "sampling": {
+    "reasoning_budget": 3072
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 118.4,
+    "prefill_tps": 832,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed (0.0 MiB swap)",
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 78.1,
+    "track_b_raw": "18/24",
+    "track_b_notes": "RB=3072: 62.5% Coding, 66.7% Math, 83.3% Tools, 100% 64K-110K LC, 0 truncations."
+  }
+}

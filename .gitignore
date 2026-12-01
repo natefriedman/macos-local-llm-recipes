@@ -1,0 +1,32 @@
+# Local model weights and caches (never commit weights)
+models/
+models.nosync/
+*.gguf
+*.safetensors
+*.bin
+*.pt
+*.onnx
+.cache/
+.omlx/
+
+# Benchmark outputs and runtime state (keep curated benchmarks/results/*.json tracked)
+/results/
+state/
+logs/
+*.log
+
+# Python & virtual environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# macOS metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+._*

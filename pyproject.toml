@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "macos-llm-bench"
+version = "0.1.0"
+description = "Standalone macOS local LLM benchmark, readiness, intelligence, and stress-testing suite for Apple Silicon."
+readme = "benchmarks/README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+metal = ["mlx>=0.20"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+macos-llm-bench = "macos_llm_bench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["benchmarks"]
+include = ["macos_llm_bench*"]
+
+[tool.pytest.ini_options]
+testpaths = ["benchmarks/tests"]

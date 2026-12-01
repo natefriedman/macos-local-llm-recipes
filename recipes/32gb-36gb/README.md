@@ -1,0 +1,35 @@
+# 32 GB – 36 GB Mac Recipes (Apple Silicon M1–M5)
+
+**Default macOS Metal GPU Budget:** `~21.3–24 GiB` (32 GB Mac) · `~27 GiB` (36 GB Mac) (`iogpu.wired_limit_mb=0`, **zero `sudo` tweaks**)  
+**Provenance Note:** Recipes in this folder were **physically measured on a 128 GB Apple M5 Max** (`524.6 GB/s` bandwidth) and sized (`15–20 GiB` weights) to fit 32–36 GB Macs. **You can also run every recipe in [`16gb/`](../16gb/README.md) and [`24gb/`](../24gb/README.md) with massive headroom!**
+
+> **32 GB vs. 36 GB tip:** On a **32 GB** Mac running 18–20 GiB models (`Ornith-35B`, `LFM2.5 6-bit`), use `128K` context or `q8_0` / 4-bit `TurboQuant` KV if you multitask heavily. On a **36 GB** Mac, full `256K` uncompressed `f16` KV fits easily.
+
+---
+
+## Pick Your 32–36 GB Model in 30 Seconds
+
+| If You Want... | Pick This Recipe | Setup | M5 Max Measured Speed | Frontier Intelligence (Track B v2) | Chip Note |
+| :--- | :--- | :---: | :--- | :---: | :--- |
+| 🏆 **Highest Intelligence in 32 GB (4-bit + Vision)** | **[Inkling-2-Mini 4-bit (`oMLX` / `mlx-serve`)](inkling-2-mini-4bit/README.md)** | 🟡 Moderate | `103–106 tok/s` (`oMLX`) · `130.7` (`mlx-serve`) | **`92.7`** (`22/24`, `oMLX TB=3072`) | Set `a8_prefill_enabled: false` on M1–M4 |
+| 🚀 **All-Time Fastest Speed King (~215 words/sec!)** | **[Nemotron-3.5-Lightning-30B (`4-bit + MTP`)](nemotron-3.5-lightning-30b/README.md)** | 🔴 Advanced (`TensorFold`) | **`288.9 tok/s`** Lab · `281.7 @64K` | `74.0` (`17/24`, `TB=3072`) | Best on M5; scales by bandwidth on M1–M4 |
+| 🥇 **Fastest Easy-Setup 35B MoE (`#1 Global`)** | **[Ornith-1.5-35B-A3B (`Q4_K_M + MTP`)](ornith-1.5-35b-a3b-q4km/README.md)** | 🟢 Easy (`llama.cpp`) | **`141.3 tok/s`** Lab · `161.4` short | **`86.5`** (`20/24`, `RB=3072`) | Works on **M1–M5** (`q8_0` KV recommended on 32 GB) |
+| 🧠 **Deep Math/Logic 27B (`100%` Math/Tools/LC)** | **[Qwen3.8-27B-Pi (`Q4_K_M`)](qwen3.8-27b-pi/README.md)** | 🟢 Easy (`llama.cpp`) | `28.2 tok/s` dec / `265` pref | **`90.6`** (`21/24`, `RB=2048`) | Works on **M1–M5** |
+| ✨ **Fastest Dense 27B (`#1 Global`)** | **[Swift-1.5-Qwen3.8-27B (`oQ4e + MTP`)](swift-1.5-qwen3.8-27b/README.md)** | 🟡 Moderate (`oMLX 0.8.4`) | **`64.4 tok/s`** Lab / `758` pref | **`86.5`** (`20/24`, `TB=3072`) | Strictly beats base `Qwen3.8-27B`; set `A8=false` on M1–M4 |
+| 🖼️ **Best 4-Bit Multimodal Gemma** | **[Gemma 4 26B-A4B (`QAT4 + VLM MTP`)](gemma-4-26b-a4b-qat4/README.md)** | 🟡 Moderate (`oMLX 0.8.4`) | `83.2 tok/s` Lab / `1,446` pref | `80.2` (`19/24`, `TB=3072`) | Vision + thinking budgets work cleanly on `oMLX 0.8.4` |
+| ⚡ **Fastest Cold Prefill (`5,265 tok/s`!)** | **[LFM2.5-24B-A2B (`MLX 6-bit`)](lfm2.5-24b-a2b-6bit/README.md)** | 🟡 Moderate (`mlx-serve`) | **`161.1 tok/s`** Lab / **`5,265`** true pref | `68.8` (`17/24`) | Great for huge-document ingestion & quick answers |
+
+---
+
+## Complete 32–36 GB Roster (All 8 Passed 6/6 Qualification on M5 Max)
+
+| Recipe | Engine | Quant | Context | Download Size | Lab Decode / Prefill | Track B v2 (24 tasks) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: |
+| **[nemotron-3.5-lightning-30b](nemotron-3.5-lightning-30b/README.md)** ★ | `TensorFold 1.3.7` | `MLX 4-bit + MTP` | `256K` | `17.0 GiB` | **`288.9`** / `2,213` | `74.0` (`17/24`, `TB=3072`) |
+| **[inkling-2-mini-4bit](inkling-2-mini-4bit/README.md)** ★ | `oMLX 0.8.4` / `mlx-serve` | `oQ4e MTP` / `4-bit + DFlash2` | `256K` | `16.0 GiB` | `103.2` / `104.7` (`116.8 @64K`) | **`92.7`** (`22/24`, `oMLX TB=3072`) |
+| **[ornith-1.5-35b-a3b-q4km](ornith-1.5-35b-a3b-q4km/README.md)** ★ | `llama.cpp b12600` | `Q4_K_M` + `draft-mtp` | `256K` | `20.0 GiB` | **`141.3`** / `761` (`98.9 @64K`) | **`86.5`** (`20/24`, `RB=3072`) |
+| **[swift-1.5-qwen3.8-27b](swift-1.5-qwen3.8-27b/README.md)** ★ | `oMLX 0.8.4` | `oQ4e-mtp` (`A8` / `A16`) | `128K` | `16.0 GiB` | **`64.4`** / `758` (`61.5` A16) | **`86.5`** (`20/24`, `TB=3072`) |
+| **[qwen3.8-27b-pi](qwen3.8-27b-pi/README.md)** ★ | `llama.cpp b12600` | `Q4_K_M` (`f16` KV) | `256K` | `15.4 GiB` | `28.2` / `265` | **`90.6`** (`21/24`, `RB=2048`) |
+| **[gemma-4-26b-a4b-qat4](gemma-4-26b-a4b-qat4/README.md)** | `oMLX 0.8.4` | `QAT-MLX-4bit` + `VLM MTP` | `256K` | `15.8 GiB` | `83.2` / `1,446` | `80.2` (`19/24`, `TB=3072`) |
+| **[qwen3.8-27b](qwen3.8-27b/README.md)** | `oMLX 0.8.0` | `oQ4e-mtp` (`A8` / `A16`) | `256K` | `16.0 GiB` | `72.9` (`54.2` A16) / `486` | `83.3` (`19/24`, `TB=3072`) |
+| **[lfm2.5-24b-a2b-6bit](lfm2.5-24b-a2b-6bit/README.md)** | `mlx-serve 26.11.4` | `MLX 6-bit` | `128K` | `18.0 GiB` | **`161.1`** / `3,910` (`5,265` true) | `68.8` (`17/24`) |

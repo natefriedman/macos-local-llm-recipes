@@ -1,0 +1,34 @@
+# Credits & Acknowledgments
+
+This repository contains our own independent macOS recipes, empirical test results, tuning studies, and standalone benchmark harnesses. None of these results would exist without the extraordinary open-source inference engines, qualification standards, and open-weight models built by the community below.
+
+---
+
+## Methodology & Qualification Rigor
+
+- **[Sybil Solutions](https://github.com/sybil-solutions/local-ai-registry)** (`local-ai-registry` & [`inference-optimisation-skill`](https://github.com/sybil-solutions/inference-optimisation-skill)) — Pioneered the 6-gate qualification standard (`load`, `chat`, `reasoning`, `tool calling`, `long-context recall`, `decode speed`), pinned launch contracts, hardware cards, and interleaved hill-climb bracketing methodology that guided the rigor behind our testing. Our standalone `readiness` check in [`benchmarks/`](benchmarks/README.md) is an independent, self-contained implementation inspired by that 6-gate discipline; all recipes tagged "6/6 Qualified" were also verified against stock upstream Sybil `lab.py`.
+
+---
+
+## Native macOS Inference Engines & Core Frameworks
+
+| Project | Creator / Maintainers | Link | Role in Our Benchmarks |
+| :--- | :--- | :--- | :--- |
+| **llama.cpp** | Georgi Gerganov & ggml-org contributors | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | Powered our #1 16 GB champion (`Groot-19B-A3B Q4_0`), `LFM2.5-24B`, `Ornith-1.5-35B`, `Flint-40B`, `Gemma 4`, `Welp-35B`, `Qwen3.8-27B-Pi`, and `Nemotron-3.5-Bolt-74B`. |
+| **oMLX** (`v0.8.0` & `v0.8.4`) | Jundot | [jundot/omlx](https://github.com/jundot/omlx) · [omlx.ai](https://omlx.ai) | Powered our #1 128 GB daily driver (`Qwen3.8-Flash-Next oQ4e`), `HY-4.0-Flash 220B + 64B SSD Engram`, `Swift-1.5-27B`, `Qwen3.8-27B`, `GLM-5.3-Flash 320B` SSD expert offload, `Gemma 4 26B`, and 16 GB `Qwen3.5-9B` / `Ornith-1.5-9B` + thinking budgets & persistent SSD prefix caching. |
+| **TensorFold** (`1.3.7` / `inkling2-exl3`) | Grant Overton (`grant-ai`) | [grantoverton/TensorFold-pr](https://github.com/grantoverton/TensorFold-pr) · [Inkling-2-Mini-EXL3](https://huggingface.co/grant-ai/Inkling-2-Mini-EXL3) | Powered our all-time M5 Max speed record (`Nemotron-3.5-Lightning-30B` at `288.9 tok/s`), `Inkling-2-Mini EXL3 + NVFP4 DFlash2` (`145.7 tok/s` Lab / `180.3` TB=3072 / `375.6` `n=8` agg), and our M1 Pro 16 GB `93.8` Track B study. |
+| **mlx-serve** (`v26.11.4`) | ddalcu | [ddalcu/mlx-serve](https://github.com/ddalcu/mlx-serve) | Powered `DeepSeek-V4-Flash 284B` (via embedded `ds4`), `LFM2.5-24B 6-bit` (`161.1 tok/s` / `5,265` true prefill), `Inkling-2-Mini 4-bit + DFlash2` (`130.7` chain / `116.8 @ 64K`), and `Gemma 4 26B` (`130.9 tok/s`). |
+| **Slotstream** (`v0.2.28`) | carloslfu | [carloslfu/slotstream](https://github.com/carloslfu/slotstream) | Lookahead Slotpack & expert-streaming baseline for `Qwen3.8-Flash-Next` (reproducing Sybil PR #505). |
+| **Apple MLX** | Apple Machine Learning Research | [ml-explore/mlx](https://github.com/ml-explore/mlx) | Core Apple Silicon GPU array & Metal kernel framework powering `oMLX`, `mlx-serve`, and our stabilized Metal bandwidth/GEMM probe. |
+| **ds4** | Salvatore Sanfilippo (`antirez`) | [antirez/ds4](https://github.com/antirez/ds4) · [deepseek-v4-gguf](https://huggingface.co/antirez/deepseek-v4-gguf) | Native Metal engine & IQ2XXS imatrix quantization enabling resident 284B `DeepSeek-V4-Flash` on 128 GB Apple Silicon. |
+| **Cortheon** | Ash Hart (`ashhart`) | [ashhart/Cortheon](https://github.com/ashhart/Cortheon) | Unmodified test-time compute verification harness (`ReasonForge v5`, `CodeForge v8`, `SpecVerify`) used in our Round 15 M5 Max scaling study (`30/30` AIME 2025, `29/30` SpecVerify, `26/32` LiveCodeBench v6 Hard, `9/30` BigCodeBench-Hard). |
+
+---
+
+## Model Labs & Community Quantizers
+
+Every model checkpoint in this repository is pinned to an exact upstream Hugging Face revision and remains governed by its upstream license. Special thanks to:
+
+- **Model Labs:** Qwen Team, Thinking Machines Lab (`Inkling-2-Mini`), NVIDIA (`Nemotron-3.5`), Google DeepMind (`Gemma 4`), Liquid AI (`LFM2.5` & `LFM3-VL`), Z.ai (`GLM-5.3`), DeepSeek (`DeepSeek-V4`), Tencent Hunyuan (`HY-4.0`), Ornith AI (`Ornith-1.5`), GrootTeam (`Groot-19B`), Quaedra (`Welp-35B`), Poolside (`Laguna-S`), Prism ML (`Ternary-Bonsai`).
+- **Quantizers & Drafter Authors:** Jundot (`oQ4e`/`oQ2e`/`oQ4h`), Grant Overton (`grant-ai` EXL3), bartowski, Unsloth, `mlx-community`, `lmstudio-community`, `incoai` (`Inkling-2-Mini-DFlash2`), `scottlowry`, `bytkim`, `antirez`, `TensorFold`, and `ggml-org`.
+- **Community Verifiers:** Independent Apple Silicon contributors (including `amsterdamboomer`) who reproduced, challenged, and validated configurations on separate Macs.

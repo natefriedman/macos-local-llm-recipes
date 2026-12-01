@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "32gb-36gb/nemotron-3.5-lightning-30b",
+  "tier": "32gb-36gb",
+  "title": "Nemotron-3.5-Lightning-30B-A3B (`MLX 4-bit + MTP` \u00b7 256K)",
+  "badge": "\ud83d\ude80 All-Time M5 Max Speed Record (`288.9 tok/s`!)",
+  "model_family": "NVIDIA Nemotron-3.5-Lightning-30B-A3B (30B hybrid MoE + native 4-bit MTP)",
+  "served_alias": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
+  "quantization": "TensorFold MLX 4-bit + bundled `mtp-4bit.safetensors`",
+  "engine": "TensorFold",
+  "engine_version": "1.3.7 (`inkling2-exl3` @ `438a2ced`)",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 17.0,
+  "peak_rss_gib": 19.5,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
+  "chip_notes": "Runs across **M1\u2013M5** Macs via native Metal `TensorFold`; M5 NAX delivers the full `280+ tok/s` peak.",
+  "weights": [
+    {
+      "repo": "TensorFold/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
+      "revision": "d9d758fb83953437f7263256b0d96157e2a348b8",
+      "files": null,
+      "local_subdir": "Nemotron-3.5-Lightning-30B-4bit"
+    }
+  ],
+  "sampling": {
+    "thinking_budget": 3072,
+    "notes": "TB=3072 jumped Track B v2 from 67.7 -> 74.0 and cut wall time 8.0m -> 6.0m."
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 288.9,
+    "prefill_tps": 2213,
+    "decode_64k_tps": 281.7,
+    "prefill_64k_tps": 3887,
+    "decode_116k_tps": 227.9,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 74.0,
+    "track_b_raw": "17/24",
+    "track_b_notes": "TB=3072: 282.8 short / 293.0 LC tok/s, 11.5s median task wall, 100% Tools, 83.3% Math, 75% LC."
+  }
+}
