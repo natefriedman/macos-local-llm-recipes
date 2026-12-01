@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "128gb/deepseek-v4-flash-284b",
+  "tier": "128gb",
+  "title": "DeepSeek-V4-Flash 0731 284B (`mlx-serve` `ds4` `IQ2XXS` \u00b7 128K)",
+  "badge": "\ud83e\udde0 284B Resident Metal (`43.1 tok/s` \u00b7 +56% Over Published Reference)",
+  "model_family": "DeepSeek-V4-Flash 0731 (284B MoE)",
+  "served_alias": "DeepSeek-V4-Flash-IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-chat-v2-imatrix-0731",
+  "quantization": "antirez `IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-imatrix-0731` (80.8 GiB resident)",
+  "engine": "mlx-serve",
+  "engine_version": "26.11.4 (embedded `ds4` Metal engine)",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 80.8,
+  "peak_rss_gib": 80.8,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Physically measured on 128 GB M5 Max (also fits 96 GB Macs at shorter contexts)",
+  "chip_notes": "Runs cleanly on **M3/M4/M5 Max 128 GB+** via `mlx-serve`'s embedded `ds4` Metal backend.",
+  "weights": [
+    {
+      "repo": "antirez/deepseek-v4-gguf",
+      "revision": "f71f23d552d664e523b422157b2befbf74040380",
+      "files": [
+        "DeepSeek-V4-Flash-IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-chat-v2-imatrix-0731.gguf"
+      ],
+      "local_subdir": "deepseek-v4-flash-0731"
+    }
+  ],
+  "sampling": {
+    "notes": "Isolated model-settings.json enables thinking by default."
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 43.1,
+    "prefill_tps": 515,
+    "peak_rss_gib": 80.8,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 87.5,
+    "track_b_raw": "20/24",
+    "track_b_notes": "Uncapped: 100% Math, 100% Tools, 100% 64K-110K LC, 50% Coding (all 4 misses were uncapped length/empty truncations)."
+  }
+}

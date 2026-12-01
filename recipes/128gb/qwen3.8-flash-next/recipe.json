@@ -1,0 +1,51 @@
+{
+  "schema_version": "1.0",
+  "id": "128gb/qwen3.8-flash-next",
+  "tier": "128gb",
+  "title": "Qwen3.8-Flash-Next (`oMLX 0.8.0` `oQ4e` + `A8` + `F16 KV` + `TB=3072` \u00b7 128K / 256K)",
+  "badge": "\ud83c\udfc6 #1 Overall 128 GB Daily Driver & Intelligence King (`96.9` / `93.1` 3-Seed)",
+  "model_family": "Qwen3.8-Flash-Next (Flagship 4-bit MoE + SSD PLE + Lightning MTP)",
+  "served_alias": "Qwen3.8-Flash-Next-oQ4e-mtp",
+  "quantization": "Jundot oQ4e MTP + uncompressed F16 KV (`A8` on M5, `A16` lossless on M3/M4)",
+  "engine": "oMLX",
+  "engine_version": "0.8.0 (pinned)",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 100.4,
+  "peak_rss_gib": 96.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Physically measured on 128 GB M5 Max (+ independently reproduced by community on a second M5 Max!)",
+  "chip_notes": "**M5 Max/Ultra:** keep `a8_prefill_enabled: true` (`2,768 tok/s` prefill, zero accuracy loss). **M3/M4 Max 128 GB:** set `a8_prefill_enabled: false` (lossless `A16` still hits `106.6 tok/s` dec / `2,362` pref on M5 Max!).",
+  "weights": [
+    {
+      "repo": "Jundot/Qwen3.8-Flash-Next-oQ4e-mtp",
+      "revision": "b1fed839da5132038abb0e09ebf626064b7f8e21",
+      "files": null,
+      "local_subdir": "Qwen3.8-Flash-Next-oQ4e-mtp"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "thinking_budget": 3072
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 107.9,
+    "prefill_tps": 2768,
+    "ctx256k_decode_tps": 103.2,
+    "ctx256k_prefill_tps": 2631,
+    "a16_decode_tps": 106.6,
+    "hot8g_warm_116k_ttft_s": 3.15,
+    "persistent_restart_119k_ttft_s": 5.61,
+    "swap_growth_mib": 0.0,
+    "soak": "Multi-hour endurance soaks passed (0.0 MiB swap)",
+    "track_b_suite": "Track B v2 Frontier (24 tasks, 3-seed AST)",
+    "track_b_score": 93.1,
+    "track_b_raw": "66/72 (seed-42: 96.9 / 23/24)",
+    "track_b_notes": "3-seed AST: 83.3% Coding, 94.4% Math, 94.4% Tools, 100% 64K-110K LC, 0 truncs. Also powers 30/30 AIME 2025 & 26/32 LiveCodeBench v6 Hard with Cortheon!"
+  }
+}

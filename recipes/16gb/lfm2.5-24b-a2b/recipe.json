@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/lfm2.5-24b-a2b",
+  "tier": "16gb",
+  "title": "LFM2.5-24B-A2B (`QAD-Q2_K_L` \u00b7 128K)",
+  "badge": "\u26a1 #2 Ultra-Fast Smart Agent on 16 GB",
+  "model_family": "Liquid AI LFM2.5-24B-A2B (24B total, 2B active hybrid MoE)",
+  "served_alias": "LFM2.5-24B-A2B",
+  "quantization": "Official QAD-Q2_K_L + q8_0 (or q4_0) KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600 / b12843",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 8.9,
+  "peak_rss_gib": 10.41,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro",
+  "chip_notes": "Runs great across **M1\u2013M5** Macs (only 2B active parameters per token make it unusually fast even on base M1/M2 Air!).",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+      "revision": "d790f111166905bfb36a81e12a403701ac23a1ca",
+      "files": [
+        "LFM2.5-24B-A2B-QAD-Q2_K_L.gguf"
+      ],
+      "local_subdir": "lfm2.5-24b-qad-q2kl"
+    }
+  ],
+  "sampling": {
+    "notes": "Standard model defaults; concise tool calls and fast long-context responses."
+  },
+  "metrics": {
+    "gates_passed": "6/6",
+    "decode_tps": 62.1,
+    "prefill_tps": 292,
+    "peak_rss_gib": 10.41,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B (16 GB, 28 tasks)",
+    "track_b_score": 90.6,
+    "track_b_raw": "25/28",
+    "track_b_notes": "100% Tools, 100% Math, 100% 16K\u201332K Recall; beat 3-bit UD-Q3_K_XL (87.5, 54.7 tok/s) on every dimension."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/lfm3-vl-2b",
+  "tier": "16gb",
+  "title": "LFM3-VL-2B (`QAD-Q4_0` + Vision \u00b7 `2\u00d7125K`)",
+  "badge": "\ud83d\udcf7 #3 Instant Speed, Tiny RAM & Vision Anchor",
+  "model_family": "Liquid AI LFM3-VL-2B (2B multimodal vision-language)",
+  "served_alias": "LFM3-VL-2B",
+  "quantization": "QAD-Q4_0 + Q8_0 mmproj vision projector + q8_0 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600+",
+  "context_tokens": 128000,
+  "slots": 2,
+  "vision": true,
+  "download_gib": 1.9,
+  "peak_rss_gib": 3.13,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro",
+  "chip_notes": "Runs effortlessly on **every Apple Silicon Mac** (even 8 GB Macs can run a 1-slot `-c 65536 -np 1` variant!).",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "files": [
+        "LFM3-VL-2B-QAD-Q4_0.gguf",
+        "mmproj-LFM3-VL-2B-Q8_0.gguf"
+      ],
+      "local_subdir": "lfm3-vl-2b"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.1
+  },
+  "metrics": {
+    "gates_passed": "6/6",
+    "decode_tps": 110.2,
+    "prefill_tps": 592,
+    "peak_rss_gib": 3.13,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B (16 GB, 28 tasks)",
+    "track_b_score": 50.0,
+    "track_b_raw": "15/28",
+    "track_b_notes": "100% Tools, 75% Math, Vision enabled; small 2B model is not for hard coding (0% Coding)."
+  }
+}

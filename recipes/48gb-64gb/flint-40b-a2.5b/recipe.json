@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "id": "48gb-64gb/flint-40b-a2.5b",
+  "tier": "48gb-64gb",
+  "title": "Flint-40B-A2.5B (`Q4_K_M` & `Q8_0` \u00b7 `2\u00d764K`)",
+  "badge": "\ud83e\udd47 #1 Global Record & Interactive 2-Client King (`2.90 s` Contended TTFT!)",
+  "model_family": "Flint-40B-A2.5B (40B total, 2.5B active MoE)",
+  "served_alias": "Flint-40B-A2.5B-Q4_K_M",
+  "quantization": "Q4_K_M (~25 GiB, 48 GB+ Mac) or Q8_0 (~42 GiB, 64 GB+ Mac) + f16 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600 / b12843",
+  "context_tokens": 65536,
+  "slots": 2,
+  "vision": false,
+  "download_gib": 25.0,
+  "peak_rss_gib": 29.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max \u00b7 `Q4_K_M` fits 48 GB+, `Q8_0` fits 64 GB+",
+  "chip_notes": "Runs identically on **M1\u2013M5** Macs.",
+  "weights": [
+    {
+      "repo": "ggml-org/Flint-GGUF",
+      "revision": "b6763353f6f47bb4ae94f9f57d2d36906d2e4543",
+      "files": [
+        "Flint-Q4_K_M.gguf"
+      ],
+      "local_subdir": "flint-40b"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "reasoning_budget": 3072
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 106.7,
+    "prefill_tps": 2064,
+    "peak_decode_b4096_ub2048_tps": 108.5,
+    "q8_decode_tps": 98.4,
+    "contended_2client_ttft_s": 2.9,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 81.2,
+    "track_b_raw": "20/24",
+    "track_b_notes": "RB=3072: 75.0% Coding, 100% Math, 100% Tools, 50% 64K-110K LC, 0 truncs, 17.4s median task wall."
+  }
+}

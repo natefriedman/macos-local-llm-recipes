@@ -1,0 +1,69 @@
+# Engine Guide: `oMLX` (Apple Silicon MLX Server)
+
+**Difficulty:** 🟡 Moderate (3 minutes, Python 3.13 + `uv`) · **Pinned Versions:** `v0.8.0` and `v0.8.4` · **Upstream:** [jundot/omlx](https://github.com/jundot/omlx)
+
+`oMLX` powers our #1 128 GB daily driver (`Qwen3.8-Flash-Next`), `HY-4.0-Flash 220B + 64B SSD Engram`, `GLM-5.3-Flash 320B`, `Swift-1.5-27B`, `Qwen3.8-27B`, `Gemma 4 26B`, and our 16 GB `Qwen3.5-9B` (+65% over `llama.cpp`) and `Ornith-1.5-9B` recipes.
+
+---
+
+## Critical Version Pinning Rule (`0.8.0` vs. `0.8.4`)
+
+We strongly recommend installing **`oMLX 0.8.0` and `oMLX 0.8.4` in separate virtual environments** — each version wins specific models:
+
+| Version | Use For These Recipes | Why Version Matters |
+| :---: | :--- | :--- |
+| **`oMLX 0.8.0`** | `Qwen3.8-Flash-Next` (`128K` / `256K` / persistent SSD cache), `GLM-5.3-Flash 320B`, `Qwen3.8-27B` | **Critical:** `oMLX 0.8.4` regressed 320B `GLM-5.3-Flash` full-32K decode from `48.1 tok/s` down to `11.8 tok/s`. `0.8.0` also holds our `107.9 tok/s` peak on `Flash-Next`. |
+| **`oMLX 0.8.4`** | `HY-4.0-Flash 220B`, `Swift-1.5-27B`, `Gemma 4 26B`, `Inkling-2-Mini oQ4e`, 16 GB `Qwen3.5-9B` & `Ornith-1.5-9B` | Adds `HY-4.0` DFly2 + Engram SSD offload, `VLM MTP` for Gemma 4, DFlash drafters, and full `1×128K` `Qwen3.5-9B` on 16 GB. |
+
+---
+
+## Step-by-Step Isolated Install (macOS 15+, Apple Silicon)
+
+Install `uv` and Python 3.13 if you don't have them:
+```bash
+brew install uv python@3.13
+```
+
+### Install `oMLX 0.8.0` (SHA-256 Verified)
+```bash
+mkdir -p ~/runtimes/omlx-0.8.0/downloads
+curl -fL "https://github.com/jundot/omlx/releases/download/v0.8.0/omlx-0.8.0-cp313-cp313-macosx_15_0_universal2.whl" \
+  -o ~/runtimes/omlx-0.8.0/downloads/omlx-0.8.0-cp313-cp313-macosx_15_0_universal2.whl
+echo "b6f579145b5b982bd877f321b9718d74e9ce57264138346ca6850c4e75250c8c  $HOME/runtimes/omlx-0.8.0/downloads/omlx-0.8.0-cp313-cp313-macosx_15_0_universal2.whl" | shasum -a 256 -c -
+
+uv venv --python python3.13 ~/runtimes/omlx-0.8.0/venv
+uv pip install --python ~/runtimes/omlx-0.8.0/venv/bin/python \
+  ~/runtimes/omlx-0.8.0/downloads/omlx-0.8.0-cp313-cp313-macosx_15_0_universal2.whl
+~/runtimes/omlx-0.8.0/venv/bin/omlx serve --help | head -n 20
+```
+
+### Install `oMLX 0.8.4` (SHA-256 Verified)
+```bash
+mkdir -p ~/runtimes/omlx-0.8.4/downloads
+curl -fL "https://github.com/jundot/omlx/releases/download/v0.8.4/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl" \
+  -o ~/runtimes/omlx-0.8.4/downloads/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl
+echo "42d5f45c21368d2d1edd5aa843407d545a4188f98dd601284dfe0edca768c230  $HOME/runtimes/omlx-0.8.4/downloads/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl" | shasum -a 256 -c -
+
+uv venv --python python3.13 ~/runtimes/omlx-0.8.4/venv
+uv pip install --python ~/runtimes/omlx-0.8.4/venv/bin/python \
+  ~/runtimes/omlx-0.8.4/downloads/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl
+```
+
+---
+
+## Key `oMLX` Settings & Proven Tips
+
+1. **Always isolate `--base-path` per recipe:** `oMLX` reads `<base-path>/model_settings.json` (`"version": 2` on `0.8.0`, `"version": 3` on `0.8.4`). Giving each recipe its own state folder prevents settings collisions.
+2. **Thinking budget (biggest quality + speed win):** Set in `model_settings.json`:
+   ```json
+   "enable_thinking": true,
+   "thinking_budget_enabled": true,
+   "thinking_budget_tokens": 3072
+   ```
+   *(Use `2048` on 16 GB 9B models like `Qwen3.5-9B` and `Ornith-1.5-9B`.)*
+3. **M5 NAX `a8_prefill_enabled: true`:** Boosts prefill ~24–30% on **Apple M5** chips with zero measurable accuracy loss. On **M1–M4** Macs, leave `a8_prefill_enabled: false` (no NAX hardware benefit).
+4. **Prefix caching sweet spots (tested on 116K–119K contexts):**
+   - **Hot RAM cache (`8 GB` sweet spot):** `--hot-cache-max-size 8GB` with `OMLX_CACHE_ENABLED=1 OMLX_HOT_CACHE_ONLY=1 OMLX_GDN_SNAPSHOT_STORAGE=embedded` cuts 116K warm TTFT **14.2×** (`44.66 s → 3.15 s`).
+   - **Persistent SSD restart cache:** `--hot-cache-max-size 4GB --paged-ssd-cache-dir <dir> --paged-ssd-cache-max-size 16GB --hot-cache-write-through` with `OMLX_CACHE_ENABLED=1 OMLX_HOT_CACHE_ONLY=0 OMLX_GDN_SNAPSHOT_STORAGE=embedded` recovers 119K tokens across a process restart **8.1×** faster (`45.48 s → 5.61 s`).
+5. **Memory guard on 220B–320B SSD-offloaded models:** Pass `--memory-guard aggressive` on `GLM-5.3-Flash` and `HY-4.0-Flash` (eliminates throttling and boosts prefill up to `3.7×` with `0.0 MiB` swap).
+6. **Known `0.8.4` caveat:** Do **not** enable `chunked_prefill: true` on 2-client long-context workloads until the reproducible 56K preemption needle-recall drop is fixed upstream (see [`recipes/experimental/README.md`](../recipes/experimental/README.md)).

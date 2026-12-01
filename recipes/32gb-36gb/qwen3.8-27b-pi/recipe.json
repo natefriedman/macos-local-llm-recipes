@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "32gb-36gb/qwen3.8-27b-pi",
+  "tier": "32gb-36gb",
+  "title": "Qwen3.8-27B-Pi (`Q4_K_M` + `RB=2048` \u00b7 256K)",
+  "badge": "\ud83e\udde0 Deep Math & Logic 27B (`90.6` Track B v2 \u00b7 `100%` Math/Tools/LC)",
+  "model_family": "Qwen3.8-27B-Pi (27B dense reasoning)",
+  "served_alias": "Qwen3.8-27B-pi",
+  "quantization": "Q4_K_M + f16 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12600+",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 15.4,
+  "peak_rss_gib": 19.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
+  "chip_notes": "Runs identically on **M1\u2013M5** Macs.",
+  "weights": [
+    {
+      "repo": "bytkim/Qwen3.8-27B-pi-GGUF",
+      "revision": "97caacb971d9246520fa8db5282a06bd36b103df",
+      "files": [
+        "Qwen3.8-27B-pi-Q4_K_M.gguf"
+      ],
+      "local_subdir": "qwen3.8-27b-pi"
+    }
+  ],
+  "sampling": {
+    "reasoning_budget": 2048,
+    "notes": "Essential! Sweep C A/B: RB=2048 jumped 75.0 -> 91.7 (6 -> 0 timeouts, 2.0x faster)."
+  },
+  "metrics": {
+    "gates_passed": "6/6 \u00d72",
+    "decode_tps": 28.2,
+    "prefill_tps": 265,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 90.6,
+    "track_b_raw": "21/24",
+    "track_b_notes": "RB=2048: 62.5% Coding, 100% Math, 100% Tools, 100% 64K-110K LC, 0 truncs."
+  }
+}

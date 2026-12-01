@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/groot-19b-a3b",
+  "tier": "16gb",
+  "title": "Groot-19B-A3B (`Q4_0` \u00b7 128K)",
+  "badge": "\ud83c\udfc6 #1 Overall 16 GB Daily Driver",
+  "model_family": "Groot-19B-A3B (19B total, 3B active MoE)",
+  "served_alias": "Groot-19B-A3B",
+  "quantization": "Q4_0 + q4_0 KV cache",
+  "engine": "llama.cpp",
+  "engine_version": "b12843 (also verified on b12600)",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 10.3,
+  "peak_rss_gib": 7.31,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro",
+  "chip_notes": "Runs identically on **M1, M2, M3, M4, and M5** Macs. Uniform `Q4_0` avoids the M1/M2 k-quant ALU bottleneck and gives both higher speed and perfect 28/28 accuracy.",
+  "weights": [
+    {
+      "repo": "bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
+      "revision": "0025df0d03fb385344394f4e5afd73ce47da0680",
+      "files": [
+        "GrootTeam_Groot-19B-A3B-261023-Q4_0.gguf"
+      ],
+      "local_subdir": "groot-19b-q4_0"
+    }
+  ],
+  "sampling": {
+    "notes": "Model defaults (or temperature 0.7\u20131.0); naturally concise (`978` avg tok/task, `0` truncations without needing a strict cap)."
+  },
+  "metrics": {
+    "gates_passed": "6/6",
+    "decode_tps": 47.6,
+    "prefill_tps": 169,
+    "peak_rss_gib": 7.31,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B (16 GB, 28 tasks)",
+    "track_b_score": 100.0,
+    "track_b_raw": "28/28",
+    "track_b_notes": "100% Coding, 100% Tools, 100% Math, 100% 16K\u201332K Recall; 0 truncations; 978 avg tok/task."
+  }
+}

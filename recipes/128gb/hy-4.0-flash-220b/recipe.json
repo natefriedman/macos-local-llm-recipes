@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "id": "128gb/hy-4.0-flash-220b",
+  "tier": "128gb",
+  "title": "HY-4.0-Flash 220B + 64B SSD Engram (`oMLX 0.8.4` `oQ4h` + `DFly2` \u00b7 128K)",
+  "badge": "\ud83e\udd47 Tied #1 Overall Intelligence (`96.9` Track B v2) + Vision",
+  "model_family": "Tencent Hunyuan HY-4.0-Flash (220B MoE + 64B SSD-offloaded Engram + Vision)",
+  "served_alias": "Hy4-flash-oQ4h-mtp",
+  "quantization": "Jundot oQ4h DFly2 MTP + 4-bit TurboQuant KV",
+  "engine": "oMLX",
+  "engine_version": "0.8.4 (required)",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": true,
+  "download_gib": 123.4,
+  "peak_rss_gib": 98.0,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Physically measured on 128 GB M5 Max",
+  "chip_notes": "Runs across **M3/M4/M5 Max 128 GB+** (does not require M5 `A8`!). Requires internal NVMe SSD for fast 64B Engram offload.",
+  "weights": [
+    {
+      "repo": "Jundot/Hy4-flash-oQ4h-mtp",
+      "revision": "6255edf3c073313496b68b5b4405bc3837ec391a",
+      "files": null,
+      "local_subdir": "Hy4-flash-oQ4h-mtp"
+    }
+  ],
+  "sampling": {
+    "thinking_budget": 3072
+  },
+  "metrics": {
+    "gates_passed": "6/6",
+    "decode_tps": 35.6,
+    "prefill_tps": 1159,
+    "short_decode_tps": 47.6,
+    "lc_decode_tps": 53.0,
+    "swap_growth_mib": 0.0,
+    "soak": "20-min endurance soak passed (0.0 MiB swap)",
+    "track_b_suite": "Track B v2 Frontier (24 tasks)",
+    "track_b_score": 96.9,
+    "track_b_raw": "23/24",
+    "track_b_notes": "TB=3072: 87.5% Coding, 100% Math, 100% Tools, 100% 64K-110K LC, 0 truncs, 38.2s median task time."
+  }
+}

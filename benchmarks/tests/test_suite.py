@@ -1,0 +1,301 @@
+"""Offline verification suite for macos-local-llm-recipes and macos-llm-bench.
+
+Run with either `pytest benchmarks/tests/` or zero-dependency `python3 benchmarks/tests/test_suite.py`.
+"""
+
+from __future__ import annotations
+
+import http.server
+import json
+import os
+import re
+import socketserver
+import stat
+import subprocess
+import sys
+import threading
+import time
+from pathlib import Path
+from unittest import mock
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+BENCH_DIR = REPO_ROOT / "benchmarks"
+if str(BENCH_DIR) not in sys.path:
+    sys.path.insert(0, str(BENCH_DIR))
+
+from macos_llm_bench import (  # noqa: E402
+    client,
+    concurrency,
+    metal_probe,
+    readiness,
+    soak,
+    telemetry,
+    track_b_16gb,
+    track_b_frontier,
+)
+
+RECIPES_DIR = REPO_ROOT / "recipes"
+
+REQUIRED_RECIPE_KEYS = {
+    "schema_version",
+    "id",
+    "tier",
+    "title",
+    "badge",
+    "model_family",
+    "served_alias",
+    "quantization",
+    "engine",
+    "engine_version",
+    "context_tokens",
+    "slots",
+    "vision",
+    "download_gib",
+    "peak_rss_gib",
+    "zero_sudo",
+    "measured_on",
+    "provenance",
+    "chip_notes",
+    "weights",
+    "sampling",
+    "metrics",
+}
+
+VALID_TIERS = {"16gb", "24gb", "32gb-36gb", "48gb-64gb", "128gb"}
+SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
+FORBIDDEN_PERSONAL_RE = re.compile(r"(/Users/nate\b|Nates-M1-Pro|PhotoReplica)", re.IGNORECASE)
+
+
+def test_all_recipes_valid_schema_and_pins() -> None:
+    recipe_files = sorted(RECIPES_DIR.glob("*/*/recipe.json"))
+    assert len(recipe_files) == 28, f"Expected 28 recipe.json files, found {len(recipe_files)}"
+
+    seen_ids: set[str] = set()
+    for rf in recipe_files:
+        tier = rf.parents[1].name
+        slug = rf.parent.name
+        assert tier in VALID_TIERS
+        data = json.loads(rf.read_text(encoding="utf-8"))
+        missing = REQUIRED_RECIPE_KEYS - set(data.keys())
+        assert not missing, f"{rf}: missing keys {missing}"
+        assert data["id"] == f"{tier}/{slug}"
+        assert data["id"] not in seen_ids
+        seen_ids.add(data["id"])
+        assert data["zero_sudo"] is True
+        assert data["context_tokens"] >= 65536
+        assert isinstance(data["weights"], list) and len(data["weights"]) >= 1
+        for w in data["weights"]:
+            assert "/" in w["repo"], f"{rf}: invalid HF repo {w['repo']}"
+            assert SHA40_RE.match(w["revision"]), f"{rf}: invalid 40-char SHA {w['revision']}"
+        assert (rf.parent / "README.md").is_file(), f"Missing README.md next to {rf}"
+
+
+def test_all_launch_scripts_executable_and_valid_bash() -> None:
+    scripts = sorted(RECIPES_DIR.glob("*/*/*.sh"))
+    assert len(scripts) == 28, f"Expected 28 launch scripts, found {len(scripts)}"
+    for sh in scripts:
+        mode = sh.stat().st_mode
+        assert mode & stat.S_IXUSR, f"{sh} is not executable"
+        res = subprocess.run(["bash", "-n", str(sh)], capture_output=True, text=True)
+        assert res.returncode == 0, f"bash -n failed for {sh}: {res.stderr}"
+        if sh.name == "launch.sh":
+            p = subprocess.run([str(sh), "--print-command"], capture_output=True, text=True)
+            assert p.returncode == 0 and p.stdout.strip(), f"--print-command failed for {sh}: {p.stderr}"
+
+
+def test_no_personal_paths_or_broken_relative_markdown_links() -> None:
+    md_files = sorted(REPO_ROOT.rglob("*.md"))
+    assert len(md_files) >= 40
+    link_re = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)")
+    for md in md_files:
+        txt = md.read_text(encoding="utf-8")
+        assert not FORBIDDEN_PERSONAL_RE.search(txt), f"Personal path leak in {md}"
+        for target in link_re.findall(txt):
+            if target.startswith(("http://", "https://", "mailto:")):
+                continue
+            resolved = (md.parent / target).resolve()
+            assert resolved.exists(), f"Broken link in {md}: {target} -> {resolved}"
+
+    for py in REPO_ROOT.rglob("*.py"):
+        if py.name == "test_suite.py":
+            continue
+        txt = py.read_text(encoding="utf-8")
+        assert not FORBIDDEN_PERSONAL_RE.search(txt), f"Personal path leak in {py}"
+
+
+def test_telemetry_and_url_helpers() -> None:
+    sample_vm = (
+        "Mach Virtual Memory Statistics: (page size of 16384 bytes)\n"
+        "Pages free:                               12345.\n"
+        "Pageouts:                                 716.\n"
+        "Swapouts:                                 0.\n"
+    )
+    parsed_vm = telemetry.parse_vm_stat(sample_vm)
+    assert parsed_vm["page_size_bytes"] == 16384
+    assert parsed_vm["pageouts"] == 716
+    assert parsed_vm["swapouts"] == 0
+
+    sample_swap = "total = 2048.00M  used = 128.50M  free = 1919.50M  (encrypted)"
+    parsed_swap = telemetry.parse_swapusage(sample_swap)
+    assert parsed_swap["total_mib"] == 2048.0
+    assert parsed_swap["used_mib"] == 128.5
+
+    assert client.normalize_base_url("http://127.0.0.1:8080/v1/") == "http://127.0.0.1:8080"
+    assert client.normalize_base_url("http://127.0.0.1:8080") == "http://127.0.0.1:8080"
+    assert "Max-class" in metal_probe.classify_bandwidth(524.6)
+    assert "Pro-class" in metal_probe.classify_bandwidth(168.6)
+
+
+def test_track_b_16gb_self_test() -> None:
+    assert track_b_16gb.run_self_test() == 0
+
+
+def test_track_b_frontier_self_test() -> None:
+    assert track_b_frontier.run_self_test() == 0
+
+
+def test_cli_help_and_version() -> None:
+    env = dict(os.environ, PYTHONPATH=str(BENCH_DIR))
+    res = subprocess.run([sys.executable, "-m", "macos_llm_bench.cli", "--help"], capture_output=True, text=True, env=env)
+    assert res.returncode == 0
+    for sub in ("metal", "readiness", "track-b-16gb", "track-b-frontier", "soak", "concurrency", "cortheon"):
+        assert sub in res.stdout
+
+
+def test_readiness_soak_and_concurrency_logic() -> None:
+    def _fake_chat(base_url, model, messages, **kwargs):
+        last = messages[-1]["content"]
+        if kwargs.get("tools"):
+            return {
+                "content": "",
+                "reasoning": "",
+                "tool_calls": [
+                    {
+                        "id": "call_1",
+                        "type": "function",
+                        "function": {
+                            "name": "lookup_flight_gate",
+                            "arguments": json.dumps({"flight_code": "UA418", "airport": "SFO"}),
+                        },
+                    }
+                ],
+                "finish_reason": "tool_calls",
+                "wall_s": 0.12,
+            }
+        if "90 miles" in last:
+            return {
+                "content": "FINAL: 60",
+                "reasoning": "90 / 1.5 = 60 mph",
+                "tool_calls": [],
+                "finish_reason": "stop",
+                "wall_s": 0.15,
+            }
+        return {
+            "content": "Apple Silicon unified memory lets CPU and Metal GPU share one high-bandwidth pool.",
+            "reasoning": "",
+            "tool_calls": [],
+            "finish_reason": "stop",
+            "wall_s": 0.1,
+        }
+
+    call_idx = {"n": 0}
+
+    def _fake_stream(base_url, model, messages, **kwargs):
+        call_idx["n"] += 1
+        last = messages[-1]["content"]
+        if "ALPHA_CODE" in last:
+            return {
+                "content": "ALPHA_CODE=CEDAR-7429 BETA_CODE=QUARTZ-3185 GAMMA_CODE=ORBIT-9061",
+                "reasoning": "",
+                "finish_reason": "stop",
+                "prompt_tokens": 1200,
+                "completion_tokens": 40,
+                "sse_chunks": 20,
+                "wall_s": 0.8,
+                "ttft_s": 1.0 if call_idx["n"] <= 2 else 0.1,
+                "gen_s": 0.4,
+                "decode_tps": 64.5,
+                "prefill_tps": 1200.0,
+            }
+        return {
+            "content": "Apple Silicon unified memory delivers fast local LLM decode." * 12,
+            "reasoning": "",
+            "finish_reason": "stop",
+            "prompt_tokens": 32,
+            "completion_tokens": 128,
+            "sse_chunks": 64,
+            "wall_s": 1.5,
+            "ttft_s": 0.08,
+            "gen_s": 1.42,
+            "decode_tps": 90.1,
+            "prefill_tps": 400.0,
+        }
+
+    with (
+        mock.patch.object(readiness, "detect_model", return_value="mock-model"),
+        mock.patch.object(readiness, "chat_completion", side_effect=_fake_chat),
+        mock.patch.object(readiness, "stream_chat_completion", side_effect=_fake_stream),
+        mock.patch.object(soak, "detect_model", return_value="mock-model"),
+        mock.patch.object(soak, "stream_chat_completion", side_effect=_fake_stream),
+        mock.patch.object(concurrency, "detect_model", return_value="mock-model"),
+        mock.patch.object(concurrency, "stream_chat_completion", side_effect=_fake_stream),
+    ):
+        r = readiness.run_readiness("http://127.0.0.1:8080/v1", context_tokens=1024, min_decode_tps=15.0)
+        assert r["all_passed"] is True
+        assert r["passed_count"] == 6
+
+        s = soak.run_soak("http://127.0.0.1:8080/v1", minutes=0.01, context_tokens=1024, prefix_cache_replay=True)
+        assert s["passed"] is True
+        assert s["turns_completed"] == 3
+
+        c2 = concurrency.run_two_client_hol("http://127.0.0.1:8080/v1", long_context_tokens=1024, stagger_s=0.01)
+        assert c2["recall_intact"] is True
+
+        cp = concurrency.run_parallel_shootout("http://127.0.0.1:8080/v1", concurrency=2, max_tokens=64)
+        assert cp["total_completion_tokens"] == 256
+
+
+class _MockOpenAIHandler(http.server.BaseHTTPRequestHandler):
+    def log_message(self, format: str, *args) -> None:
+        return
+
+    def do_GET(self) -> None:
+        body = json.dumps({"object": "list", "data": [{"id": "mock-http-model"}]}).encode()
+        self.send_response(200)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+def test_http_client_loopback_if_permitted() -> None:
+    class _ThreadedTCP(socketserver.ThreadingMixIn, http.server.HTTPServer):
+        daemon_threads = True
+
+    try:
+        srv = _ThreadedTCP(("127.0.0.1", 0), _MockOpenAIHandler)
+    except PermissionError:
+        return
+    port = srv.server_address[1]
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    try:
+        try:
+            assert client.detect_model(f"http://127.0.0.1:{port}/v1") == "mock-http-model"
+        except Exception as exc:
+            if "Operation not permitted" in str(exc):
+                return
+            raise
+    finally:
+        srv.shutdown()
+        srv.server_close()
+
+
+if __name__ == "__main__":
+    tests = [name for name in sorted(globals()) if name.startswith("test_")]
+    passed = 0
+    for name in tests:
+        globals()[name]()
+        passed += 1
+        print(f"PASS  {name}")
+    print(f"\nAll {passed}/{len(tests)} verification checks passed!")
