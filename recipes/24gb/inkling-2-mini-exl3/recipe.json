@@ -31,7 +31,7 @@
     "notes": "TB=3072 lifted Track B v2 from 87.5 -> 90.6 (3-seed 90.3) and cut total wall time 8.4m -> 7.0m."
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 \u00d72 + 15m soak",
     "decode_tps": 145.7,
     "prefill_tps": 1864,
     "decode_64k_tps": 117.2,

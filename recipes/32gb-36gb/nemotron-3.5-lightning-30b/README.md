@@ -50,10 +50,11 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
+| **6-Gate Qualification** | **`6/6 ×2`** + **15-min stability soak passed** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
 | **Decode Speed** | **`288.9 tok/s`** |
 | **Prefill Speed** | **`2,213 tok/s`** |
-| **Intelligence (Track B v2 Frontier (24 tasks))** | **`74.0`** (`17/24`) — TB=3072: 282.8 short / 293.0 LC tok/s, 11.5s median task wall, 100% Tools, 83.3% Math, 75% LC. |
+| **Intelligence (Track B v2 Frontier (24 tasks))** | **`78.1`** (`18/24`, `TB=4096` @ `274.1 / 283.6 tok/s`, `1` trunc) · **`74.0`** (`17/24`, `TB=3072` @ `282.8 / 293.0 tok/s`, `11.5s` med wall) |
+| **Cortheon AIME 2025 (30 problems, `c=8`)** | **`17/30` (`56.7%`)** vs `11/30` (`36.7%`) vanilla (`+20.0 pts`, `86.8s` avg wall, `11.97` avg calls) |
 | **Long-Context Decode (64K / 116K)** | **`281.7 tok/s`** @ 64K · **`227.9 tok/s`** @ 116K |
 | **macOS Swap Growth** | **`0.0 MiB`** |
 
