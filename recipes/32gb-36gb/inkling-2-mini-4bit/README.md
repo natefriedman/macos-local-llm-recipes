@@ -58,12 +58,12 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 ## Verified Variants
 
-- **`mlx-serve 26.11.4` + `DFlash2` Speed Variant (`130.7 tok/s` chain / `116.8 @64K` / `98.6 @116K`):**
+- **`mlx-serve 26.11.4` + `DFlash2` Speed Variant (`130.7 tok/s` chain / `116.8 @64K` / `98.6 @116K` · `87.5` Track B `TB=3072` @ `153.8 / 119.5 tok/s` · 15-min soak passed):**
   Download `mlx-community/Inkling-2-Mini-4bit@9c0e2960609ba7cb40daf92c6f7bf8ed56e1dd62` (`16 GiB`) and `incoai/Inkling-2-Mini-DFlash2@4f9088ea66c21f2b99ed657d1941c306b03e84d2` (`0.94 GiB`), symlink the drafter into `<model>/drafter` (required by `plugins/inkling2`!), and launch:
   ```bash
   MLX_SERVE_INKLING2_TREE=0 mlx-serve --model ~/models/Inkling-2-Mini-4bit --serve --host 127.0.0.1 --port 8080 --ctx-size 262144 --no-pld --no-plugins --warmup-full --prefix-cache-entries 0
   ```
-  *Keep `f16` KV (default) — uncompressed KV beat `--kv-quant 8` by `+47%` @ 64K and `+84%` @ 116K under DFlash2 verify!*
+  *Keep `f16` KV (default) — uncompressed KV beat `--kv-quant 8` by `+47%` @ 64K and `+84%` @ 116K under DFlash2 verify! Note: upstream `ddalcu/mlx-serve#1355` tracks occasional long-agent-session token corruption on `26.11.4` where `oMLX` stays clean.*
 
 ---
 

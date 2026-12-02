@@ -50,7 +50,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
+| **6-Gate Qualification** | **`6/6 ×2`** + **15-min stability soak passed** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
 | **Decode Speed** | **`145.7 tok/s`** |
 | **Prefill Speed** | **`1,864 tok/s`** |
 | **Intelligence (Track B v2 Frontier (24 tasks, 3-seed AST))** | **`90.3`** (`63/72 (seed-42: 90.6 / 21/24)`) — 100% Math, 100% 64K-110K LC, 94.4% Tools, 66.7% Coding; 15.2s median task wall. Cortheon AIME 2025: 25/30 (83.3%) in 61.7s! |
@@ -61,6 +61,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 ## Verified Variants
 
 - **High-Concurrency / Cortheon Variant (`--parallel 8 --context 131072`):** Hits **`375.6 tok/s` aggregate** (`452.6` code) and powers our [`SpecVerify` dual-server 29/30 AIME recipe](../../128gb/cortheon-test-time-scaling/README.md)!
+- **EXL3 V2 (`grant-ai/Inkling-2-Mini-EXL3@d3319e99`, `2.67 bpw + DFlash2 r4` on upstream `TensorFold@f38491ee`):** Across the same 3-seed 72-task AST Track B v2 suite (`TB=3072`), V2 eliminated our lone truncation (**`0` truncs** vs `1`) and scored **`88.9` (`62/72`)** at **`131.6 tok/s` short / `79.1` LC** vs. V1's **`90.3` (`63/72`)** at **`175.7 / 106.9 tok/s`**. V1 remains our pinned speed champion here.
 
 ---
 

@@ -30,7 +30,7 @@
     "thinking_budget": 3072
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 \u00d72 + 15m soak (mlx-serve)",
     "decode_tps": 103.2,
     "prefill_tps": 1829,
     "short_decode_tps": 106.0,
@@ -39,6 +39,6 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 92.7,
     "track_b_raw": "22/24",
-    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. mlx-serve 4-bit + DFlash2: 104.7 Lab / 130.7 chain / 116.8 @64K / 87.5 uncapped."
+    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. mlx-serve 4-bit + DFlash2: 104.7 Lab / 130.7 chain / 116.8 @64K / 87.5 (20/24) uncapped & TB=3072 (153.8 / 119.5 tok/s) + 15m soak passed."
   }
 }
