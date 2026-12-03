@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/gemma-4-12b",
   "tier": "16gb",
-  "title": "Gemma 4 12B (`QAT Q4_0` + `Q4 MTP2` \u00b7 `2\u00d764K`)",
-  "badge": "\u2728 Dense 12B Speculative Decoding Showcase (+15.6% MTP Boost)",
+  "title": "Gemma 4 12B (`QAT Q4_0` + `Q4 MTP2` · `2×64K`)",
+  "badge": "✨ Dense 12B Speculative Decoding Showcase (+15.6% MTP Boost)",
   "model_family": "Google Gemma 4 12B (Dense QAT + MTP draft head)",
   "served_alias": "Gemma-4-12B",
   "quantization": "Official QAT Q4_0 + Q4_0 MTP (`n_max=2`) + q4_0 KV",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Runs on **M1\u2013M5**. Keep `--temp 1.0 --top-p 0.95 --top-k 64` (never `temperature=0`).",
+  "chip_notes": "Runs on **M1–M5**. Keep `--temp 1.0 --top-p 0.95 --top-k 64` (never `temperature=0`).",
   "weights": [
     {
       "repo": "google/gemma-4-12B-it-qat-q4_0-gguf",
@@ -42,14 +42,14 @@
     "top_k": 64
   },
   "metrics": {
-    "gates_passed": "6/6",
+    "gates_passed": "6/6 ×2",
     "decode_tps": 20.8,
     "prefill_tps": 41,
     "peak_rss_gib": 7.75,
     "swap_growth_mib": 0.0,
     "track_b_suite": "Track B (16 GB, 28 tasks)",
-    "track_b_score": 71.9,
-    "track_b_raw": "22/28",
-    "track_b_notes": "+15.6% decode vs non-MTP baseline (18.0 tok/s, 50 pref, 5.57 GiB RSS)."
+    "track_b_score": 78.1,
+    "track_b_raw": "24/28",
+    "track_b_notes": "R9 verified 78.1 (24/28, 100% Coding/Tools); 20.7 dec / 40 pref (0 swapouts), +15.6% over non-MTP baseline (18.0)."
   }
 }

@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/inkling-2-mini-4bit",
   "tier": "32gb-36gb",
-  "title": "Inkling-2-Mini 4-Bit (`oMLX 0.8.4` `oQ4e` & `mlx-serve` + `DFlash2` \u00b7 256K)",
-  "badge": "\ud83c\udfc6 Highest Intelligence Under 64 GB (`92.7` Track B v2!)",
+  "title": "Inkling-2-Mini 4-Bit (`oMLX 0.8.4` `oQ4e` & `mlx-serve` + `DFlash2` · 256K)",
+  "badge": "🏆 Highest Intelligence Under 64 GB (`92.7` Track B v2!)",
   "model_family": "Thinking Machines Lab Inkling-2-Mini (26.4B looped VLM MoE)",
   "served_alias": "Inkling-2-Mini-oQ4e-mtp",
   "quantization": "oQ4e MTP (`oMLX`) or MLX 4-bit + BF16 DFlash2 (`mlx-serve`)",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 19.0,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
-  "chip_notes": "Set `a8_prefill_enabled: false` on **M1\u2013M4** Macs (keep `true` on **M5**). `mlx-serve` + `DFlash2` runs cleanly across M1\u2013M5.",
+  "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
+  "chip_notes": "Set `a8_prefill_enabled: false` on **M1–M4** Macs (keep `true` on **M5**). `mlx-serve` + `DFlash2` runs cleanly across M1–M5.",
   "weights": [
     {
       "repo": "mlx-community/Inkling-2-Mini-oQ4e-mtp",
@@ -30,7 +30,7 @@
     "thinking_budget": 3072
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72 + 15m soak (mlx-serve)",
+    "gates_passed": "6/6 ×2 + 15m soak (mlx-serve)",
     "decode_tps": 103.2,
     "prefill_tps": 1829,
     "short_decode_tps": 106.0,
@@ -39,6 +39,6 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 92.7,
     "track_b_raw": "22/24",
-    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. mlx-serve 4-bit + DFlash2: 104.7 Lab / 130.7 chain / 116.8 @64K / 87.5 (20/24) uncapped & TB=3072 (153.8 / 119.5 tok/s) + 15m soak passed."
+    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. mlx-serve 4-bit + DFlash2 (TREE=0): 109.3 / 111.8 Lab (1,836 / 1,864 pref), 87.5 (20/24) TB=3072 at 157.25 short / 122.2 LC + 15m soak passed (monitor upstream #1355 for long-session CJK drift)."
   }
 }

@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "24gb/groot-19b-a3b-q4km",
   "tier": "24gb",
-  "title": "Groot-19B-A3B (`Q4_K_M` \u00b7 256K)",
-  "badge": "\ud83c\udfc6 #1 Easy-Setup Frontier 19B Workhorse (`91.3` 3-Seed Track B v2)",
+  "title": "Groot-19B-A3B (`Q4_K_M` · 256K)",
+  "badge": "🏆 #1 Easy-Setup Frontier 19B Workhorse (`91.3` 3-Seed Track B v2)",
   "model_family": "Groot-19B-A3B (19B total, 3B active MoE)",
   "served_alias": "Groot-19B-A3B",
   "quantization": "Q4_K_M + uncompressed f16 KV",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 14.0,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 24 GB+ Macs",
-  "chip_notes": "Works identically on **M1\u2013M5** Macs! On 16 GB Macs, use [`recipes/16gb/groot-19b-a3b/`](../../16gb/groot-19b-a3b/README.md) (`Q4_0` + `q4_0` KV).",
+  "provenance": "Measured on 128 GB M5 Max · Fits 24 GB+ Macs",
+  "chip_notes": "Works identically on **M1–M5** Macs! On 16 GB Macs, use [`recipes/16gb/groot-19b-a3b/`](../../16gb/groot-19b-a3b/README.md) (`Q4_0` + `q4_0` KV).",
   "weights": [
     {
       "repo": "GrootTeam/Groot-19B-A3B-261023-GGUF",
@@ -32,14 +32,14 @@
     "notes": "Naturally concise; scored 91.3 (64/72) across 3 seeds even uncapped!"
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
-    "decode_tps": 130.1,
-    "prefill_tps": 825,
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 143.2,
+    "prefill_tps": 856,
     "swap_growth_mib": 0.0,
     "soak": "20-min endurance soak passed (0.0 MiB swap)",
     "track_b_suite": "Track B v2 Frontier (24 tasks, 3-seed AST)",
     "track_b_score": 91.3,
     "track_b_raw": "64/72 (86.5 / 93.8 / 93.8)",
-    "track_b_notes": "70.8% Coding, 94.4% Math, 100% Tools, 100% 64K\u2013110K LC; 132.2 short / 78.4 LC tok/s."
+    "track_b_notes": "b12843 Lab: 143.0 / 143.2 dec, 844 / 856 pref (0.0 MiB swap ×2; +10.1% over b12600 130.1). 3-seed AST: 70.8% Coding, 94.4% Math, 100% Tools, 100% 64K-110K LC."
   }
 }

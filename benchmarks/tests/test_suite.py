@@ -62,7 +62,7 @@ REQUIRED_RECIPE_KEYS = {
     "metrics",
 }
 
-VALID_TIERS = {"16gb", "24gb", "32gb-36gb", "48gb-64gb", "128gb"}
+VALID_TIERS = {"8gb", "16gb", "24gb", "32gb-36gb", "48gb-64gb", "128gb"}
 SHA40_RE = re.compile(r"^[0-9a-f]{40}$")
 GENERIC_PERSONAL_PATH_RE = re.compile(
     r"(/Users/(?!<)[A-Za-z0-9._-]+|/Volumes/(?!<)[A-Za-z0-9._-]+|\b[A-Za-z0-9._%+-]+@gmail\.com\b)",
@@ -91,7 +91,7 @@ def _has_personal_leak(txt: str) -> str | None:
 
 def test_all_recipes_valid_schema_and_pins() -> None:
     recipe_files = sorted(RECIPES_DIR.glob("*/*/recipe.json"))
-    assert len(recipe_files) == 28, f"Expected 28 recipe.json files, found {len(recipe_files)}"
+    assert len(recipe_files) == 30, f"Expected 30 recipe.json files, found {len(recipe_files)}"
 
     seen_ids: set[str] = set()
     for rf in recipe_files:
@@ -115,7 +115,7 @@ def test_all_recipes_valid_schema_and_pins() -> None:
 
 def test_all_launch_scripts_executable_and_valid_bash() -> None:
     scripts = sorted(RECIPES_DIR.glob("*/*/*.sh"))
-    assert len(scripts) == 28, f"Expected 28 launch scripts, found {len(scripts)}"
+    assert len(scripts) == 30, f"Expected 30 launch scripts, found {len(scripts)}"
     for sh in scripts:
         mode = sh.stat().st_mode
         assert mode & stat.S_IXUSR, f"{sh} is not executable"

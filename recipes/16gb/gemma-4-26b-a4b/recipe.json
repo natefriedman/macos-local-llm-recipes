@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "16gb/gemma-4-26b-a4b",
   "tier": "16gb",
-  "title": "Gemma 4 26B-A4B (`UD-IQ3_S` & `UD-IQ2_M` \u00b7 `2\u00d764K`)",
-  "badge": "\ud83e\udde0 #2 Overall Intelligence on 16 GB (`96.9` Track B)",
+  "title": "Gemma 4 26B-A4B (`UD-IQ3_S` & `UD-IQ2_M` · `2×64K`)",
+  "badge": "🧠 #2 Overall Intelligence on 16 GB (`96.9` Track B)",
   "model_family": "Google Gemma 4 26B-A4B (26B total, 4B active MoE)",
   "served_alias": "Gemma-4-26B-A4B",
-  "quantization": "UD-IQ3_S (`--n-cpu-moe 2`) or UD-IQ2_M (`100% GPU`)",
+  "quantization": "UD-IQ3_S (`--n-cpu-moe 6`) or UD-IQ2_M (`100% GPU`)",
   "engine": "llama.cpp",
   "engine_version": "b12600+",
   "context_tokens": 65536,
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Runs on **M1\u2013M5**. **Critical rule:** NEVER set `temperature=0` on Gemma 4 \u2014 greedy decoding caused 10/10 reasoning loops (`68.8`). Always keep `--temp 1.0 --top-p 0.95 --top-k 64` (already baked in!).",
+  "chip_notes": "Runs on **M1–M5**. **Critical rule:** NEVER set `temperature=0` on Gemma 4 — greedy decoding caused 10/10 reasoning loops (`68.8`). Always keep `--temp 1.0 --top-p 0.95 --top-k 64` (already baked in!).",
   "weights": [
     {
       "repo": "unsloth/gemma-4-26B-A4B-it-GGUF",
@@ -35,14 +35,14 @@
     "notes": "Mandatory! Greedy T=0 breaks Gemma 4 into circular thinking loops (-21.8 pts)."
   },
   "metrics": {
-    "gates_passed": "6/6",
-    "decode_tps": 24.5,
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 25.5,
     "prefill_tps": 80,
-    "peak_rss_gib": 11.1,
+    "peak_rss_gib": 11.08,
     "swap_growth_mib": 0.0,
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 96.9,
     "track_b_raw": "27/28",
-    "track_b_notes": "UD-IQ3_S (ncmoe 2): 100% Coding, 100% Tools, 100% 16K\u201332K Recall. UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, 90.6 Track B (25/28)."
+    "track_b_notes": "UD-IQ3_S (ncmoe 6): 25.5 / 22.2 dec, 80 / 78 pref, 12.36 GiB wired peak; 96.9 (27/28) Track B (100% Coding/Tools/16-32K). UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, 93.8 (26/28) Track B."
   }
 }

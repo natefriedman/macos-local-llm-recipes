@@ -51,10 +51,10 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`24.5 tok/s`** |
+| **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
+| **Decode Speed** | **`25.5 tok/s`** (`--n-cpu-moe 6`; `28.6 tok/s` on `UD-IQ2_M`) |
 | **Prefill Speed** | **`80 tok/s`** |
-| **Intelligence (Track B (16 GB, 28 tasks))** | **`96.9`** (`27/28`) — UD-IQ3_S (ncmoe 2): 100% Coding, 100% Tools, 100% 16K–32K Recall. UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, 90.6 Track B (25/28). |
+| **Intelligence (Track B (16 GB, 28 tasks))** | **`96.9`** (`27/28`) — UD-IQ3_S (`--n-cpu-moe 6`): 100% Coding, 100% Tools, 100% 16K–32K Recall. UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, `93.8` Track B (`26/28`). |
 | **macOS Swap Growth** | **`0.0 MiB`** |
 
 ## Verified Variants
@@ -66,7 +66,7 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 ## Technical Details & Why These Settings Work
 
-- `--n-cpu-moe 2` + `-b 256 -ub 128`: keeps 3-bit `UD-IQ3_S` cleanly under the `10.67 GiB` Metal GPU wired limit (do not raise `-ub` to `256` on 16 GB — we verified `ub256` OOMs!).
+- `--n-cpu-moe 6` + `-b 256 -ub 128`: lifts decode `24.5 → 25.5 tok/s` while lowering peak wired memory (`12.36 GiB` peak wired, `11.08 GiB` RSS) vs `--n-cpu-moe 2` (do not raise `-ub` to `256` on 16 GB — we verified `ub256` OOMs!).
 - `--temp 1.0 --top-p 0.95 --top-k 64`: Google's official sampling eliminates greedy loop failures (`+21.8 pts` jump).
 - `--chat-template-kwargs '{"enable_thinking":true}'`: ensures separate reasoning works across every client.
 

@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/ornith-1.5-9b",
   "tier": "16gb",
-  "title": "Ornith-1.5-9B (`oMLX 0.8.4` 4-bit + `TB=2048` \u00b7 `2\u00d764K`)",
-  "badge": "\ud83e\udeb6 Compact 4.7 GiB Reasoning Model",
+  "title": "Ornith-1.5-9B (`oMLX 0.8.4` 4-bit + `TB=2048` · `2×64K`)",
+  "badge": "🪶 Compact 4.7 GiB Reasoning Model",
   "model_family": "Ornith-1.5-9B (9B dense reasoning)",
   "served_alias": "Ornith-1.5-9B-MLX-4bit",
   "quantization": "Official MLX 4-bit affine + 4-bit TurboQuant KV",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Runs on **M1\u2013M5**. Note: when using `oMLX 0.8.4` with `2\u00d764K`, always send an explicit `max_tokens` (e.g., `4096\u20138192`) from your client rather than leaving `max_tokens=65536`.",
+  "chip_notes": "Runs on **M1–M5**. Note: when using `oMLX 0.8.4` with `2×64K`, always send an explicit `max_tokens` (e.g., `4096–8192`) from your client rather than leaving `max_tokens=65536`.",
   "weights": [
     {
       "repo": "ornith-ai/Ornith-1.5-9B-MLX-4bit",
@@ -33,10 +33,10 @@
     "thinking_budget": 2048
   },
   "metrics": {
-    "gates_passed": "6/6",
-    "decode_tps": 33.3,
-    "prefill_tps": 56,
-    "peak_rss_gib": 4.69,
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 33.9,
+    "prefill_tps": 136,
+    "peak_rss_gib": 5.4,
     "swap_growth_mib": 0.0,
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 84.4,

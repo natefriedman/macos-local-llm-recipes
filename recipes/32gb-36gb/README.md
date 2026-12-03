@@ -13,7 +13,7 @@
 | :--- | :--- | :---: | :--- | :---: | :--- |
 | 🏆 **Highest Intelligence in 32 GB (4-bit + Vision)** | **[Inkling-2-Mini 4-bit (`oMLX` / `mlx-serve`)](inkling-2-mini-4bit/README.md)** | 🟡 Moderate | `103–106 tok/s` (`oMLX`) · `130.7` (`mlx-serve`) | **`92.7`** (`22/24`, `oMLX TB=3072`) | Set `a8_prefill_enabled: false` on M1–M4 |
 | 🚀 **All-Time Fastest Speed King (~215 words/sec!)** | **[Nemotron-3.5-Lightning-30B (`4-bit + MTP`)](nemotron-3.5-lightning-30b/README.md)** | 🔴 Advanced (`TensorFold`) | **`288.9 tok/s`** Lab · `281.7 @64K` | `74.0` (`17/24`, `TB=3072`) | Best on M5; scales by bandwidth on M1–M4 |
-| 🥇 **Fastest Easy-Setup 35B MoE (`#1 Global`)** | **[Ornith-1.5-35B-A3B (`Q4_K_M + MTP`)](ornith-1.5-35b-a3b-q4km/README.md)** | 🟢 Easy (`llama.cpp`) | **`141.3 tok/s`** Lab · `161.4` short | **`86.5`** (`20/24`, `RB=3072`) | Works on **M1–M5** (`q8_0` KV recommended on 32 GB) |
+| 🥇 **Fastest Easy-Setup 35B MoE (`#1 Global`)** | **[Ornith-1.5-35B-A3B (`Q4_K_M + MTP`)](ornith-1.5-35b-a3b-q4km/README.md)** | 🟢 Easy (`llama.cpp`) | **`145.9 tok/s`** Lab (`b12843`) · `161.4` short | **`86.5`** (`20/24`, `RB=3072`) | Works on **M1–M5** (`q8_0` KV recommended on 32 GB) |
 | 🧠 **Deep Math/Logic 27B (`100%` Math/Tools/LC)** | **[Qwen3.8-27B-Pi (`Q4_K_M`)](qwen3.8-27b-pi/README.md)** | 🟢 Easy (`llama.cpp`) | `28.2 tok/s` dec / `265` pref | **`90.6`** (`21/24`, `RB=2048`) | Works on **M1–M5** |
 | ✨ **Fastest Dense 27B (`#1 Global`)** | **[Swift-1.5-Qwen3.8-27B (`oQ4e + MTP`)](swift-1.5-qwen3.8-27b/README.md)** | 🟡 Moderate (`oMLX 0.8.4`) | **`64.4 tok/s`** Lab / `758` pref | **`86.5`** (`20/24`, `TB=3072`) | Strictly beats base `Qwen3.8-27B`; set `A8=false` on M1–M4 |
 | 🖼️ **Best 4-Bit Multimodal Gemma** | **[Gemma 4 26B-A4B (`QAT4 + VLM MTP`)](gemma-4-26b-a4b-qat4/README.md)** | 🟡 Moderate (`oMLX 0.8.4`) | `83.2 tok/s` Lab / `1,446` pref | `80.2` (`19/24`, `TB=3072`) | Vision + thinking budgets work cleanly on `oMLX 0.8.4` |
@@ -26,8 +26,8 @@
 | Recipe | Engine | Quant | Context | Download Size | Lab Decode / Prefill | Track B v2 (24 tasks) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
 | **[nemotron-3.5-lightning-30b](nemotron-3.5-lightning-30b/README.md)** ★ | `TensorFold 1.3.7` | `MLX 4-bit + MTP` | `256K` | `17.0 GiB` | **`288.9`** / `2,213` | `74.0` (`17/24`, `TB=3072`) |
-| **[inkling-2-mini-4bit](inkling-2-mini-4bit/README.md)** ★ | `oMLX 0.8.4` / `mlx-serve` | `oQ4e MTP` / `4-bit + DFlash2` | `256K` | `16.0 GiB` | `103.2` / `104.7` (`116.8 @64K`) | **`92.7`** (`22/24`, `oMLX TB=3072`) |
-| **[ornith-1.5-35b-a3b-q4km](ornith-1.5-35b-a3b-q4km/README.md)** ★ | `llama.cpp b12600` | `Q4_K_M` + `draft-mtp` | `256K` | `20.0 GiB` | **`141.3`** / `761` (`98.9 @64K`) | **`86.5`** (`20/24`, `RB=3072`) |
+| **[inkling-2-mini-4bit](inkling-2-mini-4bit/README.md)** ★ | `oMLX 0.8.4` / `mlx-serve` | `oQ4e MTP` / `4-bit + DFlash2` | `256K` | `16.0 GiB` | `103.2` / `111.8` (`TREE=0`, `157.3` short) | **`92.7`** (`22/24`, `oMLX TB=3072`) |
+| **[ornith-1.5-35b-a3b-q4km](ornith-1.5-35b-a3b-q4km/README.md)** ★ | `llama.cpp b12843` | `Q4_K_M` + `draft-mtp` | `256K` | `20.0 GiB` | **`145.9`** / `763` (`98.9 @64K`) | **`86.5`** (`20/24`, `RB=3072`) |
 | **[swift-1.5-qwen3.8-27b](swift-1.5-qwen3.8-27b/README.md)** ★ | `oMLX 0.8.4` | `oQ4e-mtp` (`A8` / `A16`) | `128K` | `16.0 GiB` | **`64.4`** / `758` (`61.5` A16) | **`86.5`** (`20/24`, `TB=3072`) |
 | **[qwen3.8-27b-pi](qwen3.8-27b-pi/README.md)** ★ | `llama.cpp b12600` | `Q4_K_M` (`f16` KV) | `256K` | `15.4 GiB` | `28.2` / `265` | **`90.6`** (`21/24`, `RB=2048`) |
 | **[gemma-4-26b-a4b-qat4](gemma-4-26b-a4b-qat4/README.md)** | `oMLX 0.8.4` | `QAT-MLX-4bit` + `VLM MTP` | `256K` | `15.8 GiB` | `83.2` / `1,446` | `80.2` (`19/24`, `TB=3072`) |
