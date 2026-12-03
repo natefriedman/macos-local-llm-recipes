@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "hardware": {
+    "machine": "Apple M2 MacBook Air (15-inch, fanless, Mac14,15)",
+    "gpu_cores": 10,
+    "memory_gb": 8,
+    "macos_version": "15.8.3",
+    "iogpu_wired_limit_mb": 0,
+    "default_metal_cap_gib": 5.33,
+    "bandwidth_nominal_gbs": 100.0,
+    "bandwidth_measured_gbs": 91.0,
+    "fp16_gemm_tflops": 3.36
+  },
+  "verified_recipes": [
+    {
+      "recipe_id": "8gb/lfm3-1.7b",
+      "model": "LFM3-1.7B",
+      "quant": "QAD-Q4_0 (q8_0 KV)",
+      "engine": "llama.cpp b12843",
+      "context": "128K",
+      "gates": "6/6 x2 + 15m soak",
+      "decode_tps": 69.2,
+      "prefill_tps": 444,
+      "peak_rss_gib": 2.08,
+      "soak_decode_tps": 61.7,
+      "track_b_score": 87.5,
+      "track_b_raw": "24/28",
+      "pareto_champion": true
+    },
+    {
+      "recipe_id": "8gb/bonsai-2-9b",
+      "model": "Ternary-Bonsai-2-9B",
+      "quant": "Q2_0 (q4_0 KV, ub128)",
+      "engine": "llama.cpp b12843",
+      "context": "64K",
+      "gates": "6/6 x2 + 15m soak",
+      "decode_tps": 17.2,
+      "prefill_tps": 102,
+      "peak_rss_gib": 3.34,
+      "soak_decode_tps": 15.9,
+      "track_b_score": 78.1,
+      "track_b_raw": "22/28",
+      "pareto_champion": true
+    }
+  ]
+}

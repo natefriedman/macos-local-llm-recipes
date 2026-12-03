@@ -31,7 +31,7 @@ CMD=(
   -np
   2
   --n-cpu-moe
-  2
+  6
   -fit
   off
   -fa

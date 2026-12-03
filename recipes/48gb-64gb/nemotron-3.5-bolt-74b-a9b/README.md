@@ -7,16 +7,16 @@
 
 ## Plain-English Summary
 
-First Apple Silicon recipe for NVIDIA's 74B hybrid Bolt model at full `256K` context (`21 GiB` download). Qualified `6/6 ×2` cleanly at **`19.6 tok/s`** (~15 words/sec, steady reading pace) on M5 Max.
+First Apple Silicon recipe for NVIDIA's 74B hybrid Bolt model at full `256K` context (`21 GiB` download). On **`llama.cpp b12843` Metal**, it jumped **+2.85× in decode and +3.57× in prefill** over `b12600`, qualifying `6/6 ×2` cleanly at **`55.8 tok/s` / `685 tok/s` prefill** (~42 words/sec, faster than reading!) with `0.0 MiB` swap on M5 Max.
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Steady reading pace (`19.6 tok/s`, ~15 words/sec on M5 Max) |
+| **What It Feels Like** | Faster than reading (`55.8 tok/s`, ~42 words/sec on M5 Max with `llama.cpp b12843`) |
 | **Context Memory** | 256K (~600 pages) |
 | **Multitasking Headroom** | 🟡 Moderate on 48 GB; 🟢 Plenty on 64 GB+ |
 | **Download Size** | `~21.0 GiB` *(keep ≥ 20 GiB extra SSD free)* |
 | **Vision (Images)** | ❌ Text / Code / Tools only |
-| **Chip Compatibility** | Runs on **M1–M5** (best on Max/Ultra chips with ≥ 400 GB/s bandwidth to stay above 15 tok/s). |
+| **Chip Compatibility** | Runs on **M1–M5** — be sure to install **`llama.cpp b12843+`** (older `b12600` ran at `19.6 tok/s`). |
 
 ---
 
@@ -52,9 +52,9 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`19.6 tok/s`** |
-| **Prefill Speed** | **`197 tok/s`** |
-| **Intelligence** | Passed 6/6 twice identically (19.6 / 19.6 tok/s, 192 / 197 pref). |
+| **Decode Speed (`b12843`)** | **`55.8 tok/s`** (`55.1 / 55.8` ×2; `b12600` was `19.6 tok/s`) |
+| **Prefill Speed (`b12843`)** | **`685 tok/s`** (`664 / 685` ×2; `b12600` was `197 tok/s`) |
+| **Intelligence** | Passed 6/6 twice on `llama.cpp b12843` Metal (`0.0 MiB` swap ×2). |
 | **macOS Swap Growth** | **`0.0 MiB`** |
 
 ---

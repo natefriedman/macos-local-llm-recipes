@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "8gb/bonsai-2-9b",
+  "tier": "8gb",
+  "title": "Ternary-Bonsai-2-9B (`Q2_0` · 64K for 8 GB Macs)",
+  "badge": "🧠 Full 9B Reasoning Model in 3.3 GiB on Fanless 8 GB Air (`78.1` Track B)",
+  "model_family": "Prism ML Ternary-Bonsai-2-9B (9B Qwen3.5-based ternary reasoning)",
+  "served_alias": "Bonsai-2-9B",
+  "quantization": "Official Ternary Q2_0 + q4_0 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12843+",
+  "context_tokens": 65536,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 2.56,
+  "peak_rss_gib": 3.34,
+  "zero_sudo": true,
+  "measured_on": "Apple M2 MacBook Air 8 GB (10-core GPU, 91.0 GB/s measured)",
+  "provenance": "Physically measured on fanless 8 GB M2 MacBook Air",
+  "chip_notes": "Runs on **every 8 GB+ M1–M5 Mac**. On 16 GB+ Macs, use [`recipes/16gb/bonsai-2-9b/`](../../16gb/bonsai-2-9b/README.md) for 256K `q8_0` KV.",
+  "weights": [
+    {
+      "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
+      "revision": "5b2abb02362efbed46bbe204014b02837778b2c2",
+      "files": [
+        "Ternary-Bonsai-2-9B-Q2_0.gguf"
+      ],
+      "local_subdir": "bonsai-2-9b"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0,
+    "presence_penalty": 1.0,
+    "repeat_penalty": 1.0,
+    "repeat_last_n": 64,
+    "reasoning_budget": 2048
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 17.2,
+    "prefill_tps": 102,
+    "peak_rss_gib": 3.34,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min fanless soak passed (15.9 tok/s, 12 turns, 0 errors, 3.28 GiB RSS)",
+    "track_b_suite": "Track B (16 GB/8 GB, 28 tasks, RB=2048)",
+    "track_b_score": 78.1,
+    "track_b_raw": "22/28",
+    "track_b_notes": "RB=2048: 100% Tools, 100% Math, 0 truncations. Pass 2 confirmed 16.8 dec / 102 pref (3.19 GiB RSS)."
+  }
+}

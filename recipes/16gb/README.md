@@ -48,12 +48,12 @@ Every recipe in this folder fits inside the **same `~10.67 GiB` default GPU cap*
 | **[groot-19b-a3b](groot-19b-a3b/README.md)** ★ | `llama.cpp b12843` | `Q4_0` (`q4_0` KV) | `128K` | **`47.6`** | `169` | `7.31 GiB` | `10.3 GiB` | **`100.0`** (`28/28`) |
 | **[lfm2.5-24b-a2b](lfm2.5-24b-a2b/README.md)** ★ | `llama.cpp b12600/b12843` | `QAD-Q2_K_L` (`q8_0`/`q4_0` KV) | `128K` | **`62.1`** | `292–315` | `4.75–10.41 GiB` | `8.9 GiB` | **`90.6`** (`25/28`) |
 | **[lfm3-vl-2b](lfm3-vl-2b/README.md)** ★ | `llama.cpp b12600` | `QAD-Q4_0` + Vision | `2×125K` | **`110.2`** | **`592`** | `3.13 GiB` | `1.9 GiB` | `50.0` (`15/28`, 100% Tools) |
-| **[gemma-4-26b-a4b](gemma-4-26b-a4b/README.md)** ★ | `llama.cpp b12600` | `UD-IQ3_S` (`ncmoe 2`) / `UD-IQ2_M` | `2×64K` | `24.5` / `28.6` | `80` / `86` | `11.1` / `10.1 GiB` | `10.6` / `9.2 GiB` | **`96.9`** / `90.6` |
-| **[nemotron-3.5-bolt-e4b](nemotron-3.5-bolt-e4b/README.md)** | `llama.cpp b12600` | `Q4_0` (`f16` KV) | `2×64K` | `44.4` | `220` | `6.64 GiB` | `5.0 GiB` | **`90.6`** (`26/28`) |
-| **[qwen3.5-9b](qwen3.5-9b/README.md)** | `oMLX 0.8.4` / `llama.cpp` | `MLX 4-bit` (`TB=2048`) | `128K` | `33.9` (`20.6` llama) | `111` | `5.35 GiB` | `5.2 GiB` | **`87.5`** (`24/28`, +28.1 pts!) |
+| **[gemma-4-26b-a4b](gemma-4-26b-a4b/README.md)** ★ | `llama.cpp b12600` | `UD-IQ3_S` (`ncmoe 6`) / `UD-IQ2_M` | `2×64K` | `25.5` / `28.6` | `80` / `86` | `11.1` / `10.2 GiB` | `10.6` / `9.2 GiB` | **`96.9`** / `93.8` |
+| **[nemotron-3.5-bolt-e4b](nemotron-3.5-bolt-e4b/README.md)** | `llama.cpp` / `oMLX 0.8.4` | `Q4_0` (`f16` KV) / `MLX 4-bit` | `2×64K` / `128K` | `44.4` / `46.7` | `220` / `222` | `6.64` / `4.86 GiB` | `5.0 GiB` | **`90.6`** / `84.4` |
+| **[qwen3.5-9b](qwen3.5-9b/README.md)** | `oMLX 0.8.4` / `llama.cpp` | `MLX 4-bit` (`TB=2048`) | `128K` | `33.9` (`20.6` llama) | `120` | `5.43 GiB` | `5.2 GiB` | **`87.5`** (`24/28`, +28.1 pts!) |
 | **[ornith-1.5-35b-a3b](ornith-1.5-35b-a3b/README.md)** | `llama.cpp b12843` | `IQ2_XXS` (`RB=2048`) | `128K` | `41.2` | `138` | `6.87 GiB` | `9.6 GiB` | **`84.4`** (`23/28`) |
-| **[ornith-1.5-9b](ornith-1.5-9b/README.md)** | `oMLX 0.8.4` / `llama.cpp` | `MLX 4-bit` (`TB=2048`) | `2×64K` | `33.3` (`27.3` llama) | `56` (`141` llama) | `4.69 GiB` | `5.2 GiB` | **`84.4`** (`23/28`) |
-| **[gemma-4-12b](gemma-4-12b/README.md)** | `llama.cpp b12600` | `QAT Q4_0` + `Q4 MTP2` | `2×64K` | `20.8` (`18.0` plain) | `41` (`50` plain) | `7.75 GiB` | `7.6 GiB` | `71.9` (`22/28`) |
+| **[ornith-1.5-9b](ornith-1.5-9b/README.md)** | `oMLX` / `llama.cpp` | `MLX 4-bit` (`TB=2048`) | `2×64K` | `33.9` (`27.3` llama) | `136` (`141` llama) | `5.40 GiB` | `5.2 GiB` | **`84.4`** (`23/28`) |
+| **[gemma-4-12b](gemma-4-12b/README.md)** | `llama.cpp b12600` | `QAT Q4_0` + `Q4 MTP2` | `2×64K` | `20.7` (`18.0` plain) | `40` (`50` plain) | `7.98 GiB` | `7.6 GiB` | **`78.1`** (`24/28`) |
 | **[bonsai-2-9b](bonsai-2-9b/README.md)** | `llama.cpp b12600` | `Ternary Q2_0` (`q8_0` KV) | `256K` | `26.9` | `60` | `6.99 GiB` | `2.8 GiB` | *6/6 Qualified* |
 
 *(Interested in our patched `Inkling-2-Mini EXL3` `93.8/100` study or `51.6 tok/s` `mlx-serve` runs on 16 GB? See [`recipes/experimental/README.md`](../experimental/README.md).)*

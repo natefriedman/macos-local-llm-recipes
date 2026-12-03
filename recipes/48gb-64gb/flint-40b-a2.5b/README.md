@@ -52,8 +52,8 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`106.7 tok/s`** |
-| **Prefill Speed** | **`2,064 tok/s`** |
+| **Decode Speed** | **`115.2 tok/s`** (`llama.cpp b12843` `6/6 ×2`: `114.1 / 115.2`; `b12600`: `106.7`) |
+| **Prefill Speed** | **`2,044 tok/s`** (`b12843`: `1,883 / 2,044`) |
 | **Intelligence (Track B v2 Frontier (24 tasks))** | **`81.2`** (`20/24`) — RB=3072: 75.0% Coding, 100% Math, 100% Tools, 50% 64K-110K LC, 0 truncs, 17.4s median task wall. |
 | **2-Client Contended TTFT (during 56K prefill)** | **`2.9 s`** (`10.5×` faster than default batching) |
 | **macOS Swap Growth** | **`0.0 MiB`** |

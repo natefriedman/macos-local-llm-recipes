@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "id": "48gb-64gb/nemotron-3.5-bolt-74b-a9b",
   "tier": "48gb-64gb",
-  "title": "Nemotron-3.5-Bolt-74B-A9B (`24GB` Quant \u00b7 256K)",
-  "badge": "\ud83e\udde9 74B Hybrid Architecture at Full 256K",
+  "title": "Nemotron-3.5-Bolt-74B-A9B (`24GB` Quant · 256K)",
+  "badge": "🧩 74B Hybrid Architecture at Full 256K",
   "model_family": "NVIDIA Nemotron-3.5-Bolt-74B-A9B (74B total, 9B active hybrid)",
   "served_alias": "nemotron-3.5-bolt",
   "quantization": "Official 24GB GGUF",
   "engine": "llama.cpp",
-  "engine_version": "b12600+",
+  "engine_version": "b12843+",
   "context_tokens": 262144,
   "slots": 1,
   "vision": false,
@@ -16,8 +16,8 @@
   "peak_rss_gib": 26.0,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 48\u201364 GB+ Macs",
-  "chip_notes": "Runs on **M1\u2013M5** (best on Max/Ultra chips with \u2265 400 GB/s bandwidth to stay above 15 tok/s).",
+  "provenance": "Measured on 128 GB M5 Max · Fits 48–64 GB+ Macs",
+  "chip_notes": "Runs on **M1–M5** — use **`llama.cpp b12843+`** for a **+2.85× decode (`19.6 → 55.8 tok/s`) and +3.57× prefill (`197 → 685 tok/s`)** Metal gain!",
   "weights": [
     {
       "repo": "nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF",
@@ -32,13 +32,13 @@
     "notes": "Standard model defaults."
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
-    "decode_tps": 19.6,
-    "prefill_tps": 197,
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 55.8,
+    "prefill_tps": 685,
     "swap_growth_mib": 0.0,
-    "track_b_suite": "6-Gate Qualified \u00d72 (Track B v2 not run)",
+    "track_b_suite": "6-Gate Qualified ×2 (b12843)",
     "track_b_score": null,
     "track_b_raw": null,
-    "track_b_notes": "Passed 6/6 twice identically (19.6 / 19.6 tok/s, 192 / 197 pref)."
+    "track_b_notes": "llama.cpp b12843 Metal passed 6/6 twice (55.1 / 55.8 tok/s decode, 664 / 685 tok/s prefill, 0.0 MiB swap ×2) — +2.85× decode and +3.57× prefill over b12600 (19.6 / 197)."
   }
 }
