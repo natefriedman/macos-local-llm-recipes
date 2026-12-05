@@ -44,6 +44,6 @@
 
 ## Essential 128 GB macOS Tips
 
-- **Pin `oMLX 0.8.0` for `Flash-Next` and `GLM-320B`; use `oMLX 0.8.4` for `HY-4.0-Flash`** (see [`engines/omlx.md`](../../engines/omlx.md)).
+- **Match each recipe's pinned `oMLX` environment (`0.8.0` for `Flash-Next` / `GLM-320B`, `0.8.4` for `HY-4.0-Flash`)** (see [`engines/omlx.md`](../../engines/omlx.md)).
 - **Turn on `8 GB` hot prefix cache** (or `4 GB` hot + `16 GB` persistent SSD cache) on `Qwen3.8-Flash-Next` for coding sessions — cuts warm 116K–119K waits **8×–14×**!
 - **M3/M4 Max 128 GB note:** Disable `a8_prefill_enabled` (set to `false`) on non-M5 Macs.

@@ -1,7 +1,7 @@
 # GLM-5.3-Flash 320B (`oMLX 0.8.0` `oQ2e` · 94% Resident · 128K)
 
 > **🐘 320B SSD Expert Offload (`48.1 tok/s @32K` · `0.0 MiB` Swap)**  
-> **Minimum Mac Memory:** `128GB` · **Verification:** Physically measured on 128 GB M5 Max · **Setup:** 🟡 Moderate (5 min · **MUST pin `oMLX 0.8.0`!**)
+> **Minimum Mac Memory:** `128GB` · **Verification:** Physically measured on 128 GB M5 Max · **Setup:** 🟡 Moderate (5 min · `oMLX 0.8.0`)
 
 ---
 
@@ -23,7 +23,7 @@ First sub-256 GB Apple Silicon recipe to qualify a **320-billion-parameter model
 ## Step-by-Step Quick Start
 
 ### 1. Install the Engine (`oMLX`)
-Follow [`engines/omlx.md`](../../../engines/omlx.md) to install **`oMLX 0.8.0 (CRITICAL — do NOT use 0.8.4!)`** (takes ~2–5 minutes once).
+Follow [`engines/omlx.md`](../../../engines/omlx.md) to install **`oMLX 0.8.0`** (takes ~2–5 minutes once).
 
 ### 2. Download the Exact Pinned Weights (to `~/models/` — outside iCloud Drive!)
 ```bash

@@ -8,7 +8,7 @@
   "served_alias": "GLM-5.3-Flash-oQ2e-mtp",
   "quantization": "Jundot oQ2e MTP (`94%` resident experts, `6%` NVMe SSD offload)",
   "engine": "oMLX",
-  "engine_version": "0.8.0 (CRITICAL \u2014 do NOT use 0.8.4!)",
+  "engine_version": "0.8.0",
   "context_tokens": 131072,
   "slots": 1,
   "vision": false,
