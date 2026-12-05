@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from . import __version__
+from .check_cmd import format_check_report, run_check
 from .client import detect_model, normalize_base_url
 from .concurrency import run_parallel_shootout, run_two_client_hol
 from .cortheon_runner import run_cortheon
@@ -27,6 +28,21 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     sub = ap.add_subparsers(dest="cmd", required=True)
+
+    # 0. check (thin read-only server & Mac diagnostic)
+    p_chk = sub.add_parser(
+        "check",
+        help="Read-only check of your running local server (Ollama/LM Studio/oMLX/llama.cpp): visible answers, tools, speed & swap-out",
+    )
+    p_chk.add_argument("--base-url", default=None, help="Server URL (auto-detects localhost Ollama/LM Studio/8080/8000 if omitted)")
+    p_chk.add_argument("--model", default=None, help="Served model ID (auto-detected from /v1/models if omitted)")
+    p_chk.add_argument("--context-tokens", type=int, default=8192, help="Target context size for recall/speed probe (default: 8192)")
+    p_chk.add_argument("--passes", type=int, default=2, help="Number of same-pass timed context/speed runs (default: 2)")
+    p_chk.add_argument("--min-decode-tps", type=float, default=15.0)
+    p_chk.add_argument("--max-swap-mib", type=float, default=128.0)
+    p_chk.add_argument("--detect-only", action="store_true", help="Inspect Mac hardware & running localhost ports only (zero inference)")
+    p_chk.add_argument("--json", action="store_true", help="Output raw JSON receipt instead of plain-English summary")
+    p_chk.add_argument("--out", type=Path, default=None, help="Optional path to save JSON receipt")
 
     # 1. metal
     p_metal = sub.add_parser("metal", help="Measure stabilized Metal GPU memory bandwidth (GB/s) & FP16 GEMM (TFLOP/s)")
@@ -94,6 +110,23 @@ def main(argv: list[str] | None = None) -> int:
     p_cort.add_argument("--out", type=Path, default=None)
 
     args = ap.parse_args(argv)
+
+    if args.cmd == "check":
+        res = run_check(
+            args.base_url,
+            model=args.model,
+            context_tokens=args.context_tokens,
+            passes=args.passes,
+            min_decode_tps=args.min_decode_tps,
+            max_swap_out_mib=args.max_swap_mib,
+            detect_only=args.detect_only,
+            out_path=args.out,
+        )
+        if args.json:
+            _print_json(res)
+        else:
+            print(format_check_report(res))
+        return 0 if res.get("status") in ("passed", "detected") else 1
 
     if args.cmd == "metal":
         _print_json(run_metal_probe(repeats=args.repeats, copy_iterations=args.copies, out_path=args.out))

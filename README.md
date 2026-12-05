@@ -2,7 +2,11 @@
 
 **Best-in-class, reproducible local AI configurations for Apple Silicon Macs — organized by unified memory, explained in plain English, and backed by a standalone benchmark suite.**
 
-Every recommended recipe in this repository runs on **out-of-the-box macOS** (default GPU memory limits, **zero `sudo` tweaks**, zero kernel hacks) and has been empirically verified for real-world coding, math, tool calling, long-context recall (64K–256K), sustained stability, and typing speed.
+Every recommended recipe in this repository runs on **out-of-the-box macOS** (default GPU memory limits, **zero `sudo` tweaks**, zero kernel hacks) and has been empirically verified for real-world coding, math, tool calling, long-context recall (32K–256K), sustained stability, and typing speed.
+
+- **Interactive Lookup:** Open **[`docs/index.html`](docs/index.html)** *(or machine-readable [`docs/records.json`](docs/records.json))* to filter all 38 recipes by Mac RAM, engine, zero-swap status, and 4 honest badges.
+- **Test Your Current Setup (Read-Only):** Already running Ollama, LM Studio, `llama.app`, `oMLX`, or `llama.cpp`? Run `macos-llm-bench check` (zero server launches, zero model-code execution) to inspect visible answers, first-visible-token latency, tools, speed, and `vm_stat` swap-out bytes.
+- **10-User Clean-Install Pilot:** Follow **[`docs/pilot-protocol.md`](docs/pilot-protocol.md)** to test clean-install setup and submit an outside Mac receipt.
 
 ---
 
@@ -72,6 +76,9 @@ git clone https://github.com/natefriedman/macos-local-llm-recipes.git
 cd macos-local-llm-recipes
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[metal]"
+
+# 0. Read-only check of any already-running server (Ollama / LM Studio / oMLX / llama.cpp)
+macos-llm-bench check
 
 # 1. Measure your Mac's real Metal memory bandwidth & FP16 compute
 macos-llm-bench metal

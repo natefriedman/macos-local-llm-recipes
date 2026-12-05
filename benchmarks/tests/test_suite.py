@@ -25,6 +25,7 @@ if str(BENCH_DIR) not in sys.path:
     sys.path.insert(0, str(BENCH_DIR))
 
 from macos_llm_bench import (  # noqa: E402
+    check_cmd,
     client,
     concurrency,
     metal_probe,
@@ -77,7 +78,7 @@ FORBIDDEN_TOKEN_SHA256 = frozenset({
     "dffca7322438e763d877f9a1bfd70477b99d2f4188c853c06ce571888bd7fe41",
 })
 TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{4,}")
-SCANNED_SUFFIXES = {".md", ".py", ".json", ".sh", ".toml", ".yml", ".yaml", ".txt"}
+SCANNED_SUFFIXES = {".md", ".py", ".json", ".sh", ".toml", ".yml", ".yaml", ".txt", ".html"}
 
 
 def _has_personal_leak(txt: str) -> str | None:
@@ -250,8 +251,133 @@ def test_cli_help_and_version() -> None:
     env = dict(os.environ, PYTHONPATH=str(BENCH_DIR))
     res = subprocess.run([sys.executable, "-m", "macos_llm_bench.cli", "--help"], capture_output=True, text=True, env=env)
     assert res.returncode == 0
-    for sub in ("metal", "readiness", "track-b-16gb", "track-b-frontier", "soak", "concurrency", "cortheon"):
+    for sub in ("check", "metal", "readiness", "track-b-16gb", "track-b-frontier", "soak", "concurrency", "cortheon"):
         assert sub in res.stdout
+
+
+def test_read_only_check_command() -> None:
+    def _fake_stream_ok(base_url, model, messages, **kwargs):
+        last = messages[-1]["content"]
+        if "90 miles" in last:
+            return {
+                "content": "FINAL: 60",
+                "reasoning": "90 / 1.5 = 60",
+                "finish_reason": "stop",
+                "prompt_tokens": 32,
+                "completion_tokens": 24,
+                "ttft_s": 0.08,
+                "visible_ttft_s": 0.25,
+                "decode_tps": 52.0,
+                "prefill_tps": 400.0,
+            }
+        return {
+            "content": "ALPHA_CODE=CEDAR-7429 BETA_CODE=QUARTZ-3185\n- Bandwidth governs decode.",
+            "reasoning": "",
+            "finish_reason": "stop",
+            "prompt_tokens": 2048,
+            "completion_tokens": 48,
+            "ttft_s": 0.4,
+            "visible_ttft_s": 0.42,
+            "decode_tps": 48.5,
+            "prefill_tps": 5120.0,
+        }
+
+    def _fake_chat_tool(base_url, model, messages, **kwargs):
+        return {
+            "content": "",
+            "reasoning": "",
+            "tool_calls": [
+                {
+                    "id": "call_1",
+                    "type": "function",
+                    "function": {
+                        "name": "lookup_flight_gate",
+                        "arguments": json.dumps({"flight_code": "UA418", "airport": "SFO"}),
+                    },
+                }
+            ],
+            "finish_reason": "tool_calls",
+        }
+
+    hw_stub = {
+        "os": "Darwin",
+        "arch": "arm64",
+        "macos_version": "15.8.3",
+        "chip": "Apple M1 Pro",
+        "memory_gb": 16,
+        "iogpu_wired_limit_mb": 0,
+        "default_wired_cap": True,
+        "on_ac_power": True,
+    }
+    mem_clean = {"swapouts": 100, "page_size_bytes": 16384, "free_disk_gib": 80.0}
+    mem_spike = {"swapouts": 20000, "page_size_bytes": 16384, "free_disk_gib": 80.0}
+
+    with (
+        mock.patch.object(check_cmd, "get_hardware_summary", return_value=hw_stub),
+        mock.patch.object(check_cmd, "detect_model", return_value="mock-model"),
+        mock.patch.object(check_cmd, "stream_chat_completion", side_effect=_fake_stream_ok),
+        mock.patch.object(check_cmd, "chat_completion", side_effect=_fake_chat_tool),
+        mock.patch.object(check_cmd, "sample_memory", side_effect=[mem_clean, mem_clean]),
+    ):
+        r = check_cmd.run_check("http://127.0.0.1:11434/v1", passes=2)
+        assert r["status"] == "passed"
+        assert r["read_only"] is True and r["executes_model_code"] is False
+        assert r["checks"]["visible_answers_ok"] is True
+        assert r["checks"]["tools_ok"] is True
+        assert r["checks"]["swap_out_ok"] is True
+        assert r["swap_out_mib"] == 0.0
+        assert r["decode_tps"]["n"] == 2
+        txt = check_cmd.format_check_report(r)
+        assert "[PASS] Visible Answers" in txt and "PASS (all 4 checks clean)" in txt
+
+    # Reasoning-only empty visible content must fail with actionable budget advice
+    def _fake_stream_empty(base_url, model, messages, **kwargs):
+        return {
+            "content": "",
+            "reasoning": "long endless thinking...",
+            "finish_reason": "length",
+            "prompt_tokens": 100,
+            "completion_tokens": 2048,
+            "ttft_s": 0.1,
+            "visible_ttft_s": None,
+            "decode_tps": 40.0,
+            "prefill_tps": 500.0,
+        }
+
+    with (
+        mock.patch.object(check_cmd, "get_hardware_summary", return_value=hw_stub),
+        mock.patch.object(check_cmd, "detect_model", return_value="mock-model"),
+        mock.patch.object(check_cmd, "stream_chat_completion", side_effect=_fake_stream_empty),
+        mock.patch.object(check_cmd, "chat_completion", side_effect=_fake_chat_tool),
+        mock.patch.object(check_cmd, "sample_memory", side_effect=[mem_clean, mem_spike]),
+    ):
+        r_bad = check_cmd.run_check("http://127.0.0.1:8080/v1", passes=1)
+        assert r_bad["status"] == "issues_found"
+        assert r_bad["checks"]["visible_answers_ok"] is False
+        assert r_bad["checks"]["swap_out_ok"] is False
+        assert any("reasoning-budget" in tip for tip in r_bad["advice"])
+        assert any("swapped out" in tip for tip in r_bad["advice"])
+
+    # Detect-only must never send completions
+    with (
+        mock.patch.object(check_cmd, "get_hardware_summary", return_value=hw_stub),
+        mock.patch.object(check_cmd, "sample_memory", return_value=mem_clean),
+        mock.patch.object(check_cmd, "detect_running_servers", return_value=[]),
+        mock.patch.object(check_cmd, "stream_chat_completion", side_effect=AssertionError("must not infer")),
+    ):
+        r_det = check_cmd.run_check(detect_only=True)
+        assert r_det["status"] == "no_server_detected"
+        assert r_det["hardware"]["recommended_tier"] == "16gb"
+
+
+def test_lookup_records_and_html_in_sync() -> None:
+    res = subprocess.run(
+        [sys.executable, str(REPO_ROOT / "scripts" / "build_lookup.py"), "--check"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert res.returncode == 0, f"Lookup build drift: {res.stderr or res.stdout}"
 
 
 def test_readiness_soak_and_concurrency_logic() -> None:

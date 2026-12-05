@@ -20,5 +20,8 @@ jobs:
       - name: Run offline benchmark, launcher, schema, sandbox & privacy suite
         run: python3 benchmarks/tests/test_suite.py
 
+      - name: Verify docs/records.json and docs/index.html match recipes
+        run: python3 scripts/build_lookup.py --check
+
       - name: Run read-only claims, launcher-budget parity & governance CI check
         run: python3 benchmarks/tests/check_claims.py

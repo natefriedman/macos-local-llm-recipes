@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 DEFAULT_HUB = Path(__file__).resolve().parents[2]
-SCANNED_SUFFIXES = {".md", ".py", ".json", ".sh", ".toml", ".yml", ".yaml", ".txt"}
+SCANNED_SUFFIXES = {".md", ".py", ".json", ".sh", ".toml", ".yml", ".yaml", ".txt", ".html"}
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 GENERIC_PERSONAL_PATH_RE = re.compile(

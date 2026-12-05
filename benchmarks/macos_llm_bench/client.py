@@ -124,6 +124,7 @@ def stream_chat_completion(
     completion_tokens: int | None = None
     sse_chunks = 0
     t_first: float | None = None
+    t_first_visible: float | None = None
     t_last: float | None = None
 
     t0 = time.monotonic()
@@ -174,6 +175,8 @@ def stream_chat_completion(
                 t_last = now
                 sse_chunks += 1
                 if c:
+                    if t_first_visible is None:
+                        t_first_visible = now
                     content_parts.append(c)
                 if r:
                     reasoning_parts.append(r)
@@ -183,6 +186,7 @@ def stream_chat_completion(
     t_end = time.monotonic()
     wall_s = t_end - t0
     ttft_s = (t_first - t0) if t_first is not None else wall_s
+    visible_ttft_s = (t_first_visible - t0) if t_first_visible is not None else None
     gen_s = (t_last - t_first) if (t_first is not None and t_last is not None and t_last > t_first) else max(wall_s - ttft_s, 1e-6)
     tok_count = completion_tokens if completion_tokens is not None else sse_chunks
     decode_tps = (max(tok_count - 1, 1) / gen_s) if tok_count > 1 and gen_s > 0.01 else 0.0
@@ -197,6 +201,7 @@ def stream_chat_completion(
         "sse_chunks": sse_chunks,
         "wall_s": round(wall_s, 3),
         "ttft_s": round(ttft_s, 3),
+        "visible_ttft_s": round(visible_ttft_s, 3) if visible_ttft_s is not None else None,
         "gen_s": round(gen_s, 3),
         "decode_tps": round(decode_tps, 2),
         "prefill_tps": round(prefill_tps, 1) if prefill_tps is not None else None,
