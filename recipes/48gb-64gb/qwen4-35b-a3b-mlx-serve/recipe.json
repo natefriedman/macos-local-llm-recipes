@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0",
+  "id": "48gb-64gb/qwen4-35b-a3b-mlx-serve",
+  "tier": "48gb-64gb",
+  "title": "Qwen4-35B-A3B (`mlx-serve 26.12.2` `oQ4e-mtp` + Vision · 256K)",
+  "badge": "🖼️ Fastest Mac 256K Prefill (`4,131 tok/s`) + Native Vision (`134.5 tok/s`)",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active VLM MoE with native MTP + GPU PLE)",
+  "served_alias": "Qwen4-35B-A3B-oQ4e-mtp",
+  "quantization": "mlx-community oQ4e 4-bit + native MTP head + GPU-resident PLE (--ple-gpu)",
+  "engine": "mlx-serve",
+  "engine_version": "26.12.2",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": true,
+  "download_gib": 32.8,
+  "peak_rss_gib": 46.97,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max · Fits 64 GB+ Macs at 256K (46.97 GiB wired; 48 GB+ at 128K)",
+  "chip_notes": "Beats oMLX 0.8.5 (`126.9 / 3,639`) on the exact same `oQ4e-mtp` weights at 256K (`+6.0%` decode, `+13.5%` prefill) with native Vision intact. Pass `CTX_SIZE=131072` for 128K (`155.2 tok/s`).",
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "files": null,
+      "local_subdir": "Qwen4-35B-A3B-oQ4e-mtp"
+    }
+  ],
+  "sampling": {
+    "notes": "Uses native MTP (--mtp) and GPU-resident PLE (--ple-gpu) with full Vision enabled."
+  },
+  "metrics": {
+    "gates_passed": "6/6 (256K compliance + 128K ×2)",
+    "decode_tps": 134.5,
+    "prefill_tps": 4131,
+    "decode_128k_tps": 155.2,
+    "prefill_128k_tps": 2944,
+    "peak_wired_gib": 46.97,
+    "peak_rss_gib": 31.77,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "6-Gate Qualified (256K + 222.9K kit_needle PASS)",
+    "track_b_score": null,
+    "track_b_raw": null,
+    "track_b_notes": "256K kit_needle PASS at 222,906 tokens (55.4s), 46.97 GiB wired, 0 swapouts. 128K verified 2/2 on v26.12.1 (155.2/2,944 & 132.6/2,739). Open in local-ai-registry #651."
+  }
+}

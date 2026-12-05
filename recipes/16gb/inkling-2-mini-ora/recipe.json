@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/inkling-2-mini-ora",
+  "tier": "16gb",
+  "title": "Inkling-2-Mini (`Ora 2.4 bpw` · 128K for 16 GB Macs)",
+  "badge": "🧠 First Inkling-2-Mini `6/6 ×2` + 15m Soaked at 128K on 16 GB!",
+  "model_family": "Thinking Machines Lab Inkling-2-Mini (26.4B looped MoE, Ora 2.4 bpw GGUF)",
+  "served_alias": "Inkling-2-Mini",
+  "quantization": "Ora 2.4 bpw GGUF + q8_0 KV (100% GPU)",
+  "engine": "llama.cpp",
+  "engine_version": "b12843+",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 7.23,
+  "peak_rss_gib": 9.82,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro (promoted from experimental after 6/6 ×2 + 15m soak)",
+  "chip_notes": "Runs 100% on GPU across **all 16 GB+ M1–M5 Macs** (`9.67–9.82 GiB` RSS inside default `~10.67 GiB` wired cap, `0` swapouts). On 24 GB+ Macs, see `recipes/24gb/inkling-2-mini-exl3/`.",
+  "weights": [
+    {
+      "repo": "oracomputing/Inkling-2-Mini-Ora-GGUF",
+      "revision": "bb3f8842fbaa865e000796de404d737b604b2728",
+      "files": [
+        "Inkling-2-Mini-Ora-2.4bpw.gguf"
+      ],
+      "local_subdir": "inkling-2-mini-ora"
+    }
+  ],
+  "sampling": {
+    "reasoning_budget": 2048,
+    "notes": "Standard model defaults; RB=2048 yields concise 751 avg tok/task with 0 truncations."
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2 + 15m soak",
+    "decode_tps": 17.5,
+    "prefill_tps": 35,
+    "peak_rss_gib": 9.82,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed (17.5 tok/s, 16 turns, 0 errors, 9.68 GiB RSS)",
+    "track_b_suite": "Track B (16 GB, 28 tasks)",
+    "track_b_score": 81.2,
+    "track_b_raw": "24/28",
+    "track_b_notes": "87.5% Coding, 100% Tools, 87.5% Math, 50% 16K-32K LC, 0 truncations, 751 avg tok/task. Pass 2 confirmed 17.4 dec / 35 pref with 0 swapouts."
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "id": "32gb-36gb/gemma-4-26b-a4b-mlx-serve",
+  "tier": "32gb-36gb",
+  "title": "Gemma 4 26B-A4B (`mlx-serve 26.12.1+` `QAT4` + Vision + Drafter · 256K)",
+  "badge": "🚀 Fastest 4-Bit Multimodal Gemma (`130.9 tok/s` · `84.4` Track B v2!)",
+  "model_family": "Google Gemma 4 26B-A4B QAT (26B total, 4B active VLM MoE + Google assistant drafter)",
+  "served_alias": "gemma-4-26B-A4B-it-QAT-MLX-4bit",
+  "quantization": "QAT MLX 4-bit + Google assistant drafter + uncompressed f16 KV",
+  "engine": "mlx-serve",
+  "engine_version": "26.12.1+",
+  "context_tokens": 262144,
+  "slots": 1,
+  "vision": true,
+  "download_gib": 15.8,
+  "peak_rss_gib": 19.5,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max · Merged in local-ai-registry #638 (promoted after mlx-serve 26.12.1 #1445 fix)",
+  "chip_notes": "Runs on **M1–M5** Macs (`macOS 15+`). Beats NVIDIA RTX 6000 Ada 48 GB decode (`128.6 tok/s`) on M5 Max! Always use `mlx-serve 26.12.1+` so `--reasoning-budget 3072` caps Gemma 4 thinking cleanly.",
+  "weights": [
+    {
+      "repo": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
+      "revision": "aa5e2e50376f54254d503276ca2222ea8569b95e",
+      "files": null,
+      "local_subdir": "gemma-4-26B-A4B-it-QAT-MLX-4bit"
+    },
+    {
+      "repo": "google/gemma-4-26B-A4B-it-assistant",
+      "revision": "6e5aaaf4c42b98394530b8fda2e95cadd65c151c",
+      "files": null,
+      "local_subdir": "gemma-4-26B-A4B-it-assistant"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "reasoning_budget": 3072
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2 + compliance (#638) + 15m soak",
+    "decode_tps": 130.9,
+    "prefill_tps": 1071,
+    "compliance_decode_tps": 126.3,
+    "compliance_prefill_tps": 982,
+    "short_decode_tps": 126.11,
+    "lc_decode_tps": 77.32,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed (0.0 MiB swap)",
+    "track_b_suite": "Track B v2 Frontier (24 tasks, RB=3072 on v26.12.1)",
+    "track_b_score": 84.4,
+    "track_b_raw": "20/24",
+    "track_b_notes": "mlx-serve 26.12.1 fixed #1445 (<|channel>thought budget): lifted Track B v2 from 60.4 -> 84.4 (20/24, trunc=1, 100% Math, 100% Tools, 75% LC, 62.5% Coding), beating oMLX 0.8.4 (80.2)."
+  }
+}

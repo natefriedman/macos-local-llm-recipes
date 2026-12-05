@@ -16,7 +16,7 @@ First sub-256 GB Apple Silicon recipe to qualify a **320-billion-parameter model
 | **Multitasking Headroom** | 🟠 Tight on 128 GB (close heavy GPU apps; streams 6% of experts off internal NVMe SSD with `0.0 MiB` swap) |
 | **Download Size** | `~103.0 GiB` *(keep ≥ 20 GiB extra SSD free)* |
 | **Vision (Images)** | ❌ Text / Code / Tools only |
-| **Chip Compatibility** | **MUST use `oMLX 0.8.0`** — `oMLX 0.8.4` regressed 32K decode from `48.1 → 11.8 tok/s`! Works on M3/M4/M5 Max 128 GB+ (and runs 100% resident on 192–256 GB Ultra Macs). |
+| **Chip Compatibility** | Verified on **`oMLX 0.8.0`** (`94%` residency + `--memory-guard aggressive`, merged in `local-ai-registry #577`, `0` swapouts). Works on M3/M4/M5 Max 128 GB+ (and runs 100% resident on 192–256 GB Ultra Macs). |
 
 ---
 
@@ -63,7 +63,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 - `--memory-guard aggressive` + `moe_expert_offload_resident_fraction: 0.94`: eliminated **`2,082 → 0`** throttle events and boosted prefill **`3.7×`** (`182 → 682 tok/s`) with `0.0 MiB` swap!
 - `turboquant_kv_enabled: false`: GLM uses its native MLA latent/indexer cache.
-- Pin **`oMLX 0.8.0`** to avoid the `0.8.4` `48.1 → 11.8 tok/s` regression.
+- Pinned to **`oMLX 0.8.0`** (`#577` merged compliance: `31.7 / 618`, `106,217`-token `kit_needle` PASS, `107.37 GiB` wired, `0` swapouts).
 
 ### Exact Pinned Checkpoints
 

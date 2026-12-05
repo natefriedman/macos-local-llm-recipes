@@ -28,15 +28,17 @@
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **1 (tie)** | **[Qwen3.8-Flash-Next `oQ4e`](qwen3.8-flash-next/README.md)** (`oMLX 0.8.0`, A8 + F16 KV) ★ | `128gb` | `TB=3072` | **`96.9`** *(3-seed `93.1`)* | `23/24` *(`66/72`)* | `87.6 / 79.4` | `31.2 s` |
 | **1 (tie)** | **[HY-4.0-Flash 220B `oQ4h`](hy-4.0-flash-220b/README.md)** (`oMLX 0.8.4`, TQ4 KV) ★ | `128gb` | `TB=3072` | **`96.9`** | `23/24` | `47.6 / 53.0` | `38.2 s` |
-| **3** | **[Inkling-2-Mini `oQ4e`](../32gb-36gb/inkling-2-mini-4bit/README.md)** (`oMLX 0.8.4`, A8 + MTP) ★ | `32gb-36gb` | `TB=3072` | **`92.7`** | `22/24` | `106.0 / 85.5` | `22.5 s` |
-| **4** | **[Groot-19B `Q4_K_M`](../24gb/groot-19b-a3b-q4km/README.md)** (`llama.cpp`) ★ | `24gb` | Uncapped | **`91.3`** *(3-seed)* | `64/72` | `132.2 / 78.4` | `25.7 s` |
-| **5** | **[Inkling-2-Mini `EXL3`](../24gb/inkling-2-mini-exl3/README.md)** (`TensorFold`, 9.4 GiB) ★ | `24gb` | `TB=3072` | **`90.3`** *(3-seed; `90.6` s42)* | `63/72` | **`175.7 / 106.9`** | **`15.2 s`** |
-| **6** | **[Qwen3.8-27B-Pi `Q4_K_M`](../32gb-36gb/qwen3.8-27b-pi/README.md)** (`llama.cpp`) | `32gb-36gb` | `RB=2048` | **`90.6`** | `21/24` | `27.4 / 20.3` | `76.0 s` |
-| **7** | **[DeepSeek-V4-Flash 284B](deepseek-v4-flash-284b/README.md)** (`mlx-serve ds4`) | `128gb` | Uncapped | **`87.5`** | `20/24` | `44.4 / 34.2` | `55.5 s` |
-| **8 (tie)** | **[Ornith-1.5-35B `Q4_K_M`](../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md)** (`llama.cpp` + MTP1) ★ | `32gb-36gb` | `RB=3072` | **`86.5`** | `20/24` | **`161.4 / 91.5`** | **`14.7 s`** |
-| **8 (tie)** | **[Swift-1.5-27B `oQ4e`](../32gb-36gb/swift-1.5-qwen3.8-27b/README.md)** (`oMLX 0.8.4`) | `32gb-36gb` | `TB=3072` | **`86.5`** | `20/24` | `69.9 / 54.6` | `28.5 s` |
-| **10** | **[GLM-5.3-Flash 320B `oQ2e`](glm-5.3-flash-320b/README.md)** (`oMLX 0.8.0`, 94% res) | `128gb` | `TB=3072` | `83.3` | `19/24` | `41.1 / 43.1` | `78.5 s` |
-| **Speed King** | **[Nemotron-3.5-Lightning 30B](../32gb-36gb/nemotron-3.5-lightning-30b/README.md)** (`TensorFold`) ★ | `32gb-36gb` | `TB=3072` | `74.0` | `17/24` | **`282.8 / 293.0`** | **`11.5 s`** |
+| **3** | **[Qwen4-35B-A3B `UD-Q4_K_M`](../48gb-64gb/qwen4-35b-a3b/README.md)** (`Splash 1.7.6` + `DFlash2`) ★ | `48gb-64gb` | `TB=3072` | **`93.8`** | `22/24` | **`316.2 / 306.4`** | *Fastest frontier!* |
+| **4** | **[Inkling-2-Mini `oQ4e`](../32gb-36gb/inkling-2-mini-4bit/README.md)** (`oMLX 0.8.4`, A8 + MTP) ★ | `32gb-36gb` | `TB=3072` | **`92.7`** | `22/24` | `106.0 / 85.5` | `22.5 s` |
+| **5** | **[Groot-19B `Q4_K_M`](../24gb/groot-19b-a3b-q4km/README.md)** (`llama.cpp`) ★ | `24gb` | Uncapped | **`91.3`** *(3-seed)* | `64/72` | `132.2 / 78.4` | `25.7 s` |
+| **6** | **[Inkling-2-Mini `EXL3`](../24gb/inkling-2-mini-exl3/README.md)** (`TensorFold`, 9.4 GiB) ★ | `24gb` | `TB=3072` | **`90.3`** *(3-seed; `90.6` s42)* | `63/72` | **`175.7 / 106.9`** | **`15.2 s`** |
+| **7** | **[Qwen3.8-27B-Pi `Q4_K_M`](../32gb-36gb/qwen3.8-27b-pi/README.md)** (`llama.cpp`) | `32gb-36gb` | `RB=2048` | **`90.6`** | `21/24` | `27.4 / 20.3` | `76.0 s` |
+| **8** | **[DeepSeek-V4-Flash 284B](deepseek-v4-flash-284b/README.md)** (`mlx-serve ds4`) | `128gb` | Uncapped | **`87.5`** | `20/24` | `44.4 / 34.2` | `55.5 s` |
+| **9 (tie)** | **[Ornith-1.5-35B `Q4_K_M`](../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md)** (`llama.cpp` + MTP1) ★ | `32gb-36gb` | `RB=3072` | **`86.5`** | `20/24` | **`161.4 / 91.5`** | **`14.7 s`** |
+| **9 (tie)** | **[Swift-1.5-27B `oQ4e`](../32gb-36gb/swift-1.5-qwen3.8-27b/README.md)** (`oMLX 0.8.4`) | `32gb-36gb` | `TB=3072` | **`86.5`** | `20/24` | `69.9 / 54.6` | `28.5 s` |
+| **11** | **[Gemma 4 26B `QAT4`](../32gb-36gb/gemma-4-26b-a4b-mlx-serve/README.md)** (`mlx-serve 26.12.1`) | `32gb-36gb` | `RB=3072` | **`84.4`** | `20/24` | `126.1 / 77.3` | `29.3 s` |
+| **12** | **[GLM-5.3-Flash 320B `oQ2e`](glm-5.3-flash-320b/README.md)** (`oMLX 0.8.0`, 94% res) | `128gb` | `TB=3072` | `83.3` | `19/24` | `41.1 / 43.1` | `78.5 s` |
+| **Speed King** | **[Nemotron-3.5-Lightning 30B](../32gb-36gb/nemotron-3.5-lightning-30b/README.md)** (`TensorFold`) ★ | `32gb-36gb` | `TB=4096` | `78.1` | `18/24` | **`274.1 / 283.6`** | **`11.5 s`** |
 
 ---
 

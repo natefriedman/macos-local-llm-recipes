@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "id": "8gb/lfm3-vl-2b",
+  "tier": "8gb",
+  "title": "LFM3-VL-2B (`QAD-Q4_0` · 125K Text Mode for 8 GB Macs)",
+  "badge": "🪶 Tiny `2.05 GiB` 125K Multimodal-Base Helper (`69.3 tok/s`)",
+  "model_family": "Liquid AI LFM3-VL-2B (2B multimodal-base hybrid)",
+  "served_alias": "LFM3-VL-2B",
+  "quantization": "Official QAD-Q4_0 + q8_0 KV (text mode on 8 GB)",
+  "engine": "llama.cpp",
+  "engine_version": "b12843+",
+  "context_tokens": 128000,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 0.98,
+  "peak_rss_gib": 2.05,
+  "zero_sudo": true,
+  "measured_on": "Apple M2 MacBook Air 8 GB (10-core GPU, 91.0 GB/s measured)",
+  "provenance": "Physically measured on fanless 8 GB M2 MacBook Air (merged in local-ai-registry #637)",
+  "chip_notes": "Runs effortlessly on **every M1–M5 Mac** in `2.05 GiB` RSS (text mode verified on 8 GB; for vision + `2×125K` on 16 GB+, see `recipes/16gb/lfm3-vl-2b/`).",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM3-VL-2B-GGUF",
+      "revision": "1add221a5ea6c047fcf1eaaf2d247939d7cf8849",
+      "files": [
+        "LFM3-VL-2B-QAD-Q4_0.gguf"
+      ],
+      "local_subdir": "lfm3-vl-2b"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.1,
+    "reasoning_budget": 2048
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 69.3,
+    "prefill_tps": 430,
+    "peak_rss_gib": 2.05,
+    "swap_growth_mib": 23.1,
+    "soak": "15-min fanless soak passed (64.9 tok/s, 51 turns, 0 errors, 1.95 GiB RSS)",
+    "track_b_suite": "Track B (16 GB/8 GB, 28 tasks, RB=2048)",
+    "track_b_score": 53.1,
+    "track_b_raw": "16/28",
+    "track_b_notes": "100% Tools, 87.5% Math, 0% Coding, 25% LC (3 truncations). Both passes verified 69.3/388 and 69.2/430. Prefer LFM3-1.7B for higher text/coding intelligence."
+  }
+}

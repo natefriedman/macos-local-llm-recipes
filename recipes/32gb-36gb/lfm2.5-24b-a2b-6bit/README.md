@@ -1,7 +1,7 @@
 # LFM2.5-24B-A2B (`mlx-serve` `MLX 6-bit` · 128K)
 
 > **⚡ Fastest Cold Prompt Reader (`5,265 tok/s` true server prefill!)**  
-> **Minimum Mac Memory:** `32GB-36GB` · **Verification:** Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs · **Setup:** 🟡 Moderate (3 min · `mlx-serve 26.11.4`)
+> **Minimum Mac Memory:** `32GB-36GB` · **Verification:** Measured on 128 GB M5 Max (`local-ai-registry #654`) · Fits 32–36 GB+ Macs · **Setup:** 🟡 Moderate (3 min · `mlx-serve 26.12.1+`)
 
 ---
 
@@ -50,8 +50,8 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`161.1 tok/s`** |
+| **6-Gate Qualification** | **`6/6 ×2`** (`v26.11.4`: `161.1 / 3,910`) + **`v26.12.1` compliance** (`164.3 / 3,247` + `109.6K` `kit_needle` PASS, `0` swap · `local-ai-registry #654`) |
+| **Decode Speed** | **`164.3 tok/s`** (`v26.12.1`) · `161.1 tok/s` (`v26.11.4`) |
 | **Prefill Speed** | **`3,910 tok/s`** |
 | **Intelligence (Track B v2 Frontier (24 tasks))** | **`68.8`** (`17/24`) — 100% Math, 100% Tools, 50% Coding, 25% 64K-110K synthesis; 168.0 short / 106.5 LC tok/s. |
 | **True Server Prefill** | **`5,265 tok/s`** |

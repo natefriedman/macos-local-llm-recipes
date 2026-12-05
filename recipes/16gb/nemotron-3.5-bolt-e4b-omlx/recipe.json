@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/nemotron-3.5-bolt-e4b-omlx",
+  "tier": "16gb",
+  "title": "Nemotron-3.5-Bolt-E4B (`oMLX 0.8.4` 4-bit · 128K Ultra-Light)",
+  "badge": "🪶 Sub-5 GiB 128K MLX Agent (`46.7 tok/s` · `0` Swapouts · 15m Soaked)",
+  "model_family": "NVIDIA Nemotron-3.5-Bolt-E4B (GRPO post-trained Gemma 4 E4B)",
+  "served_alias": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+  "quantization": "MLX 4-bit + uncompressed f16 KV",
+  "engine": "oMLX",
+  "engine_version": "0.8.4",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 4.11,
+  "peak_rss_gib": 4.86,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro (3/3 passes + 15m soak, 0 swapouts)",
+  "chip_notes": "Runs across **every 16 GB+ M1–M5 Mac** in just **`4.86 GiB` RSS** — `1.8 GiB` lighter than `llama.cpp Q4_0` with a full single-slot `128K` context.",
+  "weights": [
+    {
+      "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+      "revision": "4274caa99dbacb12cbbca9bd9595a5063a33880f",
+      "files": null,
+      "local_subdir": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "thinking_budget": 2048
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×3 + 15m soak",
+    "decode_tps": 46.7,
+    "prefill_tps": 222,
+    "peak_rss_gib": 4.86,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed (37.1 tok/s, 40 turns, 0 errors, 4.83 GiB RSS)",
+    "track_b_suite": "Track B (16 GB, 28 tasks)",
+    "track_b_score": 84.4,
+    "track_b_raw": "24/28",
+    "track_b_notes": "100% Tools & Math, 0 truncations, 1,000 avg tok/task. Three consecutive 6/6 passes: 43.8/207, 43.7/196, and 46.7/222 (0 vm_stat swapouts across all 3)."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "id": "48gb-64gb/qwen4-35b-a3b",
+  "tier": "48gb-64gb",
+  "title": "Qwen4-35B-A3B (`Splash 1.7.6` `UD-Q4_K_M` + `DFlash2` · 128K / 256K)",
+  "badge": "🚀 #1 M5 Max Qwen4 Decode (`213.9 tok/s` 128K · `93.8` Track B @ `316 tok/s`!)",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active MoE with PLE + RadixArk DFlash2)",
+  "served_alias": "local/qwen4-35b-a3b",
+  "quantization": "Unsloth UD-Q4_K_M GGUF (32.76 GiB) + RadixArk DFlash2 drafter + resident PLE",
+  "engine": "Splash",
+  "engine_version": "1.7.6",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 33.5,
+  "peak_rss_gib": 44.42,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max · Fits 64 GB+ Macs at 256K (44.42 GiB wired; 48 GB+ at 128K)",
+  "chip_notes": "Measured on M5 Max (NAX, `44.42 GiB` wired at `256K`, `0` swapouts). Pass `MAX_CONTEXT=256K` for `256K` (`147.5 / 3,695`, `222.9K` needle PASS); default `128K` hits `213.9 / 4,200`. For native Vision on Qwen4, see `recipes/48gb-64gb/qwen4-35b-a3b-mlx-serve/`.",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "files": [
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+        "UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00002-of-00002.gguf"
+      ],
+      "local_subdir": "qwen4-35b-a3b-ud-q4km"
+    },
+    {
+      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
+      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "files": null,
+      "local_subdir": "Qwen4-35B-A3B-Dflash2"
+    }
+  ],
+  "sampling": {
+    "thinking_budget": 3072,
+    "notes": "Track B v2 at TB=3072 scored 93.8 (22/24, 0 truncations) at 316.17 short / 306.39 LC tok/s."
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2 (128K) + 6/6 compliance (256K) + 15m soak",
+    "decode_tps": 213.9,
+    "prefill_tps": 4200,
+    "decode_256k_tps": 147.5,
+    "prefill_256k_tps": 3695,
+    "short_decode_tps": 316.17,
+    "lc_decode_tps": 306.39,
+    "peak_wired_gib": 44.42,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed (47 pairs, 0 failed)",
+    "track_b_suite": "Track B v2 Frontier (24 tasks, TB=3072)",
+    "track_b_score": 93.8,
+    "track_b_raw": "22/24",
+    "track_b_notes": "100% Math, 100% Tools, 100% 64K-110K LC, 75% Coding, 0 truncations. 256K kit_needle PASS at 222,906 tokens (60.2s). Open in local-ai-registry #651."
+  }
+}
