@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "24gb/inkling-2-mini-exl3",
   "tier": "24gb",
-  "title": "Inkling-2-Mini (`EXL3 2.49 bpw` + `DFlash2` \u00b7 256K)",
-  "badge": "\u26a1 #1 Fast High-Intelligence (9.4 GiB Footprint \u00b7 25/30 Cortheon AIME!)",
+  "title": "Inkling-2-Mini (`EXL3 2.49 bpw` + `DFlash2` · 256K)",
+  "badge": "⚡ #1 Fast High-Intelligence (9.4 GiB Footprint · 25/30 Cortheon AIME!)",
   "model_family": "Thinking Machines Lab Inkling-2-Mini (26.4B looped VLM MoE, 3.4B/5.4B eff. active)",
   "served_alias": "Inkling-2-Mini-EXL3",
   "quantization": "grant-ai 2.49 bpw KL-healed EXL3 + Block-FP8 + bundled NVFP4 DFlash2",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 11.5,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 24 GB+ Macs (see M5 vs M1\u2013M4 note)",
-  "chip_notes": "**Best on Apple M5 (NAX):** uses Q8 NAX dense weights (`~9.6 GiB` resident) and full NAX tensor speed. On **24 GB+ M2\u2013M4**, TensorFold expands Block-FP8 dense weights to BF16 (`~11.2 GiB` resident) \u2014 fits cleanly in 24 GB+ with lower decode speed. (On 16 GB pre-M5, see [`experimental/`](../../experimental/README.md).)",
+  "provenance": "Measured on 128 GB M5 Max · Fits 24 GB+ Macs (see M5 vs M1–M4 note)",
+  "chip_notes": "**Best on Apple M5 (NAX):** uses Q8 NAX dense weights (`~9.6 GiB` resident) and full NAX tensor speed. On **24 GB+ M2–M4**, TensorFold expands Block-FP8 dense weights to BF16 (`~11.2 GiB` resident) — fits cleanly in 24 GB+ with lower decode speed. (On 16 GB pre-M5, see [`experimental/`](../../experimental/README.md).)",
   "weights": [
     {
       "repo": "grant-ai/Inkling-2-Mini-EXL3",
@@ -31,7 +31,7 @@
     "notes": "TB=3072 lifted Track B v2 from 87.5 -> 90.6 (3-seed 90.3) and cut total wall time 8.4m -> 7.0m."
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72 + 15m soak",
+    "gates_passed": "6/6 ×2 + 15m soak",
     "decode_tps": 145.7,
     "prefill_tps": 1864,
     "decode_64k_tps": 117.2,
@@ -42,6 +42,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks, 3-seed AST)",
     "track_b_score": 90.3,
     "track_b_raw": "63/72 (seed-42: 90.6 / 21/24)",
-    "track_b_notes": "100% Math, 100% 64K-110K LC, 94.4% Tools, 66.7% Coding; 15.2s median task wall. Cortheon AIME 2025: 25/30 (83.3%) in 61.7s!"
-  }
+    "track_b_notes": "100% Math, 100% 64K-110K LC, 94.4% Tools, 66.7% Coding; 15.2s median task wall. Cortheon AIME 2025: 25/30 (83.3%) in 61.7s!",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

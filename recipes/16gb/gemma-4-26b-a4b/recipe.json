@@ -43,6 +43,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 96.9,
     "track_b_raw": "27/28",
-    "track_b_notes": "UD-IQ3_S (ncmoe 6): 25.5 / 22.2 dec, 80 / 78 pref, 12.36 GiB wired peak; 96.9 (27/28) Track B (100% Coding/Tools/16-32K). UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, 93.8 (26/28) Track B."
-  }
+    "track_b_notes": "UD-IQ3_S (ncmoe 6): 25.5 / 22.2 dec, 80 / 78 pref, 12.36 GiB wired peak; 96.9 (27/28) Track B (100% Coding/Tools/16-32K). UD-IQ2_M (100% GPU): 28.6 dec / 86 pref, 93.8 (26/28) Track B.",
+    "swap_out_mib": "75.9-137.2",
+    "swap_out_note": "IQ3_S ncmoe6: 75.9-137.2 MiB; IQ2_M gpu100: 0.2-102.8 MiB"
+  },
+  "last_verified": "2026-12-05"
 }

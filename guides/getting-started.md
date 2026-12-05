@@ -40,9 +40,15 @@ brew install llama.cpp huggingface-cli
 
 ---
 
-## Step 4: Pick Your Memory Folder & Run Your First Model
+## Step 4: Clone This Repository & Run Your First Model
 
-Open your memory tier folder to compare choices, or try the **#1 beginner daily driver for any 16 GB+ Mac** right now (`Groot-19B-A3B Q4_0` — scored **28/28** on our coding/math/tool benchmark and types faster than you can read):
+Clone the repository to access every tier's `launch.sh` scripts, or run the **#1 beginner daily driver for any 16 GB+ Mac** right now (`Groot-19B-A3B Q4_0` — scored **28/28** on our coding/math/tool benchmark and types faster than you can read):
+
+```bash
+# 0. Clone the recipe hub (optional if you prefer running llama-server directly below)
+git clone https://github.com/natefriedman/macos-local-llm-recipes.git
+cd macos-local-llm-recipes
+```
 
 ```bash
 # 1. Download the pinned model (~10.3 GB)

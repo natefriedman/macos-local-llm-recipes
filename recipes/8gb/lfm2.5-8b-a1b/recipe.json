@@ -40,10 +40,14 @@
     "prefill_tps": 439,
     "peak_rss_gib": 4.64,
     "swap_growth_mib": 50.8,
-    "soak": "15-min fanless soak passed (67.3 tok/s, 57 turns, 0 errors, 4.63 GiB RSS)",
+    "soak": "15-min fanless soak (67.3 tok/s, 46/57 visible replies, 11 empty reasoning-only turns, 0 request errors, 4.63 GiB RSS)",
     "track_b_suite": "Track B (16 GB/8 GB, 28 tasks, RB=2048)",
     "track_b_score": 68.8,
     "track_b_raw": "20/28",
-    "track_b_notes": "100% Tools, 0 truncations. Pass 2 confirmed 71.7 dec / 432 pref (note: ~258 MiB OS swapout telemetry under 8 GB background pressure)."
-  }
+    "track_b_notes": "100% Tools, 0 truncations. Pass 2 confirmed 71.7 dec / 432 pref (note: ~258 MiB OS swapout telemetry under 8 GB background pressure).",
+    "swap_out_mib": "0.0-257.9",
+    "swap_out_note": "0.0 MiB pass 1, 257.9 MiB pass 2 under 8 GB OS pressure",
+    "soak_visible_answers": "46/57"
+  },
+  "last_verified": "2026-12-05"
 }

@@ -1,13 +1,13 @@
 # Gemma 4 26B-A4B (`mlx-serve 26.12.1+` `QAT4` + Vision + Drafter · 256K)
 
-> **🚀 Fastest 4-Bit Multimodal Gemma (`130.9 tok/s` Lab · `84.4` Track B v2 · Beats RTX 6000 Ada!)**  
-> **Minimum Mac Memory:** `32GB–36GB` · **Verification:** Measured on 128 GB M5 Max (merged in `local-ai-registry #638`) · **Setup:** 🟡 Moderate (2 min · `mlx-serve 26.12.1+`)
+> **🚀 Fastest 4-Bit Multimodal Gemma (`126.3–130.9 tok/s` Lab · `84.4` Track B v2)**  
+> **Minimum Mac Memory:** `32GB–36GB` · **Verification:** Measured on 128 GB M5 Max (merged in [`local-ai-registry #638`](https://github.com/sybil-solutions/local-ai-registry/pull/638)) · **Setup:** 🟡 Moderate (2 min · `mlx-serve 26.12.1+`)
 
 ---
 
 ## Plain-English Summary
 
-Promoted from experimental after **`mlx-serve v26.12.1` fixed Gemma 4's `--reasoning-budget` parser (`#1445`)**! Running Google's 4-bit QAT **Gemma 4 26B-A4B** with its official assistant drafter on `mlx-serve 26.12.1+` delivers **`130.9 tok/s` decode** (`126.3 / 982` compliance, `0` swapouts — faster decode than an NVIDIA RTX 6000 Ada 48 GB at `128.6 tok/s`), native **Vision**, a clean **15-minute endurance soak**, and **`84.4` (`20/24`, `100%` Math & Tools, `75%` LC, `trunc=1`)** on Track B v2 — beating `oMLX 0.8.4` (`80.2`) on both speed and intelligence!
+Promoted from experimental after **`mlx-serve v26.12.1` fixed Gemma 4's `--reasoning-budget` parser (`#1445`)**! Running Google's 4-bit QAT **Gemma 4 26B-A4B** with its official assistant drafter on `mlx-serve 26.12.1+` delivers **`126.3–130.9 tok/s` decode** (`130.3` / `130.9` lab passes; `126.3 / 982` merged compliance, `0.0 MiB` swap-out), native **Vision**, a clean **15-minute endurance soak**, and **`84.4` (`20/24`, `100%` Math & Tools, `75%` LC, `trunc=1`)** on Track B v2 — ahead of `oMLX 0.8.4` (`80.2`) on both speed and single-seed score.
 
 *(Prefer `oMLX 0.8.4` with higher `1,446 tok/s` prefill? See [`recipes/32gb-36gb/gemma-4-26b-a4b-qat4/`](../gemma-4-26b-a4b-qat4/README.md).)*
 

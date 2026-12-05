@@ -7,11 +7,11 @@
 
 ## Plain-English Summary
 
-The **easiest, highest-scoring model under 12 GiB** for any 24 GB+ Mac. Installs via Homebrew `llama.cpp` in minutes, confirmed at **`91.3` (`64/72`) across 3 seeds** on our hard Track B v2 frontier suite (`100%` Tools, `100%` 64K–110K LC, `94.4%` Math), and streams at **`130.1 tok/s`** (~97 words/sec) on M5 Max — passing a full 20-minute endurance soak with `0.0 MiB` swap.
+The **easiest, highest-scoring model under 12 GiB** for any 24 GB+ Mac. Installs via Homebrew `llama.cpp` in minutes, confirmed at **`91.3` (`64/72`) across 3 seeds** on our hard Track B v2 frontier suite (`100%` Tools, `100%` 64K–110K LC, `94.4%` Math), and streams at **`143.0–143.2 tok/s`** (`844–856 tok/s` prefill on `llama.cpp b12843`; `130.1 / 825` on `b12600`) on M5 Max — passing a 20-minute endurance soak with `0.0 MiB` swap-out.
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Instant streaming (`130.1 tok/s` on M5 Max; ~65–72 tok/s on M4 Pro 24 GB; ~28–35 tok/s on M2–M4 Air 24 GB) |
+| **What It Feels Like** | Instant streaming (`143.2 tok/s` on M5 Max `b12843`; ~65–72 tok/s on M4 Pro 24 GB; ~28–35 tok/s on M2–M4 Air 24 GB) |
 | **Context Memory** | 256K (~600 pages) |
 | **Multitasking Headroom** | 🟡 Moderate on 24 GB (switch to `-ctk q8_0 -ctv q8_0` or `-c 131072` if running heavy apps); 🟢 Plenty on 32 GB+ |
 | **Download Size** | `~10.9 GiB` *(keep ≥ 20 GiB extra SSD free)* |
@@ -52,11 +52,11 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`130.1 tok/s`** |
-| **Prefill Speed** | **`825 tok/s`** |
+| **Decode Speed (`b12843`)** | **`143.2 tok/s`** (`143.0–143.2` across 2 passes; `b12600`: `130.1 tok/s`) |
+| **Prefill Speed (`b12843`)** | **`856 tok/s`** (`844–856` across 2 passes; `b12600`: `825 tok/s`) |
 | **Intelligence (Track B v2 Frontier (24 tasks, 3-seed AST))** | **`91.3`** (`64/72 (86.5 / 93.8 / 93.8)`) — 70.8% Coding, 94.4% Math, 100% Tools, 100% 64K–110K LC; 132.2 short / 78.4 LC tok/s. |
-| **Endurance Stability** | 20-min endurance soak passed (0.0 MiB swap) |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **Endurance Stability** | 20-min endurance soak passed (`0.0 MiB` swap-out) |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
 
 ---
 

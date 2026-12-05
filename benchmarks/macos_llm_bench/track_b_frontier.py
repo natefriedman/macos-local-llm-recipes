@@ -1381,6 +1381,8 @@ def _check_forbidden_ast(code: str, forbidden_imports: tuple[str, ...], forbidde
 
 
 def grade_coding(task: dict[str, Any], response_text: str) -> tuple[bool, str]:
+    from .sandbox import run_sandboxed_python
+
     code = extract_python_code(response_text)
     if not code:
         return False, "empty_code"
@@ -1391,11 +1393,8 @@ def grade_coding(task: dict[str, Any], response_text: str) -> tuple[bool, str]:
         if violation:
             return False, violation
     script = f"{code}\n\n# --- HIDDEN TESTS ---\n{task['tests']}\nprint('PASS_ALL_TESTS')\n"
-    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False, encoding="utf-8") as tf:
-        tf.write(script)
-        tmp_path = tf.name
     try:
-        res = subprocess.run([sys.executable, "-B", tmp_path], capture_output=True, text=True, timeout=6, check=False)
+        res = run_sandboxed_python(script, timeout=6)
         ok = res.returncode == 0 and "PASS_ALL_TESTS" in res.stdout
         if ok:
             return True, "ok"
@@ -1403,9 +1402,8 @@ def grade_coding(task: dict[str, Any], response_text: str) -> tuple[bool, str]:
         return False, err[:180]
     except subprocess.TimeoutExpired:
         return False, "exec_timeout(>6s)"
-    finally:
-        with contextlib.suppress(OSError):
-            os.unlink(tmp_path)
+    except RuntimeError as exc:
+        return False, str(exc)[:180]
 
 
 def extract_final_answer(text: str) -> str:

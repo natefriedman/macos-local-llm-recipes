@@ -12,7 +12,7 @@ Our recipes pin **`oMLX 0.8.0`** and **`oMLX 0.8.4`** in separate virtual enviro
 
 | Version | Use For These Recipes | Verified Scope |
 | :---: | :--- | :--- |
-| **`oMLX 0.8.0`** | `Qwen3.8-Flash-Next` (`128K` / `256K` / persistent SSD cache), `GLM-5.3-Flash 320B`, `Qwen3.8-27B` | Verified `0`-swap compliance (`#568` & `#577` merged) and holds our `107.9 tok/s` peak on `Flash-Next` and `48.1 tok/s @32K` on `GLM-5.3-Flash`. |
+| **`oMLX 0.8.0`** | `Qwen3.8-Flash-Next` (`128K` / `256K` / persistent SSD cache), `GLM-5.3-Flash 320B`, `Qwen3.8-27B` | Verified `0`-swap compliance (`#568` & `#577` merged), `107.9 tok/s` peak on `Flash-Next`, and `31.7–37.9 tok/s` 128K lab decode on `GLM-5.3-Flash 320B`. |
 | **`oMLX 0.8.4`** | `HY-4.0-Flash 220B`, `Swift-1.5-27B`, `Gemma 4 26B`, `Inkling-2-Mini oQ4e`, 16 GB `Qwen3.5-9B`, `Ornith-1.5-9B`, & `Bolt-E4B` (`16 GB` + `8 GB`) | Adds `HY-4.0` DFly2 + Engram SSD offload, `VLM MTP` for Gemma 4, DFlash drafters, TurboQuant 4-bit KV (`TQ4`), and full `1×128K` 16 GB serving. |
 
 ---
@@ -66,4 +66,4 @@ uv pip install --python ~/runtimes/omlx-0.8.4/venv/bin/python \
    - **Hot RAM cache (`8 GB` sweet spot):** `--hot-cache-max-size 8GB` with `OMLX_CACHE_ENABLED=1 OMLX_HOT_CACHE_ONLY=1 OMLX_GDN_SNAPSHOT_STORAGE=embedded` cuts 116K warm TTFT **14.2×** (`44.66 s → 3.15 s`).
    - **Persistent SSD restart cache:** `--hot-cache-max-size 4GB --paged-ssd-cache-dir <dir> --paged-ssd-cache-max-size 16GB --hot-cache-write-through` with `OMLX_CACHE_ENABLED=1 OMLX_HOT_CACHE_ONLY=0 OMLX_GDN_SNAPSHOT_STORAGE=embedded` recovers 119K tokens across a process restart **8.1×** faster (`45.48 s → 5.61 s`).
 5. **Memory guard on 220B–320B SSD-offloaded models:** Pass `--memory-guard aggressive` on `GLM-5.3-Flash` and `HY-4.0-Flash` (eliminates throttling and boosts prefill up to `3.7×` with `0.0 MiB` swap).
-6. **Known `0.8.4` caveat:** Do **not** enable `chunked_prefill: true` on 2-client long-context workloads until the reproducible 56K preemption needle-recall drop is fixed upstream (see [`recipes/experimental/README.md`](../recipes/experimental/README.md)).
+6. **Preliminary `0.8.4` `chunked_prefill` note:** In a single-seed (`seed=941`) 2-client 56K preemption probe on `oMLX 0.8.4`, enabling `chunked_prefill: true` cut short-client TTFT (`18.80 s → 2.10 s`) while dropping 1 of 3 recall needles on the preempted 56K prompt across both `balanced` and `decode` priority arms (not yet re-tested on `0.8.5`; see [`recipes/experimental/README.md`](../recipes/experimental/README.md)).

@@ -7,7 +7,7 @@
 
 ## Plain-English Summary
 
-Our **first MLX / `oMLX` recipe verified `6/6 ×2` + 15-minute soaked on an 8 GB fanless MacBook Air**! Combining 4-bit MLX weights (`4.23 GB`) with **`32K` + 4-bit `TurboQuant` KV** (`+0.36 GB` KV) eliminates the `64K f16` OOM and delivers **`28.6 tok/s`** decode (`21.3 tok/s` sustained fanless soak, `25` turns, `0` errors), **`319 tok/s`** prefill, and **`71.9` (`21/28`, `100%` Tools, `100%` Math, `0` truncations)** on Track B.
+Our **first MLX / `oMLX` recipe verified `6/6 ×2` on an 8 GB fanless MacBook Air**! Combining 4-bit MLX weights (`4.23 GB`) with **`32K` + 4-bit `TurboQuant` KV** (`+0.36 GB` KV) eliminates the `64K f16` OOM and delivers **`28.6 tok/s`** decode (`21.3 tok/s` in a 15-minute fanless soak: `21/25` valid visible replies, `4` empty reasoning-only turns, `0` HTTP errors), **`319 tok/s`** prefill, and **`71.9` (`21/28`, `100%` Tools, `100%` Math, `0` truncations)** on Track B. **Memory caveat (`2026-12-05`):** although net swap-file growth appeared smaller, raw `vm_stat` logs recorded **`2,105.9 MiB` (`2.06 GiB`)** and **`3,187.0 MiB` (`3.11 GiB`)** of cumulative OS swap-outs across the two 8 GB qualification passes — close other apps before running.
 
 | At a Glance | Details |
 | :--- | :--- |
@@ -50,10 +50,10 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2`** (`28.6 / 319` pass 1 · `24.0 / 253` pass 2 · merged in `local-ai-registry #637`) |
-| **15-Min Endurance Soak** | **PASS** — `21.3 tok/s` sustained, `25` turns, `0` errors |
-| **Intelligence (Track B, 28 tasks, `RB=2048`)** | **`71.9`** (`21/28`) — `37.5%` Coding, `100%` Tools, `100%` Math, `50%` LC, `0` truncations |
-| **Footprint / Thermal Note** | `4.23 GB` weights + `0.36 GB` 25K KV (`-16%` pass-2 fanless thermal drift; `THINKING_BUDGET=0` disables thinking cap if desired) |
+| **6-Gate Qualification** | **`6/6 ×2`** (`28.6 / 319` pass 1 · `24.0 / 253` pass 2 · merged in [`local-ai-registry #637`](https://github.com/sybil-solutions/local-ai-registry/pull/637)) |
+| **15-Min Fanless Soak** | **Partial (`21/25` visible replies, `0` request errors)** — `21.3 tok/s` sustained, `4` empty reasoning-only turns |
+| **Intelligence (Track B, 28 tasks, `TB=2048`)** | **`71.9`** (`21/28`) — `37.5%` Coding, `100%` Tools, `100%` Math, `50%` LC, `0` truncations |
+| **macOS Swap-Out (`vm_stat`)** | **`2,105.9–3,187.0 MiB` (`2.06–3.11 GiB`)** across the 2 qual passes (`4.23 GB` weights + `0.36 GB` 25K KV; `-16%` pass-2 thermal drift) |
 
 ---
 

@@ -52,9 +52,9 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`73.3 / 439` pass 1 · `71.7 / 432` pass 2 · merged in `local-ai-registry #637`) |
-| **15-Min Endurance Soak** | **PASS** — `67.3 tok/s` sustained, `57` turns, `0` errors, `4.63 GiB` RSS |
+| **15-Min Fanless Soak** | **Partial (`46/57` visible replies, `0` request errors)** — `67.3 tok/s` sustained, `11` empty reasoning-only turns under uncapped soak, `4.63 GiB` RSS |
 | **Intelligence (Track B, 28 tasks, `RB=2048`)** | **`68.8`** (`20/28`) — `100%` Tools, `0` truncations |
-| **Peak RSS / Memory Note** | **`4.64 GiB` RSS** *(near the `~5.33 GiB` 8 GB cap; minor `~258 MiB` OS swapout observed on pass 2 under background macOS pressure)* |
+| **Peak RSS / macOS Swap-Out (`vm_stat`)** | **`4.64 GiB` RSS** · **`0.0–257.9 MiB` swap-out** (`0.0 MiB` pass 1, `257.9 MiB` pass 2 under 8 GB background pressure) |
 
 ---
 

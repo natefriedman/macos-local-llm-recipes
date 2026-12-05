@@ -51,12 +51,12 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2` + compliance** (`55.1 / 55.8` ×2; compliance `54.9 / 647`, `0` swap) |
-| **15-Min Endurance Soak (`b12843`)** | **PASS** — `54.1–55.3 tok/s`, `0` failed |
-| **Decode Speed (`b12843`)** | **`55.8 tok/s`** (`b12600` was `19.6 tok/s`) |
-| **Prefill Speed (`b12843`)** | **`685 tok/s`** (`b12600` was `197 tok/s`) |
-| **Intelligence (Track B v2, `TB=3072`)** | **`80.2`** (`18/24`, `53.9` short / `43.4` LC tok/s) |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **6-Gate Qualification** | **`6/6 ×2` + compliance** (`55.1 / 55.8` ×2; compliance `54.9 / 647`, `0.0 MiB` swap-out) |
+| **15-Min Endurance Soak** | **Incomplete (`4/6` passed, `0` request errors, `1` quality failure, time budget expired)** — `launch.json` referenced `b12600` (no build line logged in `server.log`); `0.0 MiB` swap-out (see [CORRECTIONS.md](../../../CORRECTIONS.md)) |
+| **Decode Speed (`b12843`)** | **`55.8 tok/s`** (`55.1–55.8` across 2 passes; `b12600` was `19.6 tok/s`) |
+| **Prefill Speed (`b12843`)** | **`685 tok/s`** (`647` compliance; `b12600` was `197 tok/s`) |
+| **Intelligence (Track B v2, uncapped)** | **`80.2`** (`18/24`, `53.9` short / `43.4` LC tok/s; `launch.sh` defaults `--reasoning-budget 3072` via `REASONING_BUDGET`, set `0` for uncapped) |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
 
 ---
 

@@ -41,6 +41,9 @@
     "track_b_suite": "6-Gate Qualified (256K + 222.9K kit_needle PASS)",
     "track_b_score": null,
     "track_b_raw": null,
-    "track_b_notes": "256K kit_needle PASS at 222,906 tokens (55.4s), 46.97 GiB wired, 0 swapouts. 128K verified 2/2 on v26.12.1 (155.2/2,944 & 132.6/2,739). Open in local-ai-registry #651."
-  }
+    "track_b_notes": "256K kit_needle PASS at 222,906 tokens (55.4s), 46.97 GiB wired, 0 swapouts. 128K verified 2/2 on v26.12.1 (155.2/2,944 & 132.6/2,739). Open in local-ai-registry #651.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

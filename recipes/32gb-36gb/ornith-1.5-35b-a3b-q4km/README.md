@@ -1,17 +1,17 @@
 # Ornith-1.5-35B-A3B (`Q4_K_M` + `draft-mtp` · 256K)
 
-> **🥇 #1 Global Speed for Ornith-35B (`141.3` Lab / `161.4` short)**  
+> **🥇 #1 Global Speed for Ornith-35B (`145.9` `b12843` / `141.3` `b12600` Lab · `161.4` short)**  
 > **Minimum Mac Memory:** `32GB-36GB` · **Verification:** Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs · **Setup:** 🟢 Easy (5 min · Homebrew `llama.cpp`)
 
 ---
 
 ## Plain-English Summary
 
-Our **#1 global speed champion for `Ornith-1.5-35B-A3B`** — beating every RTX, Radeon, Arc, and NVIDIA DGX Spark entry! Streams at **`141.3 tok/s` Lab** (`161.4 tok/s` short, `98.9 @ 64K`, `74.6 @ 116K`), passed **2× 15-minute endurance soaks** with `0.0 MiB` swap, and scored **`86.5` (`20/24`, `100%` Tools, `100%` 64K–110K LC, `14.7 s` median task time)** with `RB=3072`!
+Our **#1 global speed champion for `Ornith-1.5-35B-A3B`** — streams at **`145.9 tok/s` Lab / `763 tok/s` prefill** on `llama.cpp b12843` (`141.3 / 761` on `b12600`, `161.4 tok/s` short, `98.9 @ 64K`, `74.6 @ 116K`), passed **2× 15-minute endurance soaks** with `0.0 MiB` swap-out, and scored **`86.5` (`20/24`, `100%` Tools, `100%` 64K–110K LC, `14.7 s` median task time)** with `RB=3072`.
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Blink-and-it's-done (`141.3–161.4 tok/s` on M5 Max; ~75–85 tok/s on M4 Pro 36–48 GB) |
+| **What It Feels Like** | Blink-and-it's-done (`145.9 tok/s` `b12843` / `141.3–161.4 tok/s` on M5 Max; ~75–85 tok/s on M4 Pro 36–48 GB) |
 | **Context Memory** | 256K (~600 pages) |
 | **Multitasking Headroom** | 🟠 Tight at 256K `f16` KV on 32 GB (use `-ctk q8_0 -ctv q8_0` or `-c 131072` on 32 GB); 🟢 Plenty on 36 GB–64 GB+ |
 | **Download Size** | `~20.0 GiB` *(keep ≥ 20 GiB extra SSD free)* |
@@ -52,12 +52,12 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`141.3 tok/s`** |
-| **Prefill Speed** | **`761 tok/s`** |
+| **Decode Speed (`b12843`)** | **`145.9 tok/s`** (`b12600`: `141.3 tok/s`) |
+| **Prefill Speed (`b12843`)** | **`763 tok/s`** (`b12600`: `761 tok/s`) |
 | **Intelligence (Track B v2 Frontier (24 tasks))** | **`86.5`** (`20/24`) — RB=3072: 62.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs, 14.7s median task time. |
 | **Long-Context Decode (64K / 116K)** | **`98.9 tok/s`** @ 64K · **`74.6 tok/s`** @ 116K |
-| **Endurance Stability** | 2× 15-min soaks passed (0.0 MiB swap) |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **Endurance Stability** | 2× 15-min soaks passed (`0.0 MiB` swap-out) |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
 
 ---
 

@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/swift-1.5-qwen3.8-27b",
   "tier": "32gb-36gb",
-  "title": "Swift-1.5-Qwen3.8-27B (`oMLX 0.8.4` `oQ4e` + `A8` + `MTP` \u00b7 128K)",
-  "badge": "\ud83e\udd47 #1 Global Speed for Swift-1.5 27B (`64.4 tok/s`, beats base Qwen-27B!)",
+  "title": "Swift-1.5-Qwen3.8-27B (`oMLX 0.8.4` `oQ4e` + `A8` + `MTP` · 128K)",
+  "badge": "🥇 #1 Global Speed for Swift-1.5 27B (`64.4 tok/s`, beats base Qwen-27B!)",
   "model_family": "Swift-1.5-Qwen3.8-27B (27B dense + MTP)",
   "served_alias": "Swift-1.5-Qwen3.8-27b-oQ4e-mtp",
-  "quantization": "oQ4e MTP + uncompressed KV (`A8` on M5, `A16` lossless on M1\u2013M4)",
+  "quantization": "oQ4e MTP + uncompressed KV (`A8` on M5, `A16` lossless on M1–M4)",
   "engine": "oMLX",
   "engine_version": "0.8.4",
   "context_tokens": 131072,
@@ -16,8 +16,8 @@
   "peak_rss_gib": 19.0,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
-  "chip_notes": "Set `a8_prefill_enabled: false` on **M1\u2013M4** Macs (still hits `61.5 tok/s` lossless A16 on M5 Max!).",
+  "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
+  "chip_notes": "Set `a8_prefill_enabled: false` on **M1–M4** Macs (still hits `61.5 tok/s` lossless A16 on M5 Max!).",
   "weights": [
     {
       "repo": "scottlowry/Swift-1.5-Qwen3.8-27b-oQ4e-mtp",
@@ -33,7 +33,7 @@
     "thinking_budget": 3072
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 ×2",
     "decode_tps": 64.4,
     "prefill_tps": 758,
     "short_decode_tps": 69.9,
@@ -41,6 +41,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 86.5,
     "track_b_raw": "20/24",
-    "track_b_notes": "TB=3072: 62.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. Lossless A16 option: 61.5 dec / 600 pref (6/6)."
-  }
+    "track_b_notes": "TB=3072: 62.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. Lossless A16 option: 61.5 dec / 600 pref (6/6).",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

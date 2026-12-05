@@ -4,7 +4,7 @@
 **Physically Measured On:** Apple M1 Pro 16 GB (16-core GPU, `168.6 GB/s` measured bandwidth, `4.78 TFLOP/s` FP16 GEMM, macOS 27.2.1)  
 **Compatible With:** Every 16 GB Apple Silicon Mac — MacBook Air, MacBook Pro, Mac mini, and iMac (M1, M2, M3, M4, M5).
 
-> **The big surprise:** You do **not** need a $4,000 Mac Studio to run genuinely smart local AI. Even a 5-year-old **16 GB M1 Pro** runs **19B–35B MoE models at full 128K context** (~300 pages of memory) faster than you can read — with **zero swap** and a perfect **`28/28` (`100.0`)** on our coding, math, tool-calling, and long-document benchmark!
+> **The big surprise:** You do **not** need a $4,000 Mac Studio to run genuinely smart local AI. Even a 5-year-old **16 GB M1 Pro** runs **19B–35B MoE models at full 128K context** (~300 pages of memory) faster than you can read — with **`0.0 MiB` swap-out** on clean runs and **`28/28` (`100.0`)** on our coding, math, tool-calling, and long-document benchmark. *(Swap-out audit `2026-12-05`: individual `recipe.json` files now report cumulative `vm_stat` swap-out bytes alongside peak RSS — several tight 16 GB models swapped out `75.9 MiB` to `3.17 GiB` on heavier passes while `LFM2.5-24B`, `Inkling-2-Mini-Ora`, `Gemma 4 12B`, `Ornith-1.5-9B`, and `Bolt-E4B` stayed at `0.0 MiB`.)*
 
 ---
 

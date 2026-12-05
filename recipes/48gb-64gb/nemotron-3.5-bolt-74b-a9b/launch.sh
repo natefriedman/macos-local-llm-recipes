@@ -9,6 +9,7 @@ MODEL_DIR="${MODEL_DIR:-$HOME/models/nemotron-3.5-bolt-74b}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
 LLAMA_SERVER="${LLAMA_SERVER:-llama-server}"
+REASONING_BUDGET="${REASONING_BUDGET:-3072}"
 MODEL_PATH="$MODEL_DIR/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf"
 
 HEADLESS=0
@@ -51,6 +52,9 @@ CMD=(
   --host "$HOST"
   --port "$PORT"
 )
+if (( REASONING_BUDGET > 0 )); then
+  CMD+=(--reasoning-budget "$REASONING_BUDGET" --reasoning-budget-message "Conclude thinking now and provide the final answer.")
+fi
 if (( HEADLESS )); then
   CMD+=(--no-ui)
 fi

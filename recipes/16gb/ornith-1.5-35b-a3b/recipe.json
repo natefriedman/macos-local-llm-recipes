@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/ornith-1.5-35b-a3b",
   "tier": "16gb",
-  "title": "Ornith-1.5-35B-A3B (`IQ2_XXS` + `RB=2048` \u00b7 128K)",
-  "badge": "\ud83d\udd25 First 35B MoE 100% GPU-Resident on 16 GB",
+  "title": "Ornith-1.5-35B-A3B (`IQ2_XXS` + `RB=2048` · 128K)",
+  "badge": "🔥 First 35B MoE 100% GPU-Resident on 16 GB",
   "model_family": "Ornith-1.5-35B-A3B (35B total, 3B active reasoning MoE)",
   "served_alias": "Ornith-1.5-35B-A3B",
   "quantization": "IQ2_XXS (100% GPU) + q4_0 KV",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Works across **M1\u2013M5** Macs. For 32 GB+ Macs, step up to the full `Q4_K_M` recipe in [`32gb-36gb/ornith-1.5-35b-a3b-q4km/`](../../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md).",
+  "chip_notes": "Works across **M1–M5** Macs. For 32 GB+ Macs, step up to the full `Q4_K_M` recipe in [`32gb-36gb/ornith-1.5-35b-a3b-q4km/`](../../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md).",
   "weights": [
     {
       "repo": "bartowski/Ornith-1.5-35B-A3B-GGUF",
@@ -41,6 +41,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 84.4,
     "track_b_raw": "23/28",
-    "track_b_notes": "With --reasoning-budget 2048: 100% Tools, 100% 16K\u201332K, 87.5% Math, 50% Coding, 0 truncations (up from 81.2 uncapped)."
-  }
+    "track_b_notes": "With --reasoning-budget 2048: 100% Tools, 100% 16K–32K, 87.5% Math, 50% Coding, 0 truncations (up from 81.2 uncapped).",
+    "swap_out_mib": null,
+    "swap_out_note": "vm_stat swap-outs were not recorded in the Round 5 memory log (only vm.swapusage)"
+  },
+  "last_verified": "2026-12-05"
 }

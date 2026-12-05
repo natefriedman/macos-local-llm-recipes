@@ -781,25 +781,23 @@ def extract_python_code(text: str) -> str:
 
 
 def grade_coding(task: dict, response_text: str) -> tuple[bool, str]:
+    from .sandbox import run_sandboxed_python
+
     code = extract_python_code(response_text)
     if task["id"] == "code_expr_eval" and re.search(r"\b(eval|exec)\s*\(", code):
         return False, "forbidden eval/exec used"
     if task["id"] == "code_wildcard_match" and re.search(r"\b(fnmatch|re)\b", code):
         return False, "forbidden fnmatch/re used"
     script = f"{code}\n\n# --- HIDDEN TESTS ---\n{task['tests']}\nprint('PASS_ALL_TESTS')\n"
-    with tempfile.NamedTemporaryFile("w", suffix=".py", delete=False) as tf:
-        tf.write(script)
-        tmp_path = tf.name
     try:
-        res = subprocess.run([sys.executable, tmp_path], capture_output=True, text=True, timeout=5, check=False)
+        res = run_sandboxed_python(script, timeout=5)
         ok = res.returncode == 0 and "PASS_ALL_TESTS" in res.stdout
         err = "" if ok else (res.stderr.strip().splitlines()[-1] if res.stderr.strip() else f"rc={res.returncode}")
         return ok, err[:160]
     except subprocess.TimeoutExpired:
         return False, "timeout (>5s)"
-    finally:
-        with contextlib.suppress(OSError):
-            os.unlink(tmp_path)
+    except RuntimeError as exc:
+        return False, str(exc)[:160]
 
 
 def extract_final_answer(text: str) -> str:

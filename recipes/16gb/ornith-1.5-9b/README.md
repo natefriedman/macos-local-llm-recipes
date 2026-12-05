@@ -7,11 +7,11 @@
 
 ## Plain-English Summary
 
-Tiny memory footprint (`4.69 GiB`), strong **`84.4` (`23/28`)** Track B accuracy with zero truncations when paired with a `2,048`-token thinking budget (`-45%` fewer tokens/task, `-28%` faster wall time), and `+22%` faster decode than `llama.cpp` (`33.3` vs `27.3 tok/s`).
+Tiny memory footprint (`4.69–5.40 GiB`), strong **`84.4` (`23/28`)** Track B accuracy with zero truncations when paired with a `2,048`-token thinking budget (`-45%` fewer tokens/task, `-28%` faster wall time), and `+24%` faster decode than `llama.cpp` (`31.3–33.9 tok/s` across 4 passes on `oMLX 0.8.4` vs `27.3 tok/s`).
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Faster than reading (`33.3 tok/s`, ~25 words/sec on M1 Pro) |
+| **What It Feels Like** | Faster than reading (`31.3–33.9 tok/s`, peak `33.9 tok/s` / `136 tok/s` prefill on M1 Pro `oMLX 0.8.4`) |
 | **Context Memory** | 2 × 64K (~150 pages × 2 slots) |
 | **Multitasking Headroom** | 🟢 Plenty of room (`4.69 GiB` — leaves >11 GiB free for macOS and all desktop apps!) |
 | **Download Size** | `~5.2 GiB` *(keep ≥ 20 GiB extra SSD free)* |
@@ -50,11 +50,11 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`33.3 tok/s`** |
-| **Prefill Speed** | **`56 tok/s`** |
+| **6-Gate Qualification** | **`6/6 ×4`** (`31.3–33.9 tok/s` across 4 passes on `oMLX 0.8.4`, `0.0 MiB` swap-out) |
+| **Decode Speed** | **`33.9 tok/s`** peak (`31.3–33.9` range across 4 passes) |
+| **Prefill Speed** | **`136 tok/s`** (`oMLX 0.8.4`; earlier `0.8.0` run was `56 tok/s`) |
 | **Intelligence (Track B (16 GB, 28 tasks))** | **`84.4`** (`23/28`) — TB=2048 eliminated 5/6 truncations -> 0/5, cut tok/task -45% (1662 -> 915) and wall time -28%. |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** (`0.0` across all logged passes) |
 
 ## Verified Variants
 

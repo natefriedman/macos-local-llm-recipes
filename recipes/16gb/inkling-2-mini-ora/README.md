@@ -52,9 +52,9 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`17.5 / 35` pass 1 · `17.4 / 35` pass 2 · `91,890`-token context recall PASS) |
-| **15-Min Endurance Soak** | **PASS** — `17.5 tok/s` median, `16` turns, `0` errors, `9.68 GiB` RSS |
+| **15-Min Endurance Soak** | **Partial (`13/16` visible replies, `0` request errors)** — `17.5 tok/s` median, `3` empty reasoning-only turns, `9.68 GiB` RSS |
 | **Intelligence (Track B, 28 tasks)** | **`81.2`** (`24/28`) — `87.5%` Coding, `100%` Tools, `87.5%` Math, `50%` 16K–32K LC, `0` truncations, `751` avg tok/task |
-| **Peak RSS / macOS Swap Growth** | **`9.67–9.82 GiB` RSS** · **`0` `vm_stat` swapouts** (`0.0 MiB` swap growth) |
+| **Peak RSS / macOS Swap-Out (`vm_stat`)** | **`9.67–9.82 GiB` RSS** · **`0.0 MiB` swap-out** (`0` `vm_stat` swapouts across both passes) |
 
 ---
 

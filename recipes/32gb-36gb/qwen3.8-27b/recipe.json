@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/qwen3.8-27b",
   "tier": "32gb-36gb",
-  "title": "Qwen3.8-27B (`oMLX 0.8.0` `oQ4e-mtp` \u00b7 256K)",
-  "badge": "\ud83d\udc8e Battle-Tested 256K Dense 27B (13/13 Soaks \u00b7 Beats M5 Ultra 2.5\u00d7)",
+  "title": "Qwen3.8-27B (`oMLX 0.8.0` `oQ4e-mtp` · 256K)",
+  "badge": "💎 Battle-Tested 256K Dense 27B (13/13 Soaks · Beats M5 Ultra 2.5×)",
   "model_family": "Qwen3.8-27B (27B dense + Lightning MTP + Vision)",
   "served_alias": "Qwen3.8-27B-oQ4e-mtp",
   "quantization": "oQ4e MTP + 4-bit TurboQuant KV (`A8` or lossless `A16`)",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 18.5,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
-  "chip_notes": "Set `a8_prefill_enabled: false` on **M1\u2013M4** Macs (lossless A16 mode).",
+  "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
+  "chip_notes": "Set `a8_prefill_enabled: false` on **M1–M4** Macs (lossless A16 mode).",
   "weights": [
     {
       "repo": "Jundot/Qwen3.8-27B-oQ4e-mtp",
@@ -33,16 +33,20 @@
     "thinking_budget": 3072
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 ×2",
     "decode_tps": 72.9,
     "prefill_tps": 486,
     "a16_decode_tps": 54.2,
     "a16_prefill_tps": 432,
     "swap_growth_mib": 0.0,
-    "soak": "13/13 consecutive soaks passed (0.0 MiB swap)",
+    "soak": "13/13 consecutive 15-min soaks passed (100% visible answers, 0 request errors, 0.0 MiB swap-out)",
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 83.3,
     "track_b_raw": "19/24",
-    "track_b_notes": "TB=3072 jumped +5.2 pts (78.1 -> 83.3) and cut runtime -34% (30.7m -> 20.4m), 0 truncs."
-  }
+    "track_b_notes": "TB=3072 jumped +5.2 pts (78.1 -> 83.3) and cut runtime -34% (30.7m -> 20.4m), 0 truncs.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB",
+    "soak_visible_answers": "100% (13/13 soaks)"
+  },
+  "last_verified": "2026-12-05"
 }

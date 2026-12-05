@@ -53,9 +53,9 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×3`** (`43.8 / 207` · `43.7 / 196` · **`46.7 / 222`** · `106,258`-token recall PASS) |
-| **15-Min Endurance Soak** | **PASS** — `37.1 tok/s` median, `40` turns, `0` errors, `4.83 GiB` RSS |
+| **15-Min Endurance Soak** | **Partial (`35/40` visible replies, `0` request errors)** — `37.1 tok/s` median, `5` empty reasoning-only turns, `4.83 GiB` RSS |
 | **Intelligence (Track B, 28 tasks)** | **`84.4`** (`24/28`) — `100%` Tools & Math, `0` truncations, `1,000` avg tok/task |
-| **Peak RSS / macOS Swap Growth** | **`4.86 GiB` RSS** · **`0` `vm_stat` swapouts** across all 3 passes |
+| **Peak RSS / macOS Swap-Out (`vm_stat`)** | **`4.86 GiB` RSS** · **`0.0 MiB` swap-out** across all 3 passes |
 
 ---
 

@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/gemma-4-26b-a4b-qat4",
   "tier": "32gb-36gb",
-  "title": "Gemma 4 26B-A4B (`oMLX 0.8.4` `QAT4` + Vision + `VLM MTP` \u00b7 256K)",
-  "badge": "\ud83d\uddbc\ufe0f Best 4-Bit Multimodal Gemma with Working Thinking Budgets",
+  "title": "Gemma 4 26B-A4B (`oMLX 0.8.4` `QAT4` + Vision + `VLM MTP` · 256K)",
+  "badge": "🖼️ Best 4-Bit Multimodal Gemma with Working Thinking Budgets",
   "model_family": "Google Gemma 4 26B-A4B QAT (26B total, 4B active VLM MoE + Google assistant drafter)",
   "served_alias": "gemma-4-26B-A4B-it-QAT-MLX-4bit",
   "quantization": "QAT MLX 4-bit + Google assistant VLM MTP drafter + f16 KV",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 19.5,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
-  "chip_notes": "Runs on **M1\u2013M5** (`a8_prefill_enabled: false` already set). Always use `temperature=1.0, top_p=0.95, top_k=64` on Gemma 4.",
+  "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
+  "chip_notes": "Runs on **M1–M5** (`a8_prefill_enabled: false` already set). Always use `temperature=1.0, top_p=0.95, top_k=64` on Gemma 4.",
   "weights": [
     {
       "repo": "lmstudio-community/gemma-4-26B-A4B-it-QAT-MLX-4bit",
@@ -47,6 +47,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 80.2,
     "track_b_raw": "19/24",
-    "track_b_notes": "TB=3072 jumped +19.8 pts over mlx-serve uncapped (60.4): 62.5% Coding, 83.3% Math, 100% Tools, 75% LC."
-  }
+    "track_b_notes": "TB=3072 jumped +19.8 pts over mlx-serve uncapped (60.4): 62.5% Coding, 83.3% Math, 100% Tools, 75% LC.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

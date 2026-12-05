@@ -29,6 +29,7 @@ from macos_llm_bench import (  # noqa: E402
     concurrency,
     metal_probe,
     readiness,
+    sandbox,
     soak,
     telemetry,
     track_b_16gb,
@@ -182,6 +183,67 @@ def test_track_b_16gb_self_test() -> None:
 
 def test_track_b_frontier_self_test() -> None:
     assert track_b_frontier.run_self_test() == 0
+
+
+def test_sandbox_blocks_network_and_home_access() -> None:
+    if sys.platform != "darwin":
+        try:
+            sandbox.run_sandboxed_python("print('ok')\n", timeout=3)
+            raise AssertionError("Expected fail-closed RuntimeError on non-macOS")
+        except RuntimeError as exc:
+            assert "sandbox_unavailable" in str(exc)
+        return
+
+    home = os.path.realpath(os.path.expanduser("~"))
+    env_key = "MACOS_LLM_BENCH_SANDBOX_SECRET"
+    prev = os.environ.get(env_key)
+    os.environ[env_key] = "must_not_leak"
+    try:
+        # Network connect and bind must fail
+        r_net = sandbox.run_sandboxed_python(
+            "import socket\ns = socket.socket()\ns.settimeout(1)\ns.connect(('1.1.1.1', 53))\n",
+            timeout=5,
+        )
+        assert r_net.returncode != 0, "Sandbox allowed outbound socket connect"
+
+        r_bind = sandbox.run_sandboxed_python(
+            "import socket\ns = socket.socket()\ns.bind(('127.0.0.1', 0))\n",
+            timeout=5,
+        )
+        assert r_bind.returncode != 0, "Sandbox allowed local socket bind"
+
+        # Reading home dir or writing into home dir must fail
+        r_home_read = sandbox.run_sandboxed_python(
+            f"import os\nos.listdir({home!r})\n",
+            timeout=5,
+        )
+        assert r_home_read.returncode != 0, "Sandbox allowed reading home directory"
+
+        probe = os.path.join(home, ".macos_llm_bench_sb_probe")
+        r_home_write = sandbox.run_sandboxed_python(
+            f"open({probe!r}, 'w').write('x')\n",
+            timeout=5,
+        )
+        assert r_home_write.returncode != 0 and not os.path.exists(probe), "Sandbox allowed writing home directory"
+
+        # Subprocess execution must fail
+        r_fork = sandbox.run_sandboxed_python(
+            "import subprocess\nsubprocess.check_output(['/bin/ls', '/'])\n",
+            timeout=5,
+        )
+        assert r_fork.returncode != 0, "Sandbox allowed spawning subprocess"
+
+        # Pure stdlib execution must succeed with scrubbed environment
+        r_ok = sandbox.run_sandboxed_python(
+            f"import os, math\nassert {env_key!r} not in os.environ\nprint('OK', math.gcd(42, 18))\n",
+            timeout=5,
+        )
+        assert r_ok.returncode == 0 and "OK 6" in r_ok.stdout, f"Pure stdlib failed: {r_ok.stderr}"
+    finally:
+        if prev is None:
+            os.environ.pop(env_key, None)
+        else:
+            os.environ[env_key] = prev
 
 
 def test_cli_help_and_version() -> None:

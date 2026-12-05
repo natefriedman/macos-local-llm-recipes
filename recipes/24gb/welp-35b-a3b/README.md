@@ -7,11 +7,11 @@
 
 ## Plain-English Summary
 
-A compact `12 GiB` 35B MoE that qualified `6/6 ×2` at **`118.4 tok/s`** decode / `832` prefill (`+15.7%` over upstream M5 Max), passed a 15-minute endurance soak with `0.0 MiB` swap, and scored **`78.1` (`18/24`, `100%` 64K–110K LC, `0` truncs)** on Track B v2 with `RB=3072`. Prefer [`Groot-19B-A3B`](../groot-19b-a3b-q4km/README.md) (`91.3`) or [`Ornith-1.5-35B`](../../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md) (`86.5`) for tougher coding/math.
+A compact `12 GiB` 35B MoE that qualified `6/6 ×2` at **`128.3 tok/s`** decode / **`849 tok/s`** prefill on `llama.cpp b12843` (`118.4 / 832` on `b12600`), passed a 15-minute endurance soak with `0.0 MiB` swap-out, and scored **`78.1` (`18/24`, `100%` 64K–110K LC, `0` truncs)** on Track B v2 with `RB=3072`. Prefer [`Groot-19B-A3B`](../groot-19b-a3b-q4km/README.md) (`91.3`) or [`Ornith-1.5-35B`](../../32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md) (`86.5`) for tougher coding/math.
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Instant streaming (`118.4 tok/s` on M5 Max) |
+| **What It Feels Like** | Instant streaming (`128.3 tok/s` on M5 Max `b12843`; `118.4 tok/s` on `b12600`) |
 | **Context Memory** | 256K (~600 pages) |
 | **Multitasking Headroom** | 🟠 Tight at 256K `f16` KV on 24 GB (use `q8_0` KV on 24 GB); 🟢 Plenty on 32 GB+ |
 | **Download Size** | `~12.0 GiB` *(keep ≥ 20 GiB extra SSD free)* |
@@ -52,11 +52,11 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 | Metric | Measured Result |
 | :--- | :--- |
 | **6-Gate Qualification** | **`6/6 ×2`** (`load`, `chat`, `reasoning`, `tools`, `long-context recall`, `≥15 tok/s`) |
-| **Decode Speed** | **`118.4 tok/s`** |
-| **Prefill Speed** | **`832 tok/s`** |
+| **Decode Speed (`b12843`)** | **`128.3 tok/s`** (`b12600`: `118.4 tok/s`) |
+| **Prefill Speed (`b12843`)** | **`849 tok/s`** (`b12600`: `832 tok/s`) |
 | **Intelligence (Track B v2 Frontier (24 tasks))** | **`78.1`** (`18/24`) — RB=3072: 62.5% Coding, 66.7% Math, 83.3% Tools, 100% 64K-110K LC, 0 truncations. |
-| **Endurance Stability** | 15-min soak passed (0.0 MiB swap) |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **Endurance Stability** | 15-min soak passed (`0.0 MiB` swap-out) |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
 
 ---
 

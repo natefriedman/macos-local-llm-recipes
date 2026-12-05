@@ -50,6 +50,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 78.1,
     "track_b_raw": "24/28",
-    "track_b_notes": "R9 verified 78.1 (24/28, 100% Coding/Tools); 20.7 dec / 40 pref (0 swapouts), +15.6% over non-MTP baseline (18.0)."
-  }
+    "track_b_notes": "R9 verified 78.1 (24/28, 100% Coding/Tools); 20.7 dec / 40 pref (0 swapouts), +15.6% over non-MTP baseline (18.0).",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB across 3 logged QAT Q4_0 + MTP2 passes (plain pass: 0.0-834.6 MiB)"
+  },
+  "last_verified": "2026-12-05"
 }

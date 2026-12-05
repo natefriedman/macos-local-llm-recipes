@@ -1,8 +1,8 @@
 # Engine Guide: `TensorFold` (Native Zig + Metal)
 
-**Difficulty:** 🔴 Advanced (5–10 minutes, builds from source with Zig `0.17.0`) · **Pinned Commit:** `grantoverton/TensorFold-pr` (`inkling2-exl3` @ `438a2cedd1e02c71118202aaef81b525d8cb8909`)
+**Difficulty:** 🔴 Advanced (5–10 minutes, builds from source with Zig `0.17.0`) · **Upstream:** [`ashhart/TensorFold`](https://github.com/ashhart/TensorFold) · **Pinned Benchmark Fork:** `grantoverton/TensorFold-pr` (`inkling2-exl3` @ `438a2cedd1e02c71118202aaef81b525d8cb8909`)
 
-`TensorFold` is a blazing-fast native Zig + Metal inference server built by Grant Overton. It powers two of our top M5 Max records:
+`TensorFold` is a native Zig + Metal inference server created by Ash Hart ([`ashhart/TensorFold`](https://github.com/ashhart/TensorFold)). Our `Inkling-2-Mini-EXL3` and `Nemotron-3.5-Lightning` benchmarks were run on Grant Overton's pinned `inkling2-exl3` PR branch (`grantoverton/TensorFold-pr`), powering two top M5 Max records:
 - **`Nemotron-3.5-Lightning-30B-A3B`** (`288.9 tok/s` Lab decode — our all-time M5 Max speed record, `281.7 @ 64K`, `227.9 @ 116K`)
 - **`Inkling-2-Mini-EXL3`** (`2.49 bpw` KL-healed EXL3 + bundled NVFP4 `DFlash2` in just **`9.4 GiB`** — `145.7 tok/s` Lab, `180.3 tok/s` with `TB=3072`, `90.3` 3-seed Track B v2, and **`375.6 tok/s`** aggregate at `n=8` concurrency — `+42.7%` ahead of `mlx-serve`!)
 

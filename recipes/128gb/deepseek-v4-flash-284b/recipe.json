@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "128gb/deepseek-v4-flash-284b",
   "tier": "128gb",
-  "title": "DeepSeek-V4-Flash 0731 284B (`mlx-serve` `ds4` `IQ2XXS` \u00b7 128K)",
-  "badge": "\ud83e\udde0 284B Resident Metal (`43.1 tok/s` \u00b7 +56% Over Published Reference)",
+  "title": "DeepSeek-V4-Flash 0731 284B (`mlx-serve` `ds4` `IQ2XXS` · 128K)",
+  "badge": "🧠 284B Resident Metal (`43.1 tok/s` · +56% Over Published Reference)",
   "model_family": "DeepSeek-V4-Flash 0731 (284B MoE)",
   "served_alias": "DeepSeek-V4-Flash-IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-chat-v2-imatrix-0731",
   "quantization": "antirez `IQ2XXS-w2Q2K-AProjQ8-SExpQ8-OutQ8-imatrix-0731` (80.8 GiB resident)",
@@ -32,7 +32,7 @@
     "notes": "Isolated model-settings.json enables thinking by default."
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 ×2",
     "decode_tps": 43.1,
     "prefill_tps": 515,
     "peak_rss_gib": 80.8,
@@ -40,6 +40,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 87.5,
     "track_b_raw": "20/24",
-    "track_b_notes": "Uncapped: 100% Math, 100% Tools, 100% 64K-110K LC, 50% Coding (all 4 misses were uncapped length/empty truncations)."
-  }
+    "track_b_notes": "Uncapped: 100% Math, 100% Tools, 100% 64K-110K LC, 50% Coding (all 4 misses were uncapped length/empty truncations).",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

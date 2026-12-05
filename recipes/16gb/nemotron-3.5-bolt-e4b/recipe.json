@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/nemotron-3.5-bolt-e4b",
   "tier": "16gb",
-  "title": "Nemotron-3.5-Bolt-E4B (`Q4_0` \u00b7 `2\u00d764K`)",
-  "badge": "\ud83c\udfaf Compact High-Accuracy Coding & Math Workhorse",
+  "title": "Nemotron-3.5-Bolt-E4B (`Q4_0` · `2×64K`)",
+  "badge": "🎯 Compact High-Accuracy Coding & Math Workhorse",
   "model_family": "NVIDIA Nemotron-3.5-Bolt-E4B (GRPO post-trained Gemma 4 E4B)",
   "served_alias": "Nemotron-3.5-Bolt-E4B",
   "quantization": "Q4_0 + uncompressed f16 KV",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Runs identically on **M1\u2013M5** Macs.",
+  "chip_notes": "Runs identically on **M1–M5** Macs.",
   "weights": [
     {
       "repo": "bartowski/NVIDIA-Nemotron-3.5-Bolt-E4B-GGUF",
@@ -42,6 +42,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 90.6,
     "track_b_raw": "26/28",
-    "track_b_notes": "87.5% Coding, 100% Tools, 100% Math, 75% 16K\u201332K Recall; 0 truncations; 928 avg tok/task."
-  }
+    "track_b_notes": "87.5% Coding, 100% Tools, 100% Math, 75% 16K–32K Recall; 0 truncations; 928 avg tok/task.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB on logged pass"
+  },
+  "last_verified": "2026-12-05"
 }

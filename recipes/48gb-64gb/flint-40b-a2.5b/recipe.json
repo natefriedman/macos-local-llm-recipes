@@ -45,6 +45,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 81.2,
     "track_b_raw": "20/24",
-    "track_b_notes": "b12843: 114.1 / 115.2 dec, 1,883 / 2,044 pref (0.0 MiB swap). b12600 RB=3072: 81.2 (20/24, 0 truncs) & 2.90s 2-client TTFT."
-  }
+    "track_b_notes": "b12843: 114.1 / 115.2 dec, 1,883 / 2,044 pref (0.0 MiB swap). b12600 RB=3072: 81.2 (20/24, 0 truncs) & 2.90s 2-client TTFT.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

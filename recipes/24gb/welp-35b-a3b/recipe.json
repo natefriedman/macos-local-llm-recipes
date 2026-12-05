@@ -36,10 +36,14 @@
     "decode_tps": 128.3,
     "prefill_tps": 849,
     "swap_growth_mib": 0.0,
-    "soak": "15-min soak passed (0.0 MiB swap)",
+    "soak": "15-min endurance soak passed (100% visible answers, 0 request errors, 0.0 MiB swap-out)",
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 78.1,
     "track_b_raw": "18/24",
-    "track_b_notes": "b12843 Lab: 127.2 / 128.3 dec, 844 / 849 pref (0.0 MiB swap ×2; +8.4% over b12600 118.4). RB=3072: 62.5% Coding, 66.7% Math, 83.3% Tools, 100% 64K-110K LC, 0 truncations."
-  }
+    "track_b_notes": "b12843 Lab: 127.2 / 128.3 dec, 844 / 849 pref (0.0 MiB swap ×2; +8.4% over b12600 118.4). RB=3072: 62.5% Coding, 66.7% Math, 83.3% Tools, 100% 64K-110K LC, 0 truncations.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB",
+    "soak_visible_answers": "100% (15-min soak)"
+  },
+  "last_verified": "2026-12-05"
 }

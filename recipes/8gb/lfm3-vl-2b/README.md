@@ -7,7 +7,7 @@
 
 ## Plain-English Summary
 
-A sub-1 GiB (`0.98 GiB`) download that runs at **`69.3 tok/s`** (`64.9 tok/s` sustained across a 15-minute fanless soak, `51` turns, `0` errors) with **`125K` context** in just **`2.05 GiB` RSS** — leaving ~6 GB free for macOS and Chrome. Verified `6/6 ×2` in text mode (`--no-mmproj`) on an 8 GB M2 MacBook Air with `100%` Tools and `87.5%` Math (`53.1` overall Track B).
+A sub-1 GiB (`0.98 GiB`) download that runs at **`69.3 tok/s`** with **`125K` context** in **`2.05 GiB` RSS** — leaving ~6 GB free for macOS and Chrome. Verified `6/6 ×2` in text mode (`--no-mmproj`) on an 8 GB M2 MacBook Air (`0.0–39.1 MiB` `vm_stat` swap-out) with `100%` Tools and `87.5%` Math (`53.1` overall Track B). **Important soak caveat (`2026-12-05`):** during the 15-minute fanless soak (`51` turns, `0` HTTP/stream errors, `64.9 tok/s`), **`0 of 51` turns produced visible `content`** because uncapped reasoning filled the soak turn's `max_tokens` cap before answering; `launch.sh` now defaults `--reasoning-budget 2048`.
 
 *(For higher coding/long-context accuracy on 8 GB Macs, pick **[`LFM3-1.7B`](../lfm3-1.7b/README.md)** at `87.5` Track B. For full Vision + `2×125K` on 16 GB+ Macs, see **[`recipes/16gb/lfm3-vl-2b/`](../../16gb/lfm3-vl-2b/README.md)**.)*
 
@@ -53,10 +53,10 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2`** (`69.3 / 388` pass 1 · `69.2 / 430` pass 2 · merged in `local-ai-registry #637`) |
-| **15-Min Endurance Soak** | **PASS** — `64.9 tok/s` sustained, `51` turns, `0` errors, `1.95 GiB` RSS |
+| **6-Gate Qualification** | **`6/6 ×2`** (`69.3 / 388` pass 1 · `69.2 / 430` pass 2 · `0.0–39.1 MiB` swap-out · merged in [`local-ai-registry #637`](https://github.com/sybil-solutions/local-ai-registry/pull/637)) |
+| **15-Min Fanless Soak** | **FAILED visible-answer gate (`0/51` visible replies)** — `64.9 tok/s`, `51` turns with `0` HTTP errors, `1.95 GiB` RSS (reasoning exhausted turn `max_tokens` when run uncapped; see [CORRECTIONS.md](../../../CORRECTIONS.md)) |
 | **Intelligence (Track B, 28 tasks, `RB=2048`)** | **`53.1`** (`16/28`) — `100%` Tools, `87.5%` Math, `0%` Coding, `25%` LC (`3` truncations) |
-| **Peak RSS** | **`2.05 GiB` RSS** (`1.95 GiB` during soak) |
+| **Peak RSS / Swap-Out (`vm_stat`)** | **`2.05 GiB` RSS** (`1.95 GiB` during soak) · **`0.0–39.1 MiB` swap-out** |
 
 ---
 

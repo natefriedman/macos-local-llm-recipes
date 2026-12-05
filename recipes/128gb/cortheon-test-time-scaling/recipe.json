@@ -45,6 +45,9 @@
     "decode_tps": 124.5,
     "prefill_tps": 2625,
     "swap_growth_mib": 11.0,
-    "gates_passed": "Cortheon doctor 4/4 + 6/6 underlying servers"
-  }
+    "gates_passed": "Cortheon doctor 4/4 + 6/6 underlying servers",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

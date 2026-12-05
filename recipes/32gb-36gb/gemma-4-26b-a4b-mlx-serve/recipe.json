@@ -47,10 +47,14 @@
     "short_decode_tps": 126.11,
     "lc_decode_tps": 77.32,
     "swap_growth_mib": 0.0,
-    "soak": "15-min soak passed (0.0 MiB swap)",
+    "soak": "15-min endurance soak passed (100% visible answers, 0 request errors, 0.0 MiB swap-out)",
     "track_b_suite": "Track B v2 Frontier (24 tasks, RB=3072 on v26.12.1)",
     "track_b_score": 84.4,
     "track_b_raw": "20/24",
-    "track_b_notes": "mlx-serve 26.12.1 fixed #1445 (<|channel>thought budget): lifted Track B v2 from 60.4 -> 84.4 (20/24, trunc=1, 100% Math, 100% Tools, 75% LC, 62.5% Coding), beating oMLX 0.8.4 (80.2)."
-  }
+    "track_b_notes": "mlx-serve 26.12.1 fixed #1445 (<|channel>thought budget): lifted Track B v2 from 60.4 -> 84.4 (20/24, trunc=1, 100% Math, 100% Tools, 75% LC, 62.5% Coding), beating oMLX 0.8.4 (80.2).",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB",
+    "soak_visible_answers": "100% (15-min soak)"
+  },
+  "last_verified": "2026-12-05"
 }

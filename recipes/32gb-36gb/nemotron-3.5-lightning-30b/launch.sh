@@ -8,6 +8,7 @@ set -euo pipefail
 MODEL_DIR="${MODEL_DIR:-$HOME/models/Nemotron-3.5-Lightning-30B-4bit}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
+THINKING_BUDGET="${THINKING_BUDGET:-4096}"
 TENSORFOLD_BIN="${TENSORFOLD_BIN:-$HOME/runtimes/tensorfold/zig-out/native/bin/tensorfold-native}"
 
 CHECK_ONLY=0
@@ -34,7 +35,7 @@ CMD=(
   1
   --thinking
   --thinking-budget
-  3072
+  "$THINKING_BUDGET"
   --prompt-cache-gib
   0
   --no-update-check

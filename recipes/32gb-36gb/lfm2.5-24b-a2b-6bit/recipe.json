@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/lfm2.5-24b-a2b-6bit",
   "tier": "32gb-36gb",
-  "title": "LFM2.5-24B-A2B (`mlx-serve` `MLX 6-bit` \u00b7 128K)",
-  "badge": "\u26a1 Fastest Cold Prompt Reader (`5,265 tok/s` true server prefill!)",
+  "title": "LFM2.5-24B-A2B (`mlx-serve` `MLX 6-bit` · 128K)",
+  "badge": "⚡ Fastest Cold Prompt Reader (`5,265 tok/s` true server prefill!)",
   "model_family": "Liquid AI LFM2.5-24B-A2B (24B total, 2B active hybrid MoE)",
   "served_alias": "LFM2.5-24B-A2B-MLX-6bit",
   "quantization": "Official MLX 6-bit",
@@ -16,8 +16,8 @@
   "peak_rss_gib": 18.2,
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
-  "provenance": "Measured on 128 GB M5 Max \u00b7 Fits 32\u201336 GB+ Macs",
-  "chip_notes": "Runs cleanly across **M1\u2013M5** Macs.",
+  "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
+  "chip_notes": "Runs cleanly across **M1–M5** Macs.",
   "weights": [
     {
       "repo": "LiquidAI/LFM2.5-24B-A2B-MLX-6bit",
@@ -40,6 +40,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 68.8,
     "track_b_raw": "17/24",
-    "track_b_notes": "100% Math, 100% Tools, 50% Coding, 25% 64K-110K synthesis; 168.0 short / 106.5 LC tok/s."
-  }
+    "track_b_notes": "100% Math, 100% Tools, 50% Coding, 25% 64K-110K synthesis; 168.0 short / 106.5 LC tok/s.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

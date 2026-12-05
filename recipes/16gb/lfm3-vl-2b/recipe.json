@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/lfm3-vl-2b",
   "tier": "16gb",
-  "title": "LFM3-VL-2B (`QAD-Q4_0` + Vision \u00b7 `2\u00d7125K`)",
-  "badge": "\ud83d\udcf7 #3 Instant Speed, Tiny RAM & Vision Anchor",
+  "title": "LFM3-VL-2B (`QAD-Q4_0` + Vision · `2×125K`)",
+  "badge": "📷 #3 Instant Speed, Tiny RAM & Vision Anchor",
   "model_family": "Liquid AI LFM3-VL-2B (2B multimodal vision-language)",
   "served_alias": "LFM3-VL-2B",
   "quantization": "QAD-Q4_0 + Q8_0 mmproj vision projector + q8_0 KV",
@@ -43,6 +43,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 50.0,
     "track_b_raw": "15/28",
-    "track_b_notes": "100% Tools, 75% Math, Vision enabled; small 2B model is not for hard coding (0% Coding)."
-  }
+    "track_b_notes": "100% Tools, 75% Math, Vision enabled; small 2B model is not for hard coding (0% Coding).",
+    "swap_out_mib": 209.1,
+    "swap_out_note": "209.1 MiB vm_stat swap-out on logged 2x125K run"
+  },
+  "last_verified": "2026-12-05"
 }

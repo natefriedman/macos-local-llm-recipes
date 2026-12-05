@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "128gb/glm-5.3-flash-320b",
   "tier": "128gb",
-  "title": "GLM-5.3-Flash 320B (`oMLX 0.8.0` `oQ2e` \u00b7 94% Resident \u00b7 128K)",
-  "badge": "\ud83d\udc18 320B SSD Expert Offload (`48.1 tok/s @32K` \u00b7 `0.0 MiB` Swap)",
+  "title": "GLM-5.3-Flash 320B (`oMLX 0.8.0` `oQ2e` · 94% Resident · 128K)",
+  "badge": "🐘 320B SSD Expert Offload (`31.7–37.9 tok/s` 128K Lab · `0.0 MiB` Swap-Out)",
   "model_family": "Z.ai GLM-5.3-Flash (320B MoE + MTP)",
   "served_alias": "GLM-5.3-Flash-oQ2e-mtp",
   "quantization": "Jundot oQ2e MTP (`94%` resident experts, `6%` NVMe SSD offload)",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
   "provenance": "Physically measured on 128 GB M5 Max",
-  "chip_notes": "Verified on **`oMLX 0.8.0`** (`94%` residency + `--memory-guard aggressive`, merged in `local-ai-registry #577`, `0` swapouts). Works on M3/M4/M5 Max 128 GB+ (and runs 100% resident on 192\u2013256 GB Ultra Macs).",
+  "chip_notes": "Verified on **`oMLX 0.8.0`** (`94%` residency + `--memory-guard aggressive`, merged in `local-ai-registry #577`, `0` swapouts). Works on M3/M4/M5 Max 128 GB+ (and runs 100% resident on 192–256 GB Ultra Macs).",
   "weights": [
     {
       "repo": "Jundot/GLM-5.3-Flash-oQ2e-mtp",
@@ -32,14 +32,17 @@
     "thinking_budget": 3072
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
+    "gates_passed": "6/6 ×2",
     "decode_tps": 37.9,
-    "decode_32k_tps": 48.1,
+    "decode_compliance_tps": 31.7,
     "prefill_tps": 662,
     "swap_growth_mib": 0.0,
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 83.3,
     "track_b_raw": "19/24",
-    "track_b_notes": "TB=3072 jumped +17.7 pts (65.6 -> 83.3) & -40% wall time (56.5m -> 33.8m), 0 truncs; still showed 3 genuine 2-bit coding/arithmetic errors."
-  }
+    "track_b_notes": "TB=3072 jumped +17.7 pts (65.6 -> 83.3) & -40% wall time (56.5m -> 33.8m), 0 truncs; still showed 3 genuine 2-bit coding/arithmetic errors.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
 }

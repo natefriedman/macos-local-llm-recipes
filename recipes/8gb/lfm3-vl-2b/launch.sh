@@ -9,6 +9,7 @@ MODEL_DIR="${MODEL_DIR:-$HOME/models/lfm3-vl-2b}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
 LLAMA_SERVER="${LLAMA_SERVER:-llama-server}"
+REASONING_BUDGET="${REASONING_BUDGET:-2048}"
 MODEL_PATH="$MODEL_DIR/LFM3-VL-2B-QAD-Q4_0.gguf"
 
 HEADLESS=0
@@ -61,6 +62,9 @@ CMD=(
   --host "$HOST"
   --port "$PORT"
 )
+if (( REASONING_BUDGET > 0 )); then
+  CMD+=(--reasoning-budget "$REASONING_BUDGET" --reasoning-budget-message "Conclude thinking now and provide the final answer.")
+fi
 if (( HEADLESS )); then
   CMD+=(--no-ui)
 fi

@@ -7,7 +7,7 @@
 
 ## Plain-English Summary
 
-Our **fastest high-intelligence model under 64 GB** — combining Unsloth's `UD-Q4_K_M` `Qwen4-35B-A3B` with RadixArk's `DFlash2` drafter and resident PLE (`--ple-memory off`) on `Splash 1.7.6`! Delivers **`213.9 tok/s` decode / `4,200 tok/s` prefill at 128K** (`+68.6%` over `oMLX 0.8.5` `#634` and beating an NVIDIA RTX 6000 Ada `182.2 tok/s`), **`147.5 / 3,695` at 256K** (with `222.9K` needle PASS and `0` swapouts), a **15-minute endurance soak (`47` pairs, `0` failed)**, and a **`93.8` (`22/24`, `0` truncations, `100%` Math/Tools/LC)** Track B v2 score at **`316.17 tok/s` short / `306.39 tok/s` long-context**!
+Our **fastest high-intelligence model under 64 GB** — combining Unsloth's `UD-Q4_K_M` `Qwen4-35B-A3B` with RadixArk's `DFlash2` drafter and resident PLE (`--ple-memory off`) on `Splash 1.7.6`. Delivers **`162.1–213.9 tok/s` decode / `4,200–4,251 tok/s` prefill at 128K** (2 passes), **`147.5 / 3,695` at 256K** (matched 256K vs `oMLX 0.8.5` `#634`'s `126.9`: `+16.2%`, 1 run; `222.9K` needle PASS and `0.0 MiB` swap-out), and a **`93.8` (`22/24`, `0` truncations, `100%` Math/Tools/LC)** Track B v2 score at **`316.17 tok/s` short / `306.39 tok/s` long-context** (`TB=3072`). *(Note: the 15-minute 128K soak had `0` HTTP/stream errors across `48` requests — `36/36` recall turns passed, while `0/11` long-form turns produced valid visible answers because the soak harness capped output at `1,536` tokens before reasoning completed; `launch.sh` defaults `--thinking-token-budget 3072`.)*
 
 *(Need native **Vision** on `Qwen4-35B-A3B` at `256K` with `4,131 tok/s` prefill? See [`recipes/48gb-64gb/qwen4-35b-a3b-mlx-serve/`](../qwen4-35b-a3b-mlx-serve/README.md).)*
 
@@ -62,10 +62,11 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification (128K)** | **`6/6 ×2`** (`213.9 / 4,200` pass 1 · `162.1 / 4,251` pass 2 · `0` swapouts · `local-ai-registry #651`) |
+| **6-Gate Qualification (128K)** | **`6/6 ×2`** (`162.1 / 4,251` pass 1 · `213.9 / 4,200` pass 2 · `0.0 MiB` swap-out · [`local-ai-registry #651`](https://github.com/sybil-solutions/local-ai-registry/pull/651)) |
 | **6-Gate Qualification (256K)** | **`6/6`** (`147.5 / 3,695` · `222,906`-token 80%-depth `kit_needle` PASS in `60.2 s` · `44.42 GiB` wired · `0` swapouts) |
-| **15-Min Endurance Soak (128K)** | **PASS** — `47` pairs, `0` failed |
+| **15-Min Endurance Soak (128K)** | **Partial (`36/48` passed, `0` request errors)** — `36/36` recall turns passed, `0/11` long turns visible (truncated by 1,536-token soak harness cap), `0.0 MiB` swap-out |
 | **Intelligence (Track B v2, 24 tasks, `TB=3072`)** | **`93.8`** (`22/24`, `0` truncations) — `100%` Math, `100%` Tools, `100%` 64K–110K LC, `75%` Coding @ **`316.17` short / `306.39` LC tok/s** |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** (`0` swapouts across 128K & 256K runs) |
 
 ---
 

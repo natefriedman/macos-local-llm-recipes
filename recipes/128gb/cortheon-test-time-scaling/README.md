@@ -59,6 +59,8 @@ macos-llm-bench cortheon \
 
 ## Verified Benchmark Results (Apple M5 Max 128 GB)
 
+*Underlying M5 Max `c=4` `oMLX 0.8.0` server baseline: `124.5 tok/s` aggregate decode / `2,625 tok/s` aggregate prefill (`0.0 MiB` swap-out on standalone runs).*
+
 | Benchmark | Model & Serving Stack | Vanilla | **Cortheon** | Paired (`+fix/-brk`, McNemar `p`) | Avg Wall (V → C) |
 | :--- | :--- | :---: | :---: | :---: | :---: |
 | **AIME 2025 (30)** | `Qwen3.8-Flash-Next oQ4e` (`oMLX 0.8.0`, `c=4`, `TB=1500`) | `14/30` (`46.7%`) | **`30/30` (`100.0%`)** | `+16 / -0` (`p = 3.05e-05`) | `23.2 s → 137.1 s` |

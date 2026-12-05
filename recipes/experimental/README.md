@@ -58,6 +58,6 @@ On 16 GB M1 Pro, `mlx-serve 26.11.4` delivered the **fastest raw MLX speeds at h
 
 | Engine & Feature | Observed Behavior | Verified Safe Alternative |
 | :--- | :--- | :--- |
-| **`oMLX 0.8.4` `chunked_prefill: true` + `concurrent_priority: decode`** (2-client `Flash-Next`) | Slashed 2-client contended short TTFT from `18.80 s → 2.10 s`, **but reproducibly dropped 1 of 3 recall needles on the preempted 56K prompt** across both `balanced` and `decode` arms. | Use [`Flint-40B` (`llama.cpp -b 2048 -ub 2048`)](../48gb-64gb/flint-40b-a2.5b/README.md) (`2.90 s` TTFT, `3/3` recall). |
+| **`oMLX 0.8.4` `chunked_prefill: true` + `concurrent_priority: decode`** (2-client `Flash-Next`) | Cut 2-client contended short TTFT from `18.80 s → 2.10 s`, while dropping 1 of 3 recall needles on the preempted 56K prompt in a single-seed (`941`) test across both `balanced` and `decode` arms (not yet re-tested on `0.8.5`). | Use [`Flint-40B` (`llama.cpp -b 2048 -ub 2048`)](../48gb-64gb/flint-40b-a2.5b/README.md) (`2.90 s` TTFT, `3/3` recall). |
 | **`oMLX 0.8.4` `qwen35_ane_prefill_enabled: true`** on 16 GB Macs | OOM'd at 106K context due to ANE compile buffers (`Ornith-1.5-9B`). | Keep `qwen35_ane_prefill_enabled: false`. |
 | **`oMLX 0.8.4` `2×64K` with `max_tokens=65536`** on 16 GB | Hit a streaming speed-gate hang on `Ornith-9B` and `Bolt-E4B` (non-streaming Track B with explicit `max_tokens` ran cleanly). | Use `1×128K` on `Qwen3.5-9B` / `Bolt-E4B` or explicit `max_tokens` (`4096–8192`). |

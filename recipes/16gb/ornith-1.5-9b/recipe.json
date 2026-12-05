@@ -41,6 +41,9 @@
     "track_b_suite": "Track B (16 GB, 28 tasks)",
     "track_b_score": 84.4,
     "track_b_raw": "23/28",
-    "track_b_notes": "TB=2048 eliminated 5/6 truncations -> 0/5, cut tok/task -45% (1662 -> 915) and wall time -28%."
-  }
+    "track_b_notes": "TB=2048 eliminated 5/6 truncations -> 0/5, cut tok/task -45% (1662 -> 915) and wall time -28%.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB across all 3 logged oMLX 0.8.4 passes (llama.cpp variant: 85.2 MiB)"
+  },
+  "last_verified": "2026-12-05"
 }

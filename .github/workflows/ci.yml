@@ -1,0 +1,24 @@
+name: Hub Verification & Claims CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run offline benchmark, launcher, schema, sandbox & privacy suite
+        run: python3 benchmarks/tests/test_suite.py
+
+      - name: Run read-only claims, launcher-budget parity & governance CI check
+        run: python3 benchmarks/tests/check_claims.py

@@ -55,8 +55,8 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 | **Prefill Speed** | **`2,768 tok/s`** |
 | **Intelligence (Track B v2 Frontier (24 tasks, 3-seed AST))** | **`93.1`** (`66/72 (seed-42: 96.9 / 23/24)`) — 3-seed AST: 83.3% Coding, 94.4% Math, 94.4% Tools, 100% 64K-110K LC, 0 truncs. Also powers 30/30 AIME 2025 & 26/32 LiveCodeBench v6 Hard with Cortheon! |
 | **Warm Prefix Cache (8 GB RAM / 16 GB SSD Restart)** | **`3.15 s`** @ 116K (`14.2×` faster) · **`5.61 s`** after reboot (`8.1×` faster) |
-| **Endurance Stability** | Multi-hour endurance soaks passed (0.0 MiB swap) |
-| **macOS Swap Growth** | **`0.0 MiB`** |
+| **Endurance Stability** | Repeated 15–27.7 min endurance soaks passed (`0.0 MiB` swap-out, `0` request errors, 100% visible answers) |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
 
 ## Verified Variants
 

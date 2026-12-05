@@ -38,10 +38,14 @@
     "compliance_decode_tps": 54.9,
     "compliance_prefill_tps": 647,
     "swap_growth_mib": 0.0,
-    "soak": "15-min b12843 soak passed (54.1-55.3 tok/s, 0 failed)",
+    "soak": "15-min soak incomplete: 4/6 requests passed (1 quality failure, 0 request errors, time budget expired; launch.json referenced b12600, 0.0 MiB swap-out)",
     "track_b_suite": "Track B v2 Frontier (24 tasks, TB=3072)",
     "track_b_score": 80.2,
     "track_b_raw": "18/24",
-    "track_b_notes": "llama.cpp b12843 Metal passed 6/6 ×2 (55.1 / 55.8 tok/s, 664 / 685 pref), compliance (54.9 / 647, 0 swap), 15m soak (54.1-55.3 tok/s, 0 failed), and Track B v2 80.2 (18/24, 53.92 short / 43.43 LC)."
-  }
+    "track_b_notes": "llama.cpp b12843 Metal passed 6/6 ×2 (55.1 / 55.8 tok/s, 664 / 685 pref), compliance (54.9 / 647, 0 swap), 15m soak (54.1-55.3 tok/s, 0 failed), and Track B v2 80.2 (18/24, 53.92 short / 43.43 LC).",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB",
+    "soak_visible_answers": "4/6"
+  },
+  "last_verified": "2026-12-05"
 }

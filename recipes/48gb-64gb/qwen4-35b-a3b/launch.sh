@@ -11,6 +11,7 @@ DRAFT_DIR="${DRAFT_DIR:-$HOME/models/Qwen4-35B-A3B-Dflash2}"
 SPLASH_DIR="${SPLASH_DIR:-$HOME/runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26}"
 SPLASH_PY="${SPLASH_PY:-$SPLASH_DIR/python/bin/python3}"
 MAX_CONTEXT="${MAX_CONTEXT:-128K}"
+THINKING_BUDGET="${THINKING_BUDGET:-3072}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
 
@@ -41,6 +42,9 @@ CMD=(
   --idle-release off
   --no-webui
 )
+if (( THINKING_BUDGET > 0 )); then
+  CMD+=(--thinking-token-budget "$THINKING_BUDGET")
+fi
 
 if (( PRINT_ONLY )); then
   printf 'HF_HUB_OFFLINE=1 PYTHONPATH=%q ' "$SPLASH_DIR"

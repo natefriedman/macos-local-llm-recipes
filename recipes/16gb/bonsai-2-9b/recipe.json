@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "id": "16gb/bonsai-2-9b",
   "tier": "16gb",
-  "title": "Ternary-Bonsai-2-9B (`Q2_0` \u00b7 256K)",
-  "badge": "\ud83d\udcda Ultra-Small 256K Long-Context Option",
+  "title": "Ternary-Bonsai-2-9B (`Q2_0` · 256K)",
+  "badge": "📚 Ultra-Small 256K Long-Context Option",
   "model_family": "Prism ML Ternary-Bonsai-2-9B (Native Ternary 9B)",
   "served_alias": "Bonsai-2-9B",
   "quantization": "Ternary Q2_0 + q8_0 KV",
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
   "provenance": "Physically measured on 16 GB M1 Pro",
-  "chip_notes": "Runs on **M1\u2013M5**. Note: we tested 27B Bonsai variants too, which scored poorly on coding (`1/5`), so stick to [`Groot-19B-A3B`](../groot-19b-a3b/README.md) if coding accuracy is your priority.",
+  "chip_notes": "Runs on **M1–M5**. Note: we tested 27B Bonsai variants too, which scored poorly on coding (`1/5`), so stick to [`Groot-19B-A3B`](../groot-19b-a3b/README.md) if coding accuracy is your priority.",
   "weights": [
     {
       "repo": "prism-ml/Ternary-Bonsai-2-9B-gguf",
@@ -43,6 +43,9 @@
     "track_b_suite": "6-Gate Qualified (Track B not run)",
     "track_b_score": null,
     "track_b_raw": null,
-    "track_b_notes": "Passed all 6 qualification gates including 256K long-context recall."
-  }
+    "track_b_notes": "Passed all 6 qualification gates including 256K long-context recall.",
+    "swap_out_mib": 3245.6,
+    "swap_out_note": "3,245.6 MiB (3.17 GiB) vm_stat swap-out on 256K pass"
+  },
+  "last_verified": "2026-12-05"
 }

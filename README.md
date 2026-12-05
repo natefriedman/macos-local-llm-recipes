@@ -14,12 +14,12 @@ Then click your memory tier below *(Macs with more memory can also run everythin
 
 | Your Mac's Memory | Default GPU Budget* | Recommended Starting Model | What It Feels Like (Plain English) | Verification Basis |
 | :--- | :---: | :--- | :--- | :--- |
-| **[8 GB](recipes/8gb/README.md)** | ~5.3 GiB | **[LFM3-1.7B (`QAD-Q4_0`)](recipes/8gb/lfm3-1.7b/README.md)** · **[LFM2.5-8B-A1B](recipes/8gb/lfm2.5-8b-a1b/README.md)** · **[Bonsai-2-9B](recipes/8gb/bonsai-2-9b/README.md)** | All 5 recipes verified `6/6 ×2` + 15m soaked (`69–73 tok/s` LFM, `87.5` Track B in `2.08 GiB` RSS, `oMLX` Bolt-E4B & 9B Bonsai) | **Physically measured** on fanless 8 GB M2 Air (merged in `#637`) |
-| **[16 GB](recipes/16gb/README.md)** | ~10.7 GiB | **[Groot-19B-A3B (`Q4_0`)](recipes/16gb/groot-19b-a3b/README.md)** · **[Inkling-2-Mini-Ora](recipes/16gb/inkling-2-mini-ora/README.md)** | Faster than reading speed (`47.6 tok/s`, `28/28` Track B), plus `oMLX` 128K Bolt-E4B (`46.7 tok/s` in `4.86 GiB`) & 128K Inkling-Ora | **Physically measured** on 16 GB M1 Pro (merged in `#579`) |
-| **[24 GB](recipes/24gb/README.md)** | ~16–18 GiB | **[Inkling-2-Mini EXL3](recipes/24gb/inkling-2-mini-exl3/README.md)** or **[Groot-19B (`Q4_K_M`)](recipes/24gb/groot-19b-a3b-q4km/README.md)** | Instant streaming (`143.2–145.7 tok/s`, `90.3–91.3` frontier intelligence, 256K context) | Measured on 128 GB M5 Max · Fits 24 GB+ (merged in `#638`) |
-| **[32–36 GB](recipes/32gb-36gb/README.md)** | ~21–27 GiB | **[Inkling-2-Mini 4-bit](recipes/32gb-36gb/inkling-2-mini-4bit/README.md)** · **[Gemma 4 26B (`mlx-serve`)](recipes/32gb-36gb/gemma-4-26b-a4b-mlx-serve/README.md)** · **[Ornith-1.5-35B](recipes/32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md)** | Full 4-bit/6-bit 24B–35B champions — `130.9 tok/s` multimodal Gemma 4 (`84.4` Track B) up to `288.9 tok/s` Lightning-30B | Measured on 128 GB M5 Max · Fits 32–36 GB+ (merged in `#638`) |
-| **[48–64 GB](recipes/48gb-64gb/README.md)** | ~36–48 GiB | **[Qwen4-35B-A3B (`Splash` / `mlx-serve`)](recipes/48gb-64gb/qwen4-35b-a3b/README.md)** · **[Flint-40B](recipes/48gb-64gb/flint-40b-a2.5b/README.md)** · **[Bolt-74B](recipes/48gb-64gb/nemotron-3.5-bolt-74b-a9b/README.md)** | **`213.9 tok/s` Qwen4-35B-A3B (`93.8` Track B @ `316 tok/s`!)**, `4,131 tok/s` 256K prefill + Vision, `55.8 tok/s` 74B, & 2-client Flint-40B | Measured on 128 GB M5 Max · Fits 48–64 GB+ (`#638` / `#651`) |
-| **[128 GB+](recipes/128gb/README.md)** | ~96–107.5 GiB | **[Qwen3.8-Flash-Next (`oQ4e`)](recipes/128gb/qwen3.8-flash-next/README.md)** · **[HY-4.0-Flash 220B](recipes/128gb/hy-4.0-flash-220b/README.md)** · **[Cortheon Scaling](recipes/128gb/cortheon-test-time-scaling/README.md)** | Flagship 100B–320B daily drivers (`96.9` Track B v2, `30/30` AIME 2025, `26/32` LiveCodeBench v6 Hard) faster than cloud chat | **Physically measured** on 128 GB M5 Max (merged in `#568` / `#577`) |
+| **[8 GB](recipes/8gb/README.md)** | ~5.3 GiB | **[LFM3-1.7B (`QAD-Q4_0`)](recipes/8gb/lfm3-1.7b/README.md)** · **[LFM2.5-8B-A1B](recipes/8gb/lfm2.5-8b-a1b/README.md)** · **[Bonsai-2-9B](recipes/8gb/bonsai-2-9b/README.md)** | All 5 recipes verified `6/6 ×2` (`69–73 tok/s` LFM, `87.5` Track B in `2.08 GiB` RSS, `oMLX` Bolt-E4B & 9B Bonsai; full swap-out & visible-reply soak receipts included) | **Physically measured** on fanless 8 GB M2 Air (merged in [`#637`](https://github.com/sybil-solutions/local-ai-registry/pull/637)) |
+| **[16 GB](recipes/16gb/README.md)** | ~10.7 GiB | **[Groot-19B-A3B (`Q4_0`)](recipes/16gb/groot-19b-a3b/README.md)** · **[Inkling-2-Mini-Ora](recipes/16gb/inkling-2-mini-ora/README.md)** | Faster than reading speed (`47.6 tok/s`, `28/28` Track B), plus `oMLX` 128K Bolt-E4B (`46.7 tok/s` in `4.86 GiB`) & 128K Inkling-Ora | **Physically measured** on 16 GB M1 Pro (merged in [`#579`](https://github.com/sybil-solutions/local-ai-registry/pull/579)) |
+| **[24 GB](recipes/24gb/README.md)** | ~16–18 GiB | **[Inkling-2-Mini EXL3](recipes/24gb/inkling-2-mini-exl3/README.md)** or **[Groot-19B (`Q4_K_M`)](recipes/24gb/groot-19b-a3b-q4km/README.md)** | Instant streaming (`143.2–145.7 tok/s`, `90.3–91.3` frontier intelligence, 256K context) | Measured on 128 GB M5 Max · Fits 24 GB+ (merged in [`#638`](https://github.com/sybil-solutions/local-ai-registry/pull/638)) |
+| **[32–36 GB](recipes/32gb-36gb/README.md)** | ~21–27 GiB | **[Inkling-2-Mini 4-bit](recipes/32gb-36gb/inkling-2-mini-4bit/README.md)** · **[Gemma 4 26B (`mlx-serve`)](recipes/32gb-36gb/gemma-4-26b-a4b-mlx-serve/README.md)** · **[Ornith-1.5-35B](recipes/32gb-36gb/ornith-1.5-35b-a3b-q4km/README.md)** | Full 4-bit/6-bit 24B–35B champions — `130.9 tok/s` multimodal Gemma 4 (`84.4` Track B) up to `288.9 tok/s` Lightning-30B | Measured on 128 GB M5 Max · Fits 32–36 GB+ (merged in [`#638`](https://github.com/sybil-solutions/local-ai-registry/pull/638)) |
+| **[48–64 GB](recipes/48gb-64gb/README.md)** | ~36–48 GiB | **[Qwen4-35B-A3B (`Splash` / `mlx-serve`)](recipes/48gb-64gb/qwen4-35b-a3b/README.md)** · **[Flint-40B](recipes/48gb-64gb/flint-40b-a2.5b/README.md)** · **[Bolt-74B](recipes/48gb-64gb/nemotron-3.5-bolt-74b-a9b/README.md)** | **`162.1–213.9 tok/s` Qwen4-35B-A3B (`93.8` Track B @ `316 tok/s`)**, `4,131 tok/s` 256K prefill + Vision, `55.8 tok/s` 74B, & 2-client Flint-40B | Measured on 128 GB M5 Max · Fits 48–64 GB+ ([`#638`](https://github.com/sybil-solutions/local-ai-registry/pull/638) / [`#651`](https://github.com/sybil-solutions/local-ai-registry/pull/651)) |
+| **[128 GB+](recipes/128gb/README.md)** | ~96–107.5 GiB | **[Qwen3.8-Flash-Next (`oQ4e`)](recipes/128gb/qwen3.8-flash-next/README.md)** · **[HY-4.0-Flash 220B](recipes/128gb/hy-4.0-flash-220b/README.md)** · **[Cortheon Scaling](recipes/128gb/cortheon-test-time-scaling/README.md)** | Flagship 100B–320B daily drivers (`96.9` Track B v2, `30/30` AIME 2025, `26/32` LiveCodeBench v6 Hard) faster than cloud chat | **Physically measured** on 128 GB M5 Max (merged in [`#568`](https://github.com/sybil-solutions/local-ai-registry/pull/568) / [`#577`](https://github.com/sybil-solutions/local-ai-registry/pull/577)) |
 | **[Experimental](recipes/experimental/README.md)** | Varies | Notable caveated / patched / single-pass setups | Clearly separated from recommended daily drivers | Full caveats documented |
 
 *\*Out of the box (`iogpu.wired_limit_mb=0`), macOS reserves roughly 25–33% of unified memory for the OS and apps. Every recipe in these folders stays safely inside that default limit.*
@@ -54,20 +54,22 @@ Then click your memory tier below *(Macs with more memory can also run everythin
 
 Most online local-LLM benchmarks show a single short prompt screenshot without verifying whether tool calling, separate thinking blocks, or 128K context actually work — or whether quantization quietly broke coding accuracy.
 
-Our recommendations come from **100+ hours of dedicated, unattended Apple Silicon benchmarking** across **38 verified recipes** and **6 native macOS engines** on three physically measured laptops (**8 GB Apple M2 MacBook Air**, **16 GB Apple M1 Pro**, and **128 GB Apple M5 Max**) — with **5 upstream `sybil-solutions/local-ai-registry` PRs already merged (`#568`, `#577`, `#579`, `#637`, `#638`)**:
+Our recommendations come from **100+ hours of dedicated Apple Silicon benchmarking** across **38 verified recipes** and **6 native macOS engines** on three physically measured laptops (**8 GB Apple M2 MacBook Air**, **16 GB Apple M1 Pro**, and **128 GB Apple M5 Max**) — with **5 upstream `sybil-solutions/local-ai-registry` PRs merged ([`#568`](https://github.com/sybil-solutions/local-ai-registry/pull/568), [`#577`](https://github.com/sybil-solutions/local-ai-registry/pull/577), [`#579`](https://github.com/sybil-solutions/local-ai-registry/pull/579), [`#637`](https://github.com/sybil-solutions/local-ai-registry/pull/637), [`#638`](https://github.com/sybil-solutions/local-ai-registry/pull/638))**:
 
-1. **Every core recipe passes 6 strict readiness gates:** clean server boot, clean chat completion, separate reasoning extraction, multi-turn OpenAI tool calling, 64K–256K long-context needle recall, and sustained decode ≥ 15 tok/s.
-2. **Real intelligence testing (`Track B` & `Track B v2`):** Deterministic, offline suites executing real Python coding solutions against hidden unit tests (with an AST anti-cheat grader), exact multi-step math/logic, multi-turn tool workflows, and 16K–110K multi-hop synthesis.
-3. **Endurance & real-world stress:** Multi-hour stability soaks checking for `0.0 MiB` macOS swap growth, 2-client / 8-client interactive latency tests, and persistent SSD prefix-cache restart recovery.
-4. **Biggest single discovery — cap `<think>` tokens:** Adding a `2,048–3,072`-token thinking budget eliminated truncation failures across both machines, lifting hard-task accuracy by **+5 to +28 points** while cutting total wall-clock time **25–40%**.
+1. **Every core recipe passes 6 strict readiness gates:** clean server boot, clean chat completion, separate reasoning extraction, multi-turn OpenAI tool calling, 64K–256K long-context needle recall (32K+ on 8 GB), and sustained decode ≥ 15 tok/s.
+2. **Real intelligence testing (`Track B` & `Track B v2`):** Deterministic, offline suites executing model-generated Python inside fail-closed macOS `sandbox-exec` workers against hidden unit tests (with an AST anti-cheat grader), exact multi-step math/logic, multi-turn tool workflows, and 16K–110K multi-hop synthesis.
+3. **Endurance & real-world stress:** 15–28 minute continuous stability soaks tracking `vm_stat` swap-out bytes and valid visible-answer counts separately from HTTP error counts, 2-client / 8-client interactive latency tests, and persistent SSD prefix-cache restart recovery.
+4. **Biggest single discovery — cap `<think>` tokens:** Adding a `2,048–3,072`-token thinking budget eliminated truncation failures across tested machines, lifting hard-task accuracy by **+5 to +28 points** while cutting total wall-clock time **25–40%**.
 
-Read the full engineering breakdown in **[Findings & Anti-Patterns](guides/findings-and-anti-patterns.md)**.
+Read the full engineering breakdown in **[Findings & Anti-Patterns](guides/findings-and-anti-patterns.md)** and our dated public audit log in **[CORRECTIONS.md](CORRECTIONS.md)**.
 
 ---
 
 ## Run the Benchmarks on Your Own Mac
 
 ```bash
+git clone https://github.com/natefriedman/macos-local-llm-recipes.git
+cd macos-local-llm-recipes
 python3 -m venv .venv && source .venv/bin/activate
 pip install -e ".[metal]"
 
@@ -77,12 +79,21 @@ macos-llm-bench metal
 # 2. Verify any running local OpenAI-compatible server (6-gate readiness check)
 macos-llm-bench readiness --base-url http://127.0.0.1:8080/v1 --context-tokens 16384
 
-# 3. Run our deterministic hard intelligence suites
+# 3. Run our deterministic hard intelligence suites (macOS Seatbelt sandboxed)
 macos-llm-bench track-b-16gb --base-url http://127.0.0.1:8080/v1
 macos-llm-bench track-b-frontier --base-url http://127.0.0.1:8080/v1
 ```
 
-See [`benchmarks/README.md`](benchmarks/README.md) for soak, concurrency, prefix-cache, and Cortheon commands — and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you own a **24 GB, 32 GB, 36 GB, 48 GB, 64 GB, 96 GB, or 256 GB Mac** and want to contribute verified numbers!
+See [`benchmarks/README.md`](benchmarks/README.md) for soak, concurrency, prefix-cache, and Cortheon commands — and [`CONTRIBUTING.md`](CONTRIBUTING.md) if you own a **24 GB, 32 GB, 36 GB, 48 GB, 64 GB, 96 GB, or 256 GB Mac** and want to contribute verified numbers.
+
+---
+
+## Maintainer, Corrections & Advisory
+
+Maintained by **Nate Friedman** ([@natefriedman](https://github.com/natefriedman)).
+
+- **Spot an error or regression?** Open an [Issue](https://github.com/natefriedman/macos-local-llm-recipes/issues) with your `sw_vers`, engine SHA, and `macos-llm-bench` receipt. Confirmed corrections are logged with dates in **[CORRECTIONS.md](CORRECTIONS.md)**.
+- **Team / fleet Apple Silicon local-LLM setup & audits:** Open a GitHub issue or reach out via [@natefriedman](https://github.com/natefriedman) for team workstation qualification, benchmark harness audits, or custom local inference tuning.
 
 ---
 
