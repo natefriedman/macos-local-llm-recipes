@@ -6,11 +6,11 @@
 
 ---
 
-## Critical Version Pinning Rule (`0.8.0` vs. `0.8.4`)
+## Pinned Versions Tested (`0.8.0` vs. `0.8.4`)
 
-We strongly recommend installing **`oMLX 0.8.0` and `oMLX 0.8.4` in separate virtual environments** — each version wins specific models:
+Our recipes pin **`oMLX 0.8.0`** and **`oMLX 0.8.4`** in separate virtual environments so each launch matches the exact verified build:
 
-| Version | Use For These Recipes | Why Version Matters |
+| Version | Use For These Recipes | Verified Scope |
 | :---: | :--- | :--- |
 | **`oMLX 0.8.0`** | `Qwen3.8-Flash-Next` (`128K` / `256K` / persistent SSD cache), `GLM-5.3-Flash 320B`, `Qwen3.8-27B` | Verified `0`-swap compliance (`#568` & `#577` merged) and holds our `107.9 tok/s` peak on `Flash-Next` and `48.1 tok/s @32K` on `GLM-5.3-Flash`. |
 | **`oMLX 0.8.4`** | `HY-4.0-Flash 220B`, `Swift-1.5-27B`, `Gemma 4 26B`, `Inkling-2-Mini oQ4e`, 16 GB `Qwen3.5-9B`, `Ornith-1.5-9B`, & `Bolt-E4B` (`16 GB` + `8 GB`) | Adds `HY-4.0` DFly2 + Engram SSD offload, `VLM MTP` for Gemma 4, DFlash drafters, TurboQuant 4-bit KV (`TQ4`), and full `1×128K` 16 GB serving. |
