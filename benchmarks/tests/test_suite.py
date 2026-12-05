@@ -91,7 +91,7 @@ def _has_personal_leak(txt: str) -> str | None:
 
 def test_all_recipes_valid_schema_and_pins() -> None:
     recipe_files = sorted(RECIPES_DIR.glob("*/*/recipe.json"))
-    assert len(recipe_files) == 30, f"Expected 30 recipe.json files, found {len(recipe_files)}"
+    assert len(recipe_files) >= 38, f"Expected >=38 recipe.json files, found {len(recipe_files)}"
 
     seen_ids: set[str] = set()
     for rf in recipe_files:
@@ -105,17 +105,22 @@ def test_all_recipes_valid_schema_and_pins() -> None:
         assert data["id"] not in seen_ids
         seen_ids.add(data["id"])
         assert data["zero_sudo"] is True
-        assert data["context_tokens"] >= 65536
+        min_ctx = 32768 if tier == "8gb" else 65536
+        assert data["context_tokens"] >= min_ctx, f"{rf}: context_tokens {data['context_tokens']} < {min_ctx}"
         assert isinstance(data["weights"], list) and len(data["weights"]) >= 1
         for w in data["weights"]:
             assert "/" in w["repo"], f"{rf}: invalid HF repo {w['repo']}"
             assert SHA40_RE.match(w["revision"]), f"{rf}: invalid 40-char SHA {w['revision']}"
         assert (rf.parent / "README.md").is_file(), f"Missing README.md next to {rf}"
+        assert list(rf.parent.glob("*.sh")), f"Missing launch script next to {rf}"
 
 
 def test_all_launch_scripts_executable_and_valid_bash() -> None:
+    recipe_files = sorted(RECIPES_DIR.glob("*/*/recipe.json"))
     scripts = sorted(RECIPES_DIR.glob("*/*/*.sh"))
-    assert len(scripts) == 30, f"Expected 30 launch scripts, found {len(scripts)}"
+    assert len(scripts) >= len(recipe_files), (
+        f"Expected at least {len(recipe_files)} launch scripts, found {len(scripts)}"
+    )
     for sh in scripts:
         mode = sh.stat().st_mode
         assert mode & stat.S_IXUSR, f"{sh} is not executable"

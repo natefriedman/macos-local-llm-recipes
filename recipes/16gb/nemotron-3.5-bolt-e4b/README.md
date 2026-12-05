@@ -59,7 +59,7 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 ## Verified Variants
 
-- **`oMLX 0.8.4` MLX 4-Bit (`1×128K`, Ultra-Light `4.9 GiB` RSS):** Passed **`6/6 ×2`** at **`43.8 / 207`** and **`43.7 / 196` tok/s** (`4.89–4.92 GiB` RSS — `1.7 GiB` lighter than `llama.cpp Q4_0`) with Track B **`84.4` (`24/28`, `0` truncations, `100%` Tools & Math, `1,000` avg tok/task)**. Great option if you want a full `128K` single slot with maximum browser/IDE headroom.
+- **`oMLX 0.8.4` MLX 4-Bit (`1×128K`, Ultra-Light `4.86 GiB` RSS):** Now a dedicated recipe at **[`recipes/16gb/nemotron-3.5-bolt-e4b-omlx/`](../nemotron-3.5-bolt-e4b-omlx/README.md)**! Passed **`6/6 ×3`** at `43.8 / 207`, `43.7 / 196`, and **`46.7 / 222` tok/s** (`0` `vm_stat` swapouts) + 15-minute soak (`37.1 tok/s`, `40` turns, `0` errors) with Track B **`84.4` (`24/28`, `0` truncations, `100%` Tools & Math)**. Great option if you want a full `128K` single slot with maximum browser/IDE headroom.
 
 ---
 

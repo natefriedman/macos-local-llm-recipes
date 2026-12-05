@@ -83,7 +83,7 @@ Controlled A/B trials on Track B v2 proved:
 
 ## 8. "Newer" or "Fancier" Isn't Always Faster — Version & Flag Traps
 
-- **`oMLX 0.8.4` regressed 320B `GLM-5.3-Flash`:** Full-32K decode dropped from `48.1 tok/s` (`oMLX 0.8.0`) to `11.8 tok/s` (`oMLX 0.8.4`). **Pin `oMLX 0.8.0`** for `GLM-5.3-Flash` and `Qwen3.8-Flash-Next`!
+- **Pin `oMLX 0.8.0` for `Qwen3.8-Flash-Next` & `GLM-5.3-Flash 320B`:** Holds our verified `0`-swapout merged compliance runs (`#568`, `#577`) including `107.9 tok/s` on `Flash-Next` and `48.1 tok/s @32K` on 320B `GLM-5.3-Flash` (`94%` residency + `--memory-guard aggressive`). *(Note: an earlier note about an `0.8.4` GLM `11.8 tok/s` regression was retracted after raw `server.log` audit showed `0.8.4` hit cold `MTP[0]` vs warmed `MTP[5]`.)*
 - **`oMLX 0.8.4` `chunked_prefill: true` recall caveat:** Slashed 2-client `Flash-Next` TTFT `18.80 s → 2.10 s`, but reproducibly dropped 1 of 3 needles on the preempted 56K prompt. For interactive 2-client serving with 100% recall, **`Flint-40B` (`llama.cpp -b 2048 -ub 2048`, `2.90 s` TTFT)** remains the verified king.
 - **Disabling tree verify helped `mlx-serve` single-stream greedy:** Setting `MLX_SERVE_INKLING2_TREE=0` (plain chain) lifted `Inkling-2-Mini` 4-bit pooled decode **`+5.8%`** (`123.6 → 130.7 tok/s`, `+11.8%` on prose).
 - **Disabling `ds4` MTP helped 284B `DeepSeek-V4-Flash`:** `--no-ds4-mtp` ran **`+10.5%` faster** (`43.1` vs `38.7–39.4 tok/s`) because saving 3.6 GiB of mmap avoided shrinking prefill chunks from `8192 → 4096`.

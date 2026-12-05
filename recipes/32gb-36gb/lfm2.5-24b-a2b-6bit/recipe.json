@@ -8,7 +8,7 @@
   "served_alias": "LFM2.5-24B-A2B-MLX-6bit",
   "quantization": "Official MLX 6-bit",
   "engine": "mlx-serve",
-  "engine_version": "26.11.4",
+  "engine_version": "26.12.1 (also verified on 26.11.4)",
   "context_tokens": 131072,
   "slots": 1,
   "vision": false,
@@ -30,10 +30,11 @@
     "notes": "Isolated model-settings.json sets enable_thinking: true by default."
   },
   "metrics": {
-    "gates_passed": "6/6 \u00d72",
-    "decode_tps": 161.1,
+    "gates_passed": "6/6 ×2 + compliance (v26.12.1, #654)",
+    "decode_tps": 164.3,
     "prefill_tps": 3910,
     "server_prefill_tps": 5265,
+    "compliance_prefill_tps": 3247,
     "peak_rss_gib": 18.2,
     "swap_growth_mib": 0.0,
     "track_b_suite": "Track B v2 Frontier (24 tasks)",

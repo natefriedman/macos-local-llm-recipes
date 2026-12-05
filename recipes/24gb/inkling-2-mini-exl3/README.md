@@ -61,7 +61,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 ## Verified Variants
 
 - **High-Concurrency / Cortheon Variant (`--parallel 8 --context 131072`):** Hits **`375.6 tok/s` aggregate** (`452.6` code) and powers our [`SpecVerify` dual-server 29/30 AIME recipe](../../128gb/cortheon-test-time-scaling/README.md)!
-- **EXL3 V2 (`grant-ai/Inkling-2-Mini-EXL3@d3319e99`, `2.67 bpw + DFlash2 r4` on upstream `TensorFold@f38491ee`):** Across the same 3-seed 72-task AST Track B v2 suite (`TB=3072`), V2 eliminated our lone truncation (**`0` truncs** vs `1`) and scored **`88.9` (`62/72`)** at **`131.6 tok/s` short / `79.1` LC** vs. V1's **`90.3` (`63/72`)** at **`175.7 / 106.9 tok/s`**. V1 remains our pinned speed champion here.
+- **EXL3 V2 (`grant-ai/Inkling-2-Mini-EXL3@d3319e99`, `2.67 bpw + DFlash2 r4` on upstream `TensorFold@f38491ee`):** Verified `6/6` compliance with `0` swapouts (`105.7 / 1,493` + `229.8K` 80%-depth `kit_needle` PASS — open in `local-ai-registry #654`). Across the same 3-seed 72-task AST Track B v2 suite (`TB=3072`), V2 eliminated our lone truncation (**`0` truncs** vs `1`) and scored **`88.9` (`62/72`)** at **`131.6 tok/s` short / `79.1` LC** vs. V1's **`90.3` (`63/72`)** at **`175.7 / 106.9 tok/s`**. V1 remains our pinned speed champion here.
 
 ---
 

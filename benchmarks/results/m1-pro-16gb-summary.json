@@ -17,7 +17,7 @@
     "six_gate_attempts": 75,
     "six_gate_passes": 36,
     "track_b_tasks_graded": 700,
-    "unique_models_qualified": 10
+    "unique_models_qualified": 11
   },
   "verified_recipes": [
     {
@@ -64,12 +64,12 @@
     },
     {
       "recipe_id": "16gb/gemma-4-26b-a4b",
-      "model": "Gemma 4 26B-A4B (UD-IQ3_S ncmoe2)",
+      "model": "Gemma 4 26B-A4B (UD-IQ3_S ncmoe6)",
       "quant": "UD-IQ3_S (q4_0 KV)",
       "engine": "llama.cpp b12600",
       "context": "2x64K",
-      "gates": "6/6",
-      "decode_tps": 24.5,
+      "gates": "6/6 x2 + 15m soak (#579 merged)",
+      "decode_tps": 25.5,
       "prefill_tps": 80,
       "peak_rss_gib": 11.1,
       "track_b_score": 96.9,
@@ -82,12 +82,26 @@
       "quant": "Q4_0 (f16 KV)",
       "engine": "llama.cpp b12600",
       "context": "2x64K",
-      "gates": "6/6",
+      "gates": "6/6 (#579 merged)",
       "decode_tps": 44.4,
       "prefill_tps": 220,
       "peak_rss_gib": 6.64,
       "track_b_score": 90.6,
       "track_b_raw": "26/28",
+      "pareto_champion": false
+    },
+    {
+      "recipe_id": "16gb/nemotron-3.5-bolt-e4b-omlx",
+      "model": "Nemotron-3.5-Bolt-E4B (oMLX 128K)",
+      "quant": "MLX 4-bit (f16 KV)",
+      "engine": "oMLX 0.8.4",
+      "context": "128K",
+      "gates": "6/6 x3 + 15m soak",
+      "decode_tps": 46.7,
+      "prefill_tps": 222,
+      "peak_rss_gib": 4.86,
+      "track_b_score": 84.4,
+      "track_b_raw": "24/28",
       "pareto_champion": false
     },
     {
@@ -138,12 +152,26 @@
       "quant": "QAT Q4_0 + Q4_0 MTP2",
       "engine": "llama.cpp b12600",
       "context": "2x64K",
-      "gates": "6/6",
+      "gates": "6/6 x2 + 15m soak (#579 merged)",
       "decode_tps": 20.8,
-      "prefill_tps": 41,
-      "peak_rss_gib": 7.75,
-      "track_b_score": 71.9,
-      "track_b_raw": "22/28",
+      "prefill_tps": 40,
+      "peak_rss_gib": 7.98,
+      "track_b_score": 78.1,
+      "track_b_raw": "24/28",
+      "pareto_champion": false
+    },
+    {
+      "recipe_id": "16gb/inkling-2-mini-ora",
+      "model": "Inkling-2-Mini (Ora 2.4 bpw)",
+      "quant": "Ora 2.4 bpw (100% GPU, q8_0 KV)",
+      "engine": "llama.cpp b12843",
+      "context": "128K",
+      "gates": "6/6 x2 + 15m soak",
+      "decode_tps": 17.5,
+      "prefill_tps": 35,
+      "peak_rss_gib": 9.82,
+      "track_b_score": 81.2,
+      "track_b_raw": "24/28",
       "pareto_champion": false
     },
     {

@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0",
+  "id": "8gb/nemotron-3.5-bolt-e4b",
+  "tier": "8gb",
+  "title": "Nemotron-3.5-Bolt-E4B (`oMLX 0.8.4` 4-bit · `32K + TQ4` KV for 8 GB Macs)",
+  "badge": "🎯 Strong 8 GB MLX Agent (`71.9` Track B · `100%` Tools & Math)",
+  "model_family": "NVIDIA Nemotron-3.5-Bolt-E4B (GRPO post-trained Gemma 4 E4B)",
+  "served_alias": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+  "quantization": "MLX 4-bit + TurboQuant 4-bit KV (`TQ4`)",
+  "engine": "oMLX",
+  "engine_version": "0.8.4",
+  "context_tokens": 32768,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 4.11,
+  "peak_rss_gib": 4.59,
+  "zero_sudo": true,
+  "measured_on": "Apple M2 MacBook Air 8 GB (10-core GPU, 91.0 GB/s measured)",
+  "provenance": "Physically measured on fanless 8 GB M2 MacBook Air (merged in local-ai-registry #637)",
+  "chip_notes": "Uses `32K` + 4-bit `TurboQuant` KV (`+0.36 GB` KV over `4.23 GB` weights) to fit cleanly under an 8 GB Mac's `~5.33 GiB` Metal GPU limit (`64K f16` KV OOMs on 8 GB). On 16 GB+ Macs, see `recipes/16gb/nemotron-3.5-bolt-e4b/`.",
+  "weights": [
+    {
+      "repo": "lmstudio-community/NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit",
+      "revision": "4274caa99dbacb12cbbca9bd9595a5063a33880f",
+      "files": null,
+      "local_subdir": "NVIDIA-Nemotron-3.5-Bolt-E4B-MLX-4bit"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 64,
+    "thinking_budget": 2048
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 28.6,
+    "prefill_tps": 319,
+    "peak_rss_gib": 4.59,
+    "swap_growth_mib": 393.8,
+    "soak": "15-min fanless soak passed (21.3 tok/s, 25 turns, 0 errors)",
+    "track_b_suite": "Track B (16 GB/8 GB, 28 tasks, RB=2048)",
+    "track_b_score": 71.9,
+    "track_b_raw": "21/28",
+    "track_b_notes": "37.5% Coding, 100% Tools, 100% Math, 50% LC, 0 truncations. Pass 2 measured 24.0 dec / 253 pref (-16% fanless thermal drift)."
+  }
+}

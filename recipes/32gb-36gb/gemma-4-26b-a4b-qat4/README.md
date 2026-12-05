@@ -65,7 +65,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 ## Technical Details & Why These Settings Work
 
 - `vlm_mtp_enabled: true` + `vlm_mtp_draft_model`: activates Google's cross-attention assistant drafter cleanly with Vision intact.
-- `thinking_budget_tokens: 3072`: works reliably on `oMLX 0.8.4` (unlike `mlx-serve 26.11.4` where `--reasoning-budget` had no effect on Gemma 4).
+- `thinking_budget_tokens: 3072`: works reliably on `oMLX 0.8.4` (`80.2` Track B v2, `19/24`). *(Note: `mlx-serve v26.12.1` also fixed `--reasoning-budget 3072` for Gemma 4 — see our promoted **[`gemma-4-26b-a4b-mlx-serve`](../gemma-4-26b-a4b-mlx-serve/README.md)** recipe at `130.9 tok/s` and **`84.4`** Track B v2!)*
 
 ### Exact Pinned Checkpoints
 

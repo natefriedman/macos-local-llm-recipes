@@ -1,0 +1,49 @@
+{
+  "schema_version": "1.0",
+  "id": "8gb/lfm2.5-8b-a1b",
+  "tier": "8gb",
+  "title": "LFM2.5-8B-A1B (`Q4_0` · 32K for 8 GB Macs)",
+  "badge": "⚡ Fastest 8 GB Decode (`73.3 tok/s` · 8B MoE / 1B Active)",
+  "model_family": "Liquid AI LFM2.5-8B-A1B (8B total, 1B active hybrid MoE)",
+  "served_alias": "LFM2.5-8B-A1B",
+  "quantization": "Official Q4_0 + q4_0 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b12843+",
+  "context_tokens": 32768,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 4.51,
+  "peak_rss_gib": 4.64,
+  "zero_sudo": true,
+  "measured_on": "Apple M2 MacBook Air 8 GB (10-core GPU, 91.0 GB/s measured)",
+  "provenance": "Physically measured on fanless 8 GB M2 MacBook Air (merged in local-ai-registry #637)",
+  "chip_notes": "Runs 100% on GPU inside an 8 GB Mac's `~5.33 GiB` default wired budget at `32K` (`q4_0` KV, `-ub 128`). Close heavy browser tabs on 8 GB Macs.",
+  "weights": [
+    {
+      "repo": "LiquidAI/LFM2.5-8B-A1B-GGUF",
+      "revision": "49c14831707011e64d70b2ebd8462ba08d608434",
+      "files": [
+        "LFM2.5-8B-A1B-Q4_0.gguf"
+      ],
+      "local_subdir": "lfm2.5-8b-a1b"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.1,
+    "top_k": 50,
+    "repeat_penalty": 1.05,
+    "reasoning_budget": 2048
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2",
+    "decode_tps": 73.3,
+    "prefill_tps": 439,
+    "peak_rss_gib": 4.64,
+    "swap_growth_mib": 50.8,
+    "soak": "15-min fanless soak passed (67.3 tok/s, 57 turns, 0 errors, 4.63 GiB RSS)",
+    "track_b_suite": "Track B (16 GB/8 GB, 28 tasks, RB=2048)",
+    "track_b_score": 68.8,
+    "track_b_raw": "20/28",
+    "track_b_notes": "100% Tools, 0 truncations. Pass 2 confirmed 71.7 dec / 432 pref (note: ~258 MiB OS swapout telemetry under 8 GB background pressure)."
+  }
+}
