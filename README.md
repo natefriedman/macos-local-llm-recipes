@@ -6,7 +6,7 @@ Every recommended recipe in this repository runs on **out-of-the-box macOS** (de
 
 - **Interactive Lookup:** Open **[`docs/index.html`](docs/index.html)** *(or machine-readable [`docs/records.json`](docs/records.json))* to filter all 39 recipes by Mac RAM, engine, zero-swap status, and 4 honest badges.
 - **Test Your Current Setup (Read-Only):** Already running Ollama, LM Studio, `llama.app`, `oMLX`, or `llama.cpp`? Run `macos-llm-bench check` (zero server launches, zero model-code execution) to inspect visible answers, first-visible-token latency, tools, speed, and `vm_stat` swap-out bytes.
-- **10-User Clean-Install Pilot:** Follow **[`docs/pilot-protocol.md`](docs/pilot-protocol.md)** to test clean-install setup and submit an outside Mac receipt.
+- **10-User Clean-Install Verification:** Follow **[`docs/pilot-protocol.md`](docs/pilot-protocol.md)** to verify clean-install setup and submit a performance receipt from your Mac.
 
 ---
 
