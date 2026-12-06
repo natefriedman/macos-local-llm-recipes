@@ -112,6 +112,107 @@ M5_REFERENCE_IDS = (
     "128gb/cortheon-test-time-scaling",
 )
 
+# Physically measured unmodified small-Mac incumbent baselines (2026-12-05, AC power, 128 MiB swap watchdog).
+# LM Studio and llama.app GUI are intentionally omitted until directly measured.
+OOTB_SMALL_MAC_BASELINES: list[dict[str, Any]] = [
+    {
+        "host": "M1 Pro 16 GB",
+        "incumbent": "Ollama v0.40.21 (stock)",
+        "model": "qwen3:8b",
+        "default_cfg": "default_num_ctx=4096 (11.8 GiB VRAM), --context-shift, no thinking cap",
+        "gates": "5/6 (context FAIL)",
+        "visible_turns": "2/4",
+        "speed": "18.91 tok/s (15.95–21.87, n=2)",
+        "swap_mib": 0.0,
+        "status": "warn",
+        "finding": "Silently truncated 5,433-tok prompt to 2,050 tok (HTTP 200, zero warning); uncapped <think> left 0/2 visible answers on 512-tok context turns.",
+    },
+    {
+        "host": "M1 Pro 16 GB",
+        "incumbent": "Ollama v0.40.21 (stock)",
+        "model": "gemma3:12b",
+        "default_cfg": "default_num_ctx=4096, no --context-shift",
+        "gates": "3/6 (tools & context FAIL)",
+        "visible_turns": "2/3",
+        "speed": "15.30 tok/s (short turn)",
+        "swap_mib": 0.0,
+        "status": "warn",
+        "finding": "HTTP 400 on OpenAI tools and HTTP 400 rejecting 5,433-tok prompt above 4,096 context cap.",
+    },
+    {
+        "host": "M1 Pro 16 GB",
+        "incumbent": "llama-server b12999 (zero flags)",
+        "model": "Gemma-4-12B-QAT4",
+        "default_cfg": "n_slots=4, n_ctx_slot=109056, F16 KV, uncapped",
+        "gates": "4/6 (swap abort)",
+        "visible_turns": "2/3",
+        "speed": "19.28 tok/s (n=1, aborted)",
+        "swap_mib": 539.94,
+        "status": "bad",
+        "finding": "Swapped 539.94 MiB on Pass 1 (aborted >128 MiB limit); -np 1 -c 65536 -ctk q8_0 -ctv q8_0 held 0.0 MiB at 13.56 tok/s (-27.5% vs 18.70 F16).",
+    },
+    {
+        "host": "M1 Pro 16 GB",
+        "incumbent": "llama-server b12999 (zero flags)",
+        "model": "Groot-19B-A3B",
+        "default_cfg": "n_slots=4, n_ctx_slot=23808, uncapped",
+        "gates": "4/6 (chat & context FAIL)",
+        "visible_turns": "1/4",
+        "speed": "45.36 tok/s (45.31–45.41, n=2)",
+        "swap_mib": 0.0,
+        "status": "warn",
+        "finding": "3/4 turns returned empty visible content (finish_reason=length) under uncapped thinking.",
+    },
+    {
+        "host": "M1 Pro 16 GB",
+        "incumbent": "llama-server b12999 (zero flags)",
+        "model": "Nemotron-3.5-Bolt-E4B",
+        "default_cfg": "n_slots=4, n_ctx_slot=65536 (non-thinking)",
+        "gates": "6/6 PASS",
+        "visible_turns": "4/4",
+        "speed": "37.64 tok/s (37.61–37.67, n=2)",
+        "swap_mib": 0.0,
+        "status": "ok",
+        "finding": "Clean OOTB pass control: small non-thinking models (4.9 GiB) already work cleanly out of the box on 16 GB Macs.",
+    },
+    {
+        "host": "M2 Air 8 GB",
+        "incumbent": "Ollama v0.40.21 (stock)",
+        "model": "qwen3:4b",
+        "default_cfg": "default_num_ctx=4096 (5.3 GiB VRAM), --context-shift, no thinking cap",
+        "gates": "5/6 (context FAIL)",
+        "visible_turns": "2/4",
+        "speed": "23.97 tok/s (20.47–27.47, n=2)",
+        "swap_mib": 0.0,
+        "status": "warn",
+        "finding": "Silently truncated prompt to 2,050 tok (HTTP 200, zero warning); uncapped <think> left 0/2 visible answers on 512-tok context turns.",
+    },
+    {
+        "host": "M2 Air 8 GB",
+        "incumbent": "llama-server b12843 (zero flags)",
+        "model": "Bonsai-2-9B (Q2_0)",
+        "default_cfg": "n_slots=4, n_ctx_slot=37632, F16 KV, uncapped",
+        "gates": "3/6 (swap abort)",
+        "visible_turns": "1/2",
+        "speed": "— (aborted)",
+        "swap_mib": 439.69,
+        "status": "bad",
+        "finding": "Swapped 439.69 MiB (280.9 MiB on first 2 short turns, aborted >128 MiB limit) and empty visible chat turn.",
+    },
+    {
+        "host": "M2 Air 8 GB",
+        "incumbent": "llama-server b12843 (zero flags)",
+        "model": "LFM2.5-8B-A1B (Q4_0)",
+        "default_cfg": "n_slots=4, n_ctx_slot=4096",
+        "gates": "4/6 (context FAIL)",
+        "visible_turns": "2/3",
+        "speed": "—",
+        "swap_mib": 123.94,
+        "status": "warn",
+        "finding": "Auto-fit shrank context to 4,096 tokens while hitting 123.94 MiB swap-outs on load + 3 short turns.",
+    },
+]
+
 BUDGET_FLAG_RE = re.compile(
     r"(?:--reasoning-budget|--thinking-budget|--thinking-token-budget|thinking_budget_tokens[\"':=\s]+|(?:THINKING|REASONING)_BUDGET:-?)[\s\"':=]*(\d+)"
 )
@@ -339,6 +440,7 @@ def build_records() -> dict[str, Any]:
         },
         "tiers": TIER_META,
         "m5_reference_ids": list(M5_REFERENCE_IDS),
+        "ootb_small_mac_baselines": OOTB_SMALL_MAC_BASELINES,
         "recipes": recipes,
     }
 
@@ -762,11 +864,38 @@ def render_html(records_doc: dict[str, Any]) -> str:
 
     <div id="cards" class="grid"></div>
 
+    <section class="ref-strip" aria-label="Measured Out-of-the-Box 8 GB and 16 GB Baselines">
+      <h2>Why Tuned Flags Matter: Measured Out-of-the-Box 8 GB &amp; 16 GB Reality (2026-12-05)</h2>
+      <p>
+        Physically measured on AC power with unmodified official <strong>Ollama v0.40.21</strong> (zero env overrides) and stock zero-flag
+        <strong>llama-server</strong> using our <code>128 MiB</code> <code>vm_stat</code> swap-out watchdog.
+        Unmodified Ollama hard-capped <code>default_num_ctx=4096</code> on both 8 GB and 16 GB Macs, while zero-flag <code>llama-server</code> defaulted to
+        <code>n_slots=4</code> + F16 KV + uncapped thinking (small non-thinking models like <code>Bolt-E4B</code> already pass 6/6 cleanly out of the box).
+        <em>LM Studio and llama.app GUI are not yet directly measured.</em>
+      </p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Mac</th>
+              <th>Stock Tool &amp; Model</th>
+              <th>Observed Default Config</th>
+              <th>Gates / Visible</th>
+              <th>Speed</th>
+              <th>Swap-Out</th>
+              <th>Observed Behavior</th>
+            </tr>
+          </thead>
+          <tbody id="ootb-body"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="ref-strip" aria-label="M5 Max 128 GB Reference Rows">
       <h2>M5 Max 128 GB Reference Ceiling (5 Anchor Rows)</h2>
       <p>
         Physically measured upper-bound reference points on Apple M5 Max 128 GB (<code>524.6 GB/s</code>, default <code>iogpu.wired_limit_mb=0</code>).
-        Direct Cloud API and out-of-the-box incumbent deltas appear only once matched receipts are committed.
+        Direct Cloud API, LM Studio, and <code>llama.app</code> GUI deltas appear only once matched receipts are committed.
       </p>
       <div class="table-wrap">
         <table class="ref-table">
@@ -1010,6 +1139,22 @@ def render_html(records_doc: dict[str, Any]) -> str:
         }}).join("");
       }}
 
+      function renderOotbBaselines() {{
+        const elOotb = document.getElementById("ootb-body");
+        if (!elOotb || !Array.isArray(DATA.ootb_small_mac_baselines)) return;
+        elOotb.innerHTML = DATA.ootb_small_mac_baselines.map(row => `
+          <tr>
+            <td><strong>${{esc(row.host)}}</strong></td>
+            <td><strong>${{esc(row.incumbent)}}</strong><br /><span style="color:var(--muted)">${{esc(row.model)}}</span></td>
+            <td><code>${{esc(row.default_cfg)}}</code></td>
+            <td><span class="b4 ${{esc(row.status)}}">${{esc(row.gates)}}</span><br /><span style="color:var(--muted)">vis ${{esc(row.visible_turns)}}</span></td>
+            <td>${{esc(row.speed)}}</td>
+            <td><span class="b4 ${{row.swap_mib === 0 ? "ok" : (row.swap_mib <= 128 ? "warn" : "bad")}}">${{esc(row.swap_mib + " MiB")}}</span></td>
+            <td style="max-width:340px">${{esc(row.finding)}}</td>
+          </tr>
+        `).join("");
+      }}
+
       function renderM5Reference() {{
         const refs = DATA.m5_reference_ids
           .map(id => DATA.recipes.find(r => r.id === id))
@@ -1037,6 +1182,7 @@ def render_html(records_doc: dict[str, Any]) -> str:
         el.addEventListener("change", renderCards);
       }});
 
+      renderOotbBaselines();
       renderM5Reference();
       render();
     }})();

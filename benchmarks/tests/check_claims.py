@@ -35,12 +35,12 @@ TOKEN_RE = re.compile(r"[A-Za-z0-9_-]{4,}")
 FORBIDDEN_CLAIMS: tuple[tuple[str, re.Pattern[str], str], ...] = (
     (
         "withdrawn_glm_48_1",
-        re.compile(r"48\.1\s*(?:tok/s|@32K)|\"decode_32k_tps\"\s*:\s*48\.1", re.IGNORECASE),
+        re.compile(r"(?<!\d)48\.1\s*(?:tok/s|@32K)|\"decode_32k_tps\"\s*:\s*48\.1\b", re.IGNORECASE),
         "Withdrawn GLM 48.1 tok/s single-prompt artifact; use merged 128K lab proof (31.7/618) or R8 lab (33.2/37.9).",
     ),
     (
         "retracted_omlx_11_8",
-        re.compile(r"(11\.8\s*tok/s|do NOT use 0\.8\.4)", re.IGNORECASE),
+        re.compile(r"((?<!\d)11\.8\s*tok/s|do NOT use 0\.8\.4)", re.IGNORECASE),
         "Retracted cold-prefix oMLX 0.8.4 artifact; replace with dated correction citing warm 54.5 tok/s.",
     ),
     (

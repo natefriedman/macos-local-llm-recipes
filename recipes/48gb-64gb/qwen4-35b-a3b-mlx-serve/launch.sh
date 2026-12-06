@@ -9,6 +9,7 @@ MODEL_DIR="${MODEL_DIR:-$HOME/models/Qwen4-35B-A3B-oQ4e-mtp}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
 CTX_SIZE="${CTX_SIZE:-262144}"
+REASONING_BUDGET="${REASONING_BUDGET:-3072}"
 MLX_SERVE_BIN="${MLX_SERVE_BIN:-$HOME/runtimes/mlx-serve-26.12.2/mlx-serve-macos-arm64/mlx-serve}"
 
 CHECK_ONLY=0
@@ -35,6 +36,7 @@ CMD=(
   --warmup-full
   --prefix-cache-entries 0
   --log-file off
+  --reasoning-budget "$REASONING_BUDGET"
 )
 
 if (( PRINT_ONLY )); then

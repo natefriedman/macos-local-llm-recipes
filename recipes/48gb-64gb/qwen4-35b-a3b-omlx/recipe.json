@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "id": "48gb-64gb/qwen4-35b-a3b-omlx",
+  "tier": "48gb-64gb",
+  "title": "Qwen4-35B-A3B (`oMLX 0.8.5` `oQ4e-mtp` + A8 Prefill + Vision · 128K)",
+  "badge": "⚡ Fastest Mac 128K Qwen4 Prefill (`4,702–5,367 tok/s`) + 3-Seed `92.7` Track B",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active VLM MoE with Lightning MTP + INT8 A8 prefill)",
+  "served_alias": "Qwen4-35B-A3B-oQ4e-mtp",
+  "quantization": "mlx-community oQ4e 4-bit + native Lightning MTP + INT8 A8 prefill + resident PLE",
+  "engine": "omlx",
+  "engine_version": "0.8.5",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": true,
+  "download_gib": 32.8,
+  "peak_rss_gib": 22.12,
+  "zero_sudo": true,
+  "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
+  "provenance": "Measured on 128 GB M5 Max · Fits 64 GB+ Macs at 128K (45.79 GiB system peak wired, 22.12 GiB process RSS)",
+  "chip_notes": "Fastest observed M5 Max 128K Qwen4 prefill (`4,702–5,367 tok/s`, `n=2`) with native Vision intact and `135.7–148.1 tok/s` decode (`0.0 MiB` swapouts). Requires `xgrammar` in the `oMLX 0.8.5` venv.",
+  "weights": [
+    {
+      "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
+      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "files": null,
+      "local_subdir": "Qwen4-35B-A3B-oQ4e-mtp"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "thinking_budget": 3072,
+    "notes": "Enforces thinking_budget_tokens=3072 via model_settings.json (THINKING_BUDGET=3072 default; set THINKING_BUDGET=0 to disable cap). Uses INT8 A8 prefill, Lightning MTP (depth 6), resident PLE, and uncompressed KV."
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2 (128K)",
+    "decode_tps": 141.9,
+    "decode_range_tps": "135.7–148.1 (n=2)",
+    "prefill_tps": 5035,
+    "prefill_range_tps": "4,702–5,367 (n=2)",
+    "peak_wired_gib": 45.79,
+    "peak_rss_gib": 22.12,
+    "swap_growth_mib": 0.0,
+    "track_b_suite": "Track B v2 (3-seed, 72 tasks, TB=3072)",
+    "track_b_score": 92.7,
+    "track_b_raw": "65/72 (0 truncations)",
+    "track_b_notes": "3-seed AST-graded Track B v2 (observed model_settings.thinking_budget_tokens=3072): 17/24 Coding, 18/18 Math, 18/18 Tools, 12/12 Long Context @ 189.16 tok/s short / 136.30 tok/s LC, 0.0 MiB swap-out.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out across both 128K qual passes and 72-task Track B v2 on M5 Max 128 GB"
+  },
+  "last_verified": "2026-12-05"
+}

@@ -54,7 +54,8 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 | :--- | :--- |
 | **6-Gate Qualification (256K, `v26.12.2`)** | **`6/6`** (`134.5 / 4,131` · `222,906`-token 80%-depth `kit_needle` PASS in `55.4 s` · `local-ai-registry #651`) |
 | **6-Gate Qualification (128K, `v26.12.1`)** | **`6/6 ×2`** (`155.2 / 2,944` pass 1 · `132.6 / 2,739` pass 2) |
-| **Peak Wired / RSS / Swap Growth** | **`46.97 GiB` wired** · `31.77 GiB` RSS · **`0` swapouts** |
+| **Track B v2 (256K, `--reasoning-budget 3072`)** | **`90.6` (`21/24`, `0` trunc)** — Coding `5/8`, Math `6/6`, Tools `6/6`, LC `4/4` @ **`169.66`** short / **`141.43`** LC tok/s |
+| **Peak Wired / RSS / Swap Growth** | **`46.97 GiB` wired** · `31.77 GiB` RSS · **`0.0 MiB` swap-outs** |
 
 ---
 
