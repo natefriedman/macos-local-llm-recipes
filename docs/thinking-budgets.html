@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bigger gains capping &lt;think&gt; on 8/16/128GB Macs</title>
+  <meta name="description" content="Capping &lt;think&gt; at 2,048–3,072 tokens across 13 paired Apple Silicon local LLM runs fixed 36 broken completions vs. 11 broken (p = 0.00035) and cut median wall time by 28.2%." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #263147;
+      --text: #e8eef9;
+      --muted: #98a6c0;
+      --accent: #60a5fa;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --surface-2: #eef2f7;
+        --border: #d8dee9;
+        --text: #161b22;
+        --muted: #57606a;
+        --accent: #0969da;
+        --ok: #1a7f37;
+        --warn: #9a6700;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    nav a { font-weight: 500; }
+    header { margin-bottom: 24px; }
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .byline {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .tldr {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin: 22px 0 26px;
+    }
+    .tldr h2 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .tldr ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+    .tldr li { margin: 5px 0; }
+    p {
+      margin: 0 0 16px;
+      max-width: 76ch;
+    }
+    code {
+      font-family: var(--mono);
+      font-size: 0.86em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 20px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      line-height: 1.45;
+    }
+    th, td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    td.c, th.c { text-align: center; white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+    tr.total td {
+      background: var(--surface-2);
+      font-weight: 600;
+      border-top: 2px solid var(--border);
+    }
+    .num { font-family: var(--mono); font-size: 0.83rem; }
+    .table-note {
+      margin: -14px 0 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-width: none;
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav aria-label="Site navigation">
+      <a href="./">← Mac Recipe Lookup (40 verified configs)</a>
+      <span>·</span>
+      <a href="https://github.com/natefriedman/macos-local-llm-recipes">GitHub Repo</a>
+      <span>·</span>
+      <a href="https://github.com/natefriedman/macos-local-llm-recipes/blob/main/docs/pilot-protocol.md">24–64 GB Tester Protocol</a>
+      <span>·</span>
+      <a href="https://github.com/natefriedman/macos-local-llm-recipes/blob/main/CORRECTIONS.md">Corrections Log</a>
+    </nav>
+
+    <article>
+      <header>
+        <h1>Bigger gains capping <code>&lt;think&gt;</code> on 8/16/128GB Macs</h1>
+        <div class="byline">Nate Friedman · 2026-12-08</div>
+      </header>
+
+      <section class="tldr" aria-label="TL;DR">
+        <h2>TL;DR</h2>
+        <ul>
+          <li>Tuned various models across 8/16/128 GB MacBooks to determine best configurations. My goal is to create bleeding edge recipes.</li>
+          <li>Biggest finding: Capping <code>&lt;think&gt;</code> at <code>2,048–3,072</code> tokens fixed broken completions (<code>36</code> fixed vs. <code>11</code> broken) and cut median wall time by <code>28%</code>.</li>
+          <li>Need help testing on 24/32/48/64 GB Macs!</li>
+        </ul>
+      </section>
+
+      <p>I've been trying to see if I could really use a local LLM on my Mac for everyday use. Out of the box performance has been lacking. So I've been spending some time figuring out configurations that could actually work and I've been publishing everything that I find on GitHub.</p>
+
+      <p>I've been using Antigravity to automate running and grading open source configurations on my 3 Macs — 16GB M1, 8GB M2 Air, and 128 GB M5. I think some of the results are viable options for basic work... and better than straight out of the box solutions.</p>
+
+      <p>The biggest surprise to me is that performance almost always improved across the board when I limited reasoning. Only LFM2.5 on my 16GB M1 decreased performance. As expected all sped up.</p>
+
+      <p>Basically, uncapped thinking burned through <code>max_tokens</code> and resulted in empty or truncated output. This happened across virtually all Macs and models:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>Mac</th>
+              <th>Engine</th>
+              <th class="c">Cap</th>
+              <th class="c">Uncapped (<code>k/n</code>)</th>
+              <th class="c">Capped (<code>k/n</code>)</th>
+              <th class="c">Task Δ (<code>+fix/−brk</code>)</th>
+              <th class="c">Wall Time</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Qwen3.5-9B</code></td>
+              <td>16 GB M1 Pro</td>
+              <td><code>oMLX</code> 4-bit</td>
+              <td class="c num">TB=2048</td>
+              <td class="c num">17/28 (60.7%)</td>
+              <td class="c num">24/28 (85.7%)</td>
+              <td class="c num">+7 (+7/−0)</td>
+              <td class="c num">-32.2% (60.8m→41.3m)</td>
+              <td>Confound: also moved <code>oMLX 0.8.0→0.8.4</code></td>
+            </tr>
+            <tr>
+              <td><code>Qwen3.8-Flash-Next</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>oMLX 0.8.0</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">17/24 (70.8%)</td>
+              <td class="c num">23/24 (95.8%)</td>
+              <td class="c num">+6 (+6/−0)</td>
+              <td class="c num">-32.3% (16.6m→11.2m)</td>
+              <td>3-seed capped: <code>66/72</code> (<code>91.7%</code>)</td>
+            </tr>
+            <tr>
+              <td><code>GLM-5.3-Flash 320B</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>oMLX 0.8.0</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">14/24 (58.3%)</td>
+              <td class="c num">19/24 (79.2%)</td>
+              <td class="c num">+5 (+7/−2)</td>
+              <td class="c num">-40.1% (56.5m→33.8m)</td>
+              <td>Earlier regex coding grader (<code>2</code> docstring FPs)</td>
+            </tr>
+            <tr>
+              <td><code>Nemotron-3.5-Lightning</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>TensorFold 1.3.7</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">15/24 (62.5%)</td>
+              <td class="c num">17/24 (70.8%)</td>
+              <td class="c num">+2 (+3/−1)</td>
+              <td class="c num">-24.5% (8.0m→6.0m)</td>
+              <td><code>TB=4096</code>: <code>18/24</code> (<code>75.0%</code>)</td>
+            </tr>
+            <tr>
+              <td><code>Qwen3.8-27B</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>oMLX 0.8.0</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">17/24 (70.8%)</td>
+              <td class="c num">19/24 (79.2%)</td>
+              <td class="c num">+2 (+3/−1)</td>
+              <td class="c num">-33.7% (30.7m→20.4m)</td>
+              <td>Single-seed pair</td>
+            </tr>
+            <tr>
+              <td><code>Inkling-2-Mini EXL3</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>TensorFold 1.3.7</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">20/24 (83.3%)</td>
+              <td class="c num">21/24 (87.5%)</td>
+              <td class="c num">+1 (+1/−0)</td>
+              <td class="c num">-16.8% (8.4m→7.0m)</td>
+              <td>3-seed capped: <code>63/72</code> (<code>87.5%</code>)</td>
+            </tr>
+            <tr>
+              <td><code>LFM2.5-24B-A2B</code> (6-bit)</td>
+              <td>128 GB M5 Max</td>
+              <td><code>mlx-serve</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">16/24 (66.7%)</td>
+              <td class="c num">17/24 (70.8%)</td>
+              <td class="c num">+1 (+2/−1)</td>
+              <td class="c num">-35.2% (12.9m→8.3m)</td>
+              <td>Single-seed pair</td>
+            </tr>
+            <tr>
+              <td><code>Ornith-1.5-9B</code></td>
+              <td>16 GB M1 Pro</td>
+              <td><code>oMLX</code> 4-bit</td>
+              <td class="c num">TB=2048</td>
+              <td class="c num">22/28 (78.6%)</td>
+              <td class="c num">23/28 (82.1%)</td>
+              <td class="c num">+1 (+1/−0)</td>
+              <td class="c num">-28.2% (34.8m→25.0m)</td>
+              <td>Also moved <code>oMLX 0.8.0→0.8.4</code>; truncs <code>5/6→0</code></td>
+            </tr>
+            <tr>
+              <td><code>Ornith-1.5-35B</code></td>
+              <td>16 GB M1 Pro</td>
+              <td><code>llama.cpp</code></td>
+              <td class="c num">RB=2048</td>
+              <td class="c num">22/28 (78.6%)</td>
+              <td class="c num">23/28 (82.1%)</td>
+              <td class="c num">+1 (+1/−0)</td>
+              <td class="c num">-30.9% (33.1m→22.8m)</td>
+              <td>Single-seed pair</td>
+            </tr>
+            <tr>
+              <td><code>Gemma-4-26B IQ2_M</code></td>
+              <td>16 GB M1 Pro</td>
+              <td><code>llama.cpp</code></td>
+              <td class="c num">RB=2048</td>
+              <td class="c num">25/28 (89.3%)</td>
+              <td class="c num">26/28 (92.9%)</td>
+              <td class="c num">+1 (+2/−1)</td>
+              <td class="c num">-18.5% (53.5m→43.6m)</td>
+              <td>Single-seed pair</td>
+            </tr>
+            <tr>
+              <td><code>Laguna-S-2.1</code></td>
+              <td>128 GB M5 Max</td>
+              <td><code>oMLX 0.8.4</code></td>
+              <td class="c num">TB=3072</td>
+              <td class="c num">19/24 (79.2%)</td>
+              <td class="c num">19/24 (79.2%)</td>
+              <td class="c num">0 (+2/−2)</td>
+              <td class="c num">-1.7% (13.2m→13.0m)</td>
+              <td>Flat task count</td>
+            </tr>
+            <tr>
+              <td><code>Gemma-4-26B IQ3_S</code></td>
+              <td>16 GB M1 Pro</td>
+              <td><code>llama.cpp</code></td>
+              <td class="c num">RB=2048</td>
+              <td class="c num">27/28 (96.4%)</td>
+              <td class="c num">27/28 (96.4%)</td>
+              <td class="c num">0 (+0/−0)</td>
+              <td class="c num">-13.4% (54.6m→47.2m)</td>
+              <td>Flat task count, faster wall time</td>
+            </tr>
+            <tr>
+              <td><code>LFM2.5-24B-A2B</code> (<code>Q2_K_L</code>)</td>
+              <td>16 GB M1 Pro</td>
+              <td><code>llama.cpp</code></td>
+              <td class="c num">RB=2048</td>
+              <td class="c num">25/28 (89.3%)</td>
+              <td class="c num">23/28 (82.1%)</td>
+              <td class="c num">−2 (+1/−3)</td>
+              <td class="c num">-26.9% (19.7m→14.4m)</td>
+              <td><strong>Counterexample</strong> (also moved to <code>b12843</code> + <code>q8_0</code> KV)</td>
+            </tr>
+            <tr class="total">
+              <td>Total / Median (13 pairs)</td>
+              <td>7 M5 + 6 M1</td>
+              <td>4 engines</td>
+              <td class="c num">2048–3072</td>
+              <td class="c num">256/336 (76.2%)</td>
+              <td class="c num">281/336 (83.6%)</td>
+              <td class="c num">+25 (+36/−11)</td>
+              <td class="c num">-28.2% med (13/13 faster)</td>
+              <td>Exact McNemar <code>p = 0.00035</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Table 1 methodology: 7 paired runs on 128 GB M5 Max (24-task suite: 8 coding, 6 tools, 6 math, 4 long-context at 64–110K) and 6 paired runs on 16 GB M1 Pro (28-task suite: 8 coding, 8 tools, 8 math, 4 long-context at 16–32K). Native macOS Metal, default <code>iogpu.wired_limit_mb=0</code>. Single-seed unless noted.</p>
+
+      <p>A quick summary of the first line to explain the table: <code>Qwen3.5-9B</code> was run using <code>oMLX</code> and tested on 28 tasks (8 coding, 8 tools, 8 math, 4 long context). When thinking was uncapped only 17 completed and took 60.8 minutes. When thinking was capped, 24 completed in 41.3 minutes. Better performance in less time!</p>
+
+      <p>The same improvements occurred when doing more complex coding tasks. <code>Qwen4</code> capped performed pretty well against cloud LLMs, which suffer from the same reasoning issue. Less is more:</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model / Endpoint</th>
+              <th>Reasoning Setting</th>
+              <th class="c">Pass (<code>k/6</code>)</th>
+              <th class="c">Median Wall (Range)</th>
+              <th class="c">Median <code>visible_ttft</code></th>
+              <th>What Happened</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>M5 Max <code>Qwen4-35B-A3B</code> (<code>Splash 1.7.6</code> + DFlash2)</td>
+              <td>Uncapped</td>
+              <td class="c num">4/6</td>
+              <td class="c num">33.0 s (8.7–93.7 s)</td>
+              <td class="c num">13.6 s</td>
+              <td><code>2</code> retries burned all <code>8,192</code> tok inside <code>&lt;think&gt;</code> (<code>empty_patch</code>)</td>
+            </tr>
+            <tr>
+              <td>M5 Max <code>Qwen4-35B-A3B</code> (<code>Splash 1.7.6</code> + DFlash2)</td>
+              <td><strong><code>TB=3072</code></strong></td>
+              <td class="c num"><strong>5/6</strong></td>
+              <td class="c num"><strong>18.4 s</strong> (7.1–55.7 s, -44.4%)</td>
+              <td class="c num">11.4 s</td>
+              <td><code>0</code> empty patches, <code>0.0 MiB</code> swapouts; missed <code>semver</code> hidden test</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>google/gemini-4-neon</code> (OpenRouter)</td>
+              <td>Default (uncapped)</td>
+              <td class="c num">2/6</td>
+              <td class="c num">120.1 s (36.7–120.2 s)</td>
+              <td class="c num">32.8 s</td>
+              <td><code>4/4</code> failures burned exact <code>8,192</code> tok in reasoning → <code>120 s</code> deadline</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>google/gemini-4-neon</code> (OpenRouter)</td>
+              <td><strong><code>effort="low"</code></strong></td>
+              <td class="c num"><strong>6/6</strong></td>
+              <td class="c num"><strong>39.4 s</strong> (17.8–103.8 s, -67.2%)</td>
+              <td class="c num">20.0 s</td>
+              <td><code>+4/6</code> recovered, <code>0</code> timeouts / <code>0</code> empty patches (<code>reasoning.max_tokens=3072</code> was ignored)</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>google/gemini-4-hydrogen</code> (OpenRouter)</td>
+              <td>Default (uncapped)</td>
+              <td class="c num">3/6</td>
+              <td class="c num">81.1 s (24.6–120.4 s)</td>
+              <td class="c num">21.9 s</td>
+              <td><code>3/3</code> retry failures hit <code>8,192</code>-tok reasoning burnout</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>google/gemini-4-hydrogen</code> (OpenRouter)</td>
+              <td><strong><code>effort="low"</code></strong></td>
+              <td class="c num"><strong>4/6</strong></td>
+              <td class="c num"><strong>19.0 s</strong> (11.9–42.2 s, -76.6%)</td>
+              <td class="c num">6.7 s</td>
+              <td><code>+1/6</code>, <code>0</code> timeouts / <code>0</code> empty patches</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>gpt-6.2-sol</code> (Direct OpenAI)</td>
+              <td>Default</td>
+              <td class="c num">5/6</td>
+              <td class="c num">17.1 s (10.0–51.2 s)</td>
+              <td class="c num">3.4 s</td>
+              <td><code>0</code> timeouts; passed <code>semver</code>, missed <code>cron</code></td>
+            </tr>
+            <tr>
+              <td>Cloud <code>claude-opus-5-5</code> (Direct Anthropic)</td>
+              <td>Default</td>
+              <td class="c num">5/6</td>
+              <td class="c num">28.4 s (16.8–89.4 s)</td>
+              <td class="c num">4.0 s</td>
+              <td><code>0</code> timeouts; missed <code>semver</code></td>
+            </tr>
+            <tr>
+              <td>Cloud <code>claude-sonnet-5-5</code> (Direct Anthropic)</td>
+              <td>Default</td>
+              <td class="c num">4/6</td>
+              <td class="c num">18.5 s (9.7–87.7 s)</td>
+              <td class="c num">1.1 s</td>
+              <td><code>0</code> timeouts</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>claude-haiku-5-5</code> (Direct Anthropic)</td>
+              <td>Default</td>
+              <td class="c num">4/6</td>
+              <td class="c num">20.4 s (10.6–51.6 s)</td>
+              <td class="c num">6.4 s</td>
+              <td><code>0</code> timeouts (<code>1</code> prose refusal on Attempt 3)</td>
+            </tr>
+            <tr>
+              <td>Cloud <code>gpt-6-luna</code> (Direct OpenAI)</td>
+              <td>Default</td>
+              <td class="c num">4/6</td>
+              <td class="c num">11.9 s (5.8–35.4 s)</td>
+              <td class="c num">5.2 s</td>
+              <td>Fastest Cloud median wall; <code>0</code> timeouts</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">Table 2 methodology: 6 multi-file Python bug-fix micro-repos graded in macOS <code>/usr/bin/sandbox-exec</code> (public + hidden unit tests, <code>deadline=120s</code>, <code>max_attempts=3</code>, <code>max_tokens=8192</code>). At <code>n=6</code>, all accuracy differences across local and Cloud endpoints are statistical ties (exact McNemar <code>p = 0.0625–1.0</code>).</p>
+
+      <p>This isn't making any broad claims that Qwen4 meets/beats cloud. But the initial results are impressive.</p>
+
+      <p>The rule of thumb I am applying going forward is a reasoning budget of 2048 on lower memory systems and maxing out at 3072 on larger memory systems.</p>
+
+      <p>I built several recipes based on these and other tests with a focus of maximizing performance. But I only physically own an <strong>8 GB M2 Air</strong>, a <strong>16 GB M1 Pro</strong>, and a <strong>128 GB M5 Max</strong> so my testing is limited. I'd love real numbers from people actually running 24–64GB Mac systems.</p>
+
+      <p>If you are interested in trying any of these out you can go to: <a href="https://natefriedman.github.io/macos-local-llm-recipes/">https://natefriedman.github.io/macos-local-llm-recipes/</a>. No sudo required.</p>
+
+      <p>My full repo and benchmark suite is in GitHub: <a href="https://github.com/natefriedman/macos-local-llm-recipes">https://github.com/natefriedman/macos-local-llm-recipes</a>. You can benchmark your current system, easily install and test recipes optimized for your memory.</p>
+
+      <p>If you are interested in contributing on a 24 / 32 / 48 / 64 GB Mac go to: <a href="https://github.com/natefriedman/macos-local-llm-recipes/blob/main/docs/pilot-protocol.md">https://github.com/natefriedman/macos-local-llm-recipes/blob/main/docs/pilot-protocol.md</a></p>
+    </article>
+
+    <footer>
+      Spot an error or have a counterexample? Open an issue on <a href="https://github.com/natefriedman/macos-local-llm-recipes/issues">GitHub</a> — confirmed corrections are logged with dates in <a href="https://github.com/natefriedman/macos-local-llm-recipes/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>.
+    </footer>
+  </div>
+</body>
+</html>
