@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "id": "24gb/inkling-2-mini-exl3",
   "tier": "24gb",
-  "title": "Inkling-2-Mini (`EXL3 2.49 bpw` + `DFlash2` · 256K)",
-  "badge": "⚡ #1 Fast High-Intelligence (9.4 GiB Footprint · 25/30 Cortheon AIME!)",
+  "title": "Inkling-2-Mini (`TensorFold 1.4.2` EXL3 V2 `2.67 bpw` + `DFlash2` · 256K)",
+  "badge": "⚡ #1 Fast High-Intelligence (`92.0` 3-Seed · `9.4 GiB` · `25/30` Cortheon AIME!)",
   "model_family": "Thinking Machines Lab Inkling-2-Mini (26.4B looped VLM MoE, 3.4B/5.4B eff. active)",
   "served_alias": "Inkling-2-Mini-EXL3",
-  "quantization": "grant-ai 2.49 bpw KL-healed EXL3 + Block-FP8 + bundled NVFP4 DFlash2",
+  "quantization": "grant-ai EXL3 V2 2.67 bpw + bundled NVFP4 DFlash2 r4 (V1 2.49 bpw also verified)",
   "engine": "TensorFold",
-  "engine_version": "1.3.7 (`inkling2-exl3` @ `438a2ced`)",
+  "engine_version": "1.4.2 (official release; V1 & V2 also verified on 1.3.7)",
   "context_tokens": 262144,
   "slots": 1,
   "vision": true,
@@ -17,34 +17,37 @@
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
   "provenance": "Measured on 128 GB M5 Max · Fits 24 GB+ Macs (see M5 vs M1–M4 note)",
-  "chip_notes": "**Best on Apple M5 (NAX):** uses Q8 NAX dense weights (`~9.6 GiB` resident) and full NAX tensor speed. On **24 GB+ M2–M4**, TensorFold expands Block-FP8 dense weights to BF16 (`~11.2 GiB` resident) — fits cleanly in 24 GB+ with lower decode speed. (On 16 GB pre-M5, see [`experimental/`](../../experimental/README.md).)",
+  "chip_notes": "**Best on Apple M5 (NAX):** official prebuilt `TensorFold v1.4.2` + EXL3 V2 (`@d3319e99`) hit `105.9–165.0 tok/s` (`median 135.5`, `n=2`), `1,541 tok/s` prefill, and `92.0` (`65/72`, `0` trunc!) 3-seed Track B with `0.0 MiB` swap-out. On **24 GB+ M2–M4**, TensorFold expands Block-FP8 dense weights to BF16 (`~11.2 GiB` resident) — fits cleanly in 24 GB+ with lower decode speed. (On 16 GB pre-M5, see [`16gb/inkling-2-mini-ora`](../../16gb/inkling-2-mini-ora/README.md).)",
   "weights": [
     {
       "repo": "grant-ai/Inkling-2-Mini-EXL3",
-      "revision": "4817f55213852ac0d34f18c6d289dec8ddef07d2",
+      "revision": "d3319e990944b0d5dd6478cd6b1d14ce1907a412",
       "files": null,
       "local_subdir": "Inkling-2-Mini-EXL3"
     }
   ],
   "sampling": {
     "thinking_budget": 3072,
-    "notes": "TB=3072 lifted Track B v2 from 87.5 -> 90.6 (3-seed 90.3) and cut total wall time 8.4m -> 7.0m."
+    "notes": "TensorFold 1.4.2 + EXL3 V2 at TB=3072 scored 92.0 (65/72, 0 trunc) across 3-seed AST Track B v2 — highest Inkling EXL3 3-seed score."
   },
   "metrics": {
-    "gates_passed": "6/6 ×2 + 15m soak",
-    "decode_tps": 145.7,
-    "prefill_tps": 1864,
+    "gates_passed": "6/6 ×2 (TensorFold 1.4.2 V2) + 256K compliance (#654)",
+    "decode_tps": 135.5,
+    "decode_range_tps": "105.9–165.0 (1.4.2 V2, n=2) | 114.0–145.7 (1.3.7 V1, n=2)",
+    "prefill_tps": 1541,
+    "prefill_range_tps": "1,541 (1.4.2 V2, n=2) | 1,840–1,864 (1.3.7 V1, n=2)",
     "decode_64k_tps": 117.2,
     "decode_116k_tps": 101.4,
-    "short_decode_tps": 180.3,
+    "short_decode_tps": 125.2,
+    "lc_decode_tps": 73.06,
     "n8_agg_tps": 375.6,
     "swap_growth_mib": 0.0,
-    "track_b_suite": "Track B v2 Frontier (24 tasks, 3-seed AST)",
-    "track_b_score": 90.3,
-    "track_b_raw": "63/72 (seed-42: 90.6 / 21/24)",
-    "track_b_notes": "100% Math, 100% 64K-110K LC, 94.4% Tools, 66.7% Coding; 15.2s median task wall. Cortheon AIME 2025: 25/30 (83.3%) in 61.7s!",
+    "track_b_suite": "Track B v2 Frontier (3-seed, 72 tasks, TB=3072)",
+    "track_b_score": 92.0,
+    "track_b_raw": "65/72 (1.4.2 V2 3-seed, 0 trunc) | 63/72 (1.3.7 V1: 90.3)",
+    "track_b_notes": "TensorFold 1.4.2 + EXL3 V2 (@d3319e99, TB=3072): 92.0 (65/72, 0 trunc @ 125.2 short / 73.06 LC tok/s, 0.0 MiB swap) + 229.8K kit_needle PASS (#654). Prior V1 (@4817f552): 90.3 (63/72 @ 175.7/106.9), 375.6 tok/s n=8 agg, Cortheon AIME 2025 25/30 (83.3%) in 61.7s.",
     "swap_out_mib": 0.0,
-    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+    "swap_out_note": "0.0 MiB vm_stat swap-out across all EXL3 V2 & V1 runs on M5 Max 128 GB"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

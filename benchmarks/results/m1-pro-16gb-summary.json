@@ -35,6 +35,20 @@
       "pareto_champion": true
     },
     {
+      "recipe_id": "16gb/qwen4-35b-a3b",
+      "model": "Qwen4-35B-A3B (UD-IQ1_S + SSD-lazy PLE, RB=2048)",
+      "quant": "UD-IQ1_S (q4_0 KV, -ot per_layer_token_embd=CPU)",
+      "engine": "llama.cpp b13007",
+      "context": "128K",
+      "gates": "6/6 x2 (uncapped) + RB=2048 15m soak (17/17) + 3-seed Track B",
+      "decode_tps": 32.0,
+      "prefill_tps": 270,
+      "peak_rss_gib": 10.29,
+      "track_b_score": 88.6,
+      "track_b_raw": "73/84 (3-seed)",
+      "pareto_champion": true
+    },
+    {
       "recipe_id": "16gb/lfm2.5-24b-a2b",
       "model": "LFM2.5-24B-A2B",
       "quant": "QAD-Q2_K_L (q8_0 KV)",

@@ -39,9 +39,9 @@
     "track_b_suite": "Track B v2 Frontier (24 tasks)",
     "track_b_score": 92.7,
     "track_b_raw": "22/24",
-    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. mlx-serve 4-bit + DFlash2 (TREE=0): 109.3 / 111.8 Lab (1,836 / 1,864 pref), 87.5 (20/24) TB=3072 at 157.25 short / 122.2 LC + 15m soak passed (monitor upstream #1355 for long-session CJK drift).",
+    "track_b_notes": "oMLX 0.8.4 oQ4e TB=3072: 87.5% Coding, 83.3% Math, 100% Tools, 100% 64K-110K LC, 0 truncs. Splash 1.8.0 4-bit + DFlash2 (128K, TB=3072): 3-seed Track B v2 88.9 (62/72, 1 trunc) @ 176.3 short / 155.31 LC tok/s (+12% dec / +27% LC over mlx-serve, 0.0 MiB swap). mlx-serve 4-bit + DFlash2 (TREE=0): 109.3 / 111.8 Lab (1,836 / 1,864 pref), 87.5 (20/24) TB=3072 at 157.25 short / 122.2 LC + 15m soak passed (monitor upstream #1355 for long-session CJK drift). TensorFold 1.4.2 mlx-q4g64 (256K): 2/2 6/6 at 27.7-28.3 / 313-321 (0.0 MiB swap).",
     "swap_out_mib": 0.0,
     "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

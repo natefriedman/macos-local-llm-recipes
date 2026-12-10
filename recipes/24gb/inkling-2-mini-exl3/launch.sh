@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Inkling-2-Mini (`EXL3 2.49 bpw` + `DFlash2` · 256K) — TensorFold (1.3.7 (`inkling2-exl3` @ `438a2ced`))
+# Inkling-2-Mini (`TensorFold 1.4.2` EXL3 V2 `2.67 bpw` + `DFlash2` · 256K) — TensorFold v1.4.2
 # Usage: ./launch.sh [--check] [--print-command]
-# Overrides: MODEL_DIR=~/models/Inkling-2-Mini-EXL3 PORT=8080 TENSORFOLD_BIN=~/runtimes/tensorfold/zig-out/native/bin/tensorfold-native
+# Overrides: MODEL_DIR=~/models/Inkling-2-Mini-EXL3 PORT=8080 TENSORFOLD_BIN=~/runtimes/tensorfold-1.4.2/tensorfold-1.4.2-macos-arm64/bin/tensorfold-native
 
 MODEL_DIR="${MODEL_DIR:-$HOME/models/Inkling-2-Mini-EXL3}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
-TENSORFOLD_BIN="${TENSORFOLD_BIN:-$HOME/runtimes/tensorfold/zig-out/native/bin/tensorfold-native}"
+THINKING_BUDGET="${THINKING_BUDGET:-3072}"
+TENSORFOLD_BIN="${TENSORFOLD_BIN:-$HOME/runtimes/tensorfold-1.4.2/tensorfold-1.4.2-macos-arm64/bin/tensorfold-native}"
 
 CHECK_ONLY=0
 PRINT_ONLY=0
@@ -33,7 +34,7 @@ CMD=(
   --parallel
   1
   --thinking-budget
-  3072
+  "$THINKING_BUDGET"
   --prompt-cache-gib
   0
   --no-update-check
@@ -62,5 +63,5 @@ if (( CHECK_ONLY )); then
 fi
 
 export HF_HUB_OFFLINE=1
-echo "Starting Inkling-2-Mini-EXL3 on http://$HOST:$PORT/v1 (TensorFold native Metal)..."
+echo "Starting Inkling-2-Mini-EXL3 on http://$HOST:$PORT/v1 (TensorFold v1.4.2 native Metal)..."
 exec "${CMD[@]}"

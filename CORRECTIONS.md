@@ -4,6 +4,15 @@ Every factual, attribution, launcher, or measurement correction to this reposito
 
 ---
 
+## 2026-12-10 — Re-Verification & Fence Clearances (M5 R21–R23, M1 R12–R13, M2 Air R5)
+
+1. **`Nemotron-3.5-Bolt-74B-A9B` (`48gb-64gb/nemotron-3.5-bolt-74b-a9b`):**
+   - **Cleared `2026-12-05` item #6:** Re-ran the 15-minute endurance soak directly on `llama.cpp b12843` (`2026-12-07`, passing **`6/6` (`100%`) valid visible turns**, `0` request errors, `0` quality failures, `0.0 MiB` swap-out) and completed a full 3-seed 72-task AST Track B v2 evaluation with observed `--reasoning-budget 3072` (`2026-12-10`, **`90.3` / `63/72`**, `1` truncation, `0.0 MiB` swap-out).
+2. **`Qwen4-35B-A3B` clean endurance soaks (`48gb-64gb/qwen4-35b-a3b`, `qwen4-35b-a3b-omlx`, `qwen4-35b-a3b-mlx-serve`, `16gb/qwen4-35b-a3b`):**
+   - Verified `100%` valid-visible 15-minute soaks with `0.0 MiB` swap-out on `Splash 1.8.0` 128K `int8` (`48/48`) and 256K `nvfp4` (`32/32`), `Splash 1.7.8` 128K (`45/45`), `oMLX 0.8.5` (`48/48`) and `0.8.6rc1` (`56/56` on both `RadixArk` & `incoai` DFlash2), `mlx-serve 26.12.1` (`33/33`), and M1 Pro 16 GB `UD-IQ1_S` with `--reasoning-budget 2048` (`17/17`). Explicitly retained the caveat that `Splash 1.8.0` 128K `nvfp4` (`46/48`) and uncapped M1 Pro `UD-IQ1_S` (`12/15`) did not clear the `100%` visible-answer soak gate.
+
+---
+
 ## 2026-12-05 — Full Receipt & Attribution Audit
 
 1. **`TensorFold` upstream attribution (`CREDITS.md`, `engines/tensorfold.md`):**

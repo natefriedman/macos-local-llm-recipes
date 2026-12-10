@@ -1,6 +1,6 @@
 # Contributing Verified macOS Recipes & Hardware Measurements
 
-Our initial verified baselines were physically measured on **16 GB Apple M1 Pro** and **128 GB Apple M5 Max**. If you own an **8 GB, 16 GB (M1–M5 Air/Pro/Max), 24 GB, 32 GB, 36 GB, 48 GB, 64 GB, 96 GB, 192 GB, or 256 GB Mac**, your real-world measurements make this repository dramatically more useful for everyone!
+Our initial verified baselines were physically measured on **8 GB Apple M2 MacBook Air**, **16 GB Apple M1 Pro**, and **128 GB Apple M5 Max**. If you own a **16 GB (M1–M5 Air/Pro/Max), 24 GB, 32 GB, 36 GB, 48 GB, 64 GB, 96 GB, 192 GB, or 256 GB Mac** (or another 8 GB Mac), your real-world measurements make this repository dramatically more useful for everyone!
 
 ---
 

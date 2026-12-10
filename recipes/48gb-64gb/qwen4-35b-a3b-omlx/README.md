@@ -1,19 +1,22 @@
-# Qwen4-35B-A3B (`oMLX 0.8.5` `oQ4e-mtp` + A8 Prefill + Vision · 128K)
+# Qwen4-35B-A3B (`oMLX 0.8.5` / `0.8.6rc1` `oQ4e-mtp` + A8 Prefill + Vision · 128K)
 
-> **⚡ Fastest Mac 128K Qwen4 Prefill (`4,702–5,367 tok/s`) + 3-Seed `92.7` Track B (`65/72` · `0.0 MiB` Swap-Out)**  
-> **Minimum Mac Memory:** `48GB–64GB` (`45.79 GiB` peak system wired, `22.12 GiB` process RSS at 128K) · **Verification:** Measured on 128 GB M5 Max (`2/2` `6/6`-gate qual + 72-task Track B v2) · **Setup:** 🟡 Moderate (2 min · `oMLX 0.8.5` + `xgrammar`)
+> **⚡ Fastest Mac 128K Qwen4 Prefill (`5,593–6,142 tok/s`) + 3-Seed `93.4` Track B (`66/72`) + Clean Soaks (`48/48` & `56/56`)**  
+> **Minimum Mac Memory:** `48GB–64GB` (`45.79 GiB` peak system wired, `22.12 GiB` process RSS at 128K) · **Verification:** Measured on 128 GB M5 Max (`2/2` `6/6`-gate qual + 72-task Track B v2 + 15m soaks) · **Setup:** 🟡 Moderate (2 min · `oMLX 0.8.5` + `xgrammar`)
 
 ---
 
 ## Plain-English Summary
 
-Multimodal **128K `Qwen4-35B-A3B`** on **`oMLX 0.8.5`** with **INT8 A8 prefill**, **Lightning MTP** (depth 6), **resident PLE**, and an enforced **`3,072`-token thinking budget**. Across two independent 128K qualification passes on Apple M5 Max 128 GB, it hit **`135.7–148.1 tok/s` decode** and **`4,702–5,367 tok/s` prefill** with **`0.0 MiB` `vm_stat` swap-outs**, then scored **`92.7` (`65/72`, `0` truncations)** on 3-seed Track B v2 (`100%` Math, `100%` Tools, `100%` Long Context @ `189.16` short / `136.30` LC tok/s).
+Multimodal **128K `Qwen4-35B-A3B`** on **`oMLX 0.8.5`** with the **Dec 7 (`1207`) updated Lightning MTP weights**, **INT8 A8 prefill**, **resident PLE**, and an enforced **`3,072`-token thinking budget**.
 
-*(Need 256K context with Vision? See [`qwen4-35b-a3b-mlx-serve`](../qwen4-35b-a3b-mlx-serve/README.md). Need maximum text-only decode speed at `162.1–213.9 tok/s`? See [`qwen4-35b-a3b`](../qwen4-35b-a3b/README.md) on Splash 1.7.6.)*
+- **`oMLX 0.8.5` + Dec 7 `1207` MTP (`@b2ba2a33`):** Qualified `6/6 ×2` at **`169.2 tok/s` median (`152.0–186.4`, `n=2`) decode / `5,593 tok/s` prefill** (`0.0 MiB` swap-out) and scored **`93.4` (`66/72`, `0` truncations)** on 3-seed Track B v2 at **`218.85` short / `159.68` LC tok/s** — our highest `oMLX` 3-seed AST score with native Vision! *(Prior `0.8.5` MTP `@1818a053` also passed a clean `48/48` `100%` 15-minute soak with `0.0 MiB` swap-out.)*
+- **`oMLX 0.8.6rc1` + `DFlash2` variants:** Adding `incoai/Qwen4-35B-A3B-DFlash2` on `0.8.6rc1` hit **`6,056 tok/s` median (`5,970–6,142`, `n=2`) 128K prefill** (fastest M5 Max Qwen4 prefill observed!) with `147.8–154.8 tok/s` decode, **`56/56` (`100%`) clean 15m soak**, and `89.6` (`62/72`) Track B (`221.33 / 173.11 tok/s`), while `RadixArk` DFlash2 hit `124.3–136.7 / 5,535–5,744`, **`56/56` (`100%`) clean 15m soak**, and `92.7` (`65/72`).
+
+*(Need 256K context with Vision? See [`qwen4-35b-a3b-mlx-serve`](../qwen4-35b-a3b-mlx-serve/README.md). Need maximum text-only decode speed at `>308 tok/s` Track B? See [`qwen4-35b-a3b`](../qwen4-35b-a3b/README.md) on Splash 1.8.0.)*
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Instant long-context ingestion (`4,702–5,367 tok/s` prefill) and `135.7–148.1 tok/s` decode (`189.16 tok/s` short Track B) |
+| **What It Feels Like** | Instant long-context ingestion (`5,593–6,142 tok/s` prefill) and `152.0–186.4 tok/s` Lab decode (`218.85 tok/s` short Track B) |
 | **Context Memory** | `128K` (~300 pages, uncompressed KV; set `TURBOQUANT_KV=1` for tighter memory) |
 | **Multitasking Headroom** | 🟠 Tight on 64 GB (`45.79 GiB` peak system wired); 🟢 Effortless on 128 GB+ |
 | **Download Size** | `~32.8 GiB` |
@@ -31,7 +34,7 @@ Follow [`engines/omlx.md`](../../../engines/omlx.md) to install **`oMLX 0.8.5`**
 ```bash
 mkdir -p ~/models
 hf download mlx-community/Qwen4-35B-A3B-oQ4e-mtp \
-  --revision 1818a053e7a73515b84be7661dd628c4db7e375f \
+  --revision b2ba2a33a33b9885ec2795ad418bcf54735499d1 \
   --local-dir ~/models/Qwen4-35B-A3B-oQ4e-mtp
 ```
 
@@ -50,11 +53,12 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 - **Measured Hardware:** Apple M5 Max 128 GB (40-core GPU, `524.6 GB/s` measured, macOS `27.2.1`, `iogpu.wired_limit_mb=0`, AC power, zero `sudo` tweaks)
 
-| Metric | Measured Result |
-| :--- | :--- |
-| **6-Gate Qualification (128K, `n=2`)** | **`6/6 ×2`** — Pass 1: `135.7` dec / `4,702` pref · Pass 2: `148.1` dec / `5,367` pref (`median 141.9 / 5,035`) |
-| **3-Seed Track B v2 (`72` tasks, `TB=3072`)** | **`92.7` (`65/72`, `0` trunc)** — Coding `17/24`, Math `18/18`, Tools `18/18`, LC `12/12` @ **`189.16`** short / **`136.30`** LC tok/s |
-| **Peak Wired / Process RSS / Swap-Out** | **`45.79 GiB` system wired** · `22.12 GiB` RSS · **`0.0 MiB` `vm_stat` swap-out** |
+| `oMLX` Build & Variant (128K, `vision: true`) | 6-Gate Lab (`dec / pref`, `n=2`) | 15-Min Soak (Valid Visible) | 3-Seed Track B v2 (`72` tasks, `TB=3072`) | Swap-Out |
+| :--- | :---: | :---: | :---: | :---: |
+| **`oMLX 0.8.5` + Dec 7 `1207` MTP** *(default)* | **`169.2` med (`152.0–186.4`) / `5,593`** | *(48/48 passed on `0.8.5` prior MTP)* | **`93.4` (`66/72`, `0` trunc)** @ `218.85 / 159.68` | **`0.0 MiB`** |
+| **`oMLX 0.8.6rc1` + `incoai` DFlash2** | `151.3` med (`147.8–154.8`) / **`6,056` (`5,970–6,142`)** | **PASS (`56/56` = `100%`)** | `89.6` (`62/72`, `0` trunc) @ `221.33 / 173.11` | **`0.0 MiB`** |
+| **`oMLX 0.8.6rc1` + `RadixArk` DFlash2** | `130.5` med (`124.3–136.7`) / `5,640` (`5,535–5,744`) | **PASS (`56/56` = `100%`)** | `92.7` (`65/72`, `0` trunc) @ `209.34 / 163.27` | **`0.0 MiB`** |
+| **`oMLX 0.8.5` prior MTP (`@1818a053`)** | `141.9` med (`135.7–148.1`) / `5,035` (`4,702–5,367`) | **PASS (`48/48` = `100%`)** | `92.7` (`65/72`, `0` trunc) @ `189.16 / 136.30` | **`0.0 MiB`** |
 
 ---
 
@@ -62,7 +66,9 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 | Hugging Face Repo | Exact Commit SHA | Files |
 | :--- | :--- | :--- |
-| `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` | `1818a053e7a73515b84be7661dd628c4db7e375f` | Full repo directory |
+| `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` *(Dec 7 `1207` MTP)* | `b2ba2a33a33b9885ec2795ad418bcf54735499d1` | Full repo directory |
+| `mlx-community/Qwen4-35B-A3B-oQ4e-mtp` *(prior MTP)* | `1818a053e7a73515b84be7661dd628c4db7e375f` | Full repo directory |
+| `incoai/Qwen4-35B-A3B-DFlash2` *(for `0.8.6rc1`)* | `c5a9152602aa9af9165e518f1df3aa09688217fe` | Full repo directory |
 
 ### Verify on Your Own Mac
 ```bash

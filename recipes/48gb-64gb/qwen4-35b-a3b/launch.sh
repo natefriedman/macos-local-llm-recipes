@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Qwen4-35B-A3B (`Splash 1.7.6` `UD-Q4_K_M` + `DFlash2` · 128K or 256K) — Splash 1.7.6
+# Qwen4-35B-A3B (`Splash 1.8.0` `UD-Q4_K_M` + `DFlash2` · 128K int8 or 256K nvfp4) — Splash 1.8.0
 # Usage: ./launch.sh [--check] [--print-command]
-# Overrides: MODEL_DIR=~/models/qwen4-35b-a3b-ud-q4km DRAFT_DIR=~/models/Qwen4-35B-A3B-Dflash2 MAX_CONTEXT=128K PORT=8080
+# Overrides: MODEL_DIR=~/models/qwen4-35b-a3b-ud-q4km DRAFT_DIR=~/models/incoai-Qwen4-35B-A3B-DFlash2 MAX_CONTEXT=128K KV_FORMAT="" PORT=8080
 
 MODEL_DIR="${MODEL_DIR:-$HOME/models/qwen4-35b-a3b-ud-q4km}"
 MODEL_FILE="${MODEL_FILE:-$MODEL_DIR/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf}"
-DRAFT_DIR="${DRAFT_DIR:-$HOME/models/Qwen4-35B-A3B-Dflash2}"
-SPLASH_DIR="${SPLASH_DIR:-$HOME/runtimes/splash-1.7.6/splash-1.7.6-arm64-macos26}"
+DRAFT_DIR="${DRAFT_DIR:-$HOME/models/incoai-Qwen4-35B-A3B-DFlash2}"
+SPLASH_DIR="${SPLASH_DIR:-$HOME/runtimes/splash-1.8.0/splash-1.8.0-arm64-macos26}"
 SPLASH_PY="${SPLASH_PY:-$SPLASH_DIR/python/bin/python3}"
 MAX_CONTEXT="${MAX_CONTEXT:-128K}"
+KV_FORMAT="${KV_FORMAT:-}"
 THINKING_BUDGET="${THINKING_BUDGET:-3072}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
@@ -42,6 +43,9 @@ CMD=(
   --idle-release off
   --no-webui
 )
+if [[ -n "$KV_FORMAT" ]]; then
+  CMD+=(--kv-format "$KV_FORMAT")
+fi
 if (( THINKING_BUDGET > 0 )); then
   CMD+=(--thinking-token-budget "$THINKING_BUDGET")
 fi
@@ -54,7 +58,7 @@ if (( PRINT_ONLY )); then
 fi
 
 [[ -x "$SPLASH_PY" ]] || {
-  echo "Missing Splash 1.7.6 Python runtime at $SPLASH_PY. See engines/splash.md." >&2
+  echo "Missing Splash 1.8.0 Python runtime at $SPLASH_PY. See engines/splash.md." >&2
   exit 1
 }
 [[ -s "$MODEL_FILE" ]] || {
@@ -69,11 +73,11 @@ fi
 }
 
 if (( CHECK_ONLY )); then
-  echo "OK: Splash 1.7.6, $MODEL_FILE, and $DRAFT_DIR verified (MAX_CONTEXT=$MAX_CONTEXT)."
+  echo "OK: Splash 1.8.0, $MODEL_FILE, and $DRAFT_DIR verified (MAX_CONTEXT=$MAX_CONTEXT, KV_FORMAT=${KV_FORMAT:-int8})."
   exit 0
 fi
 
 export HF_HUB_OFFLINE=1
 export PYTHONPATH="$SPLASH_DIR"
-echo "Starting Qwen4-35B-A3B (Splash 1.7.6, UD-Q4_K_M + DFlash2, MAX_CONTEXT=$MAX_CONTEXT) on http://$HOST:$PORT/v1..."
+echo "Starting Qwen4-35B-A3B (Splash 1.8.0, UD-Q4_K_M + DFlash2, MAX_CONTEXT=$MAX_CONTEXT, KV=${KV_FORMAT:-int8}) on http://$HOST:$PORT/v1..."
 exec "${CMD[@]}"

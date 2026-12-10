@@ -11,8 +11,8 @@
 
 | If You Want... | Pick This Recipe | Setup | M5 Max Measured Speed | Frontier Intelligence (Track B v2) | Chip Note |
 | :--- | :--- | :---: | :--- | :---: | :--- |
-| 🏆 **Highest Intelligence in 32 GB (4-bit + Vision)** | **[Inkling-2-Mini 4-bit (`oMLX` / `mlx-serve`)](inkling-2-mini-4bit/README.md)** | 🟡 Moderate | `103–106 tok/s` (`oMLX`) · `130.7` (`mlx-serve`) | **`92.7`** (`22/24`, `oMLX TB=3072`) | Set `a8_prefill_enabled: false` on M1–M4 |
-| 🚀 **All-Time Fastest Speed King (~215 words/sec!)** | **[Nemotron-3.5-Lightning-30B (`4-bit + MTP`)](nemotron-3.5-lightning-30b/README.md)** | 🔴 Advanced (`TensorFold`) | **`288.9 tok/s`** Lab · `281.7 @64K` | `78.1` (`18/24`, `TB=4096`) | Best on M5; merged in `#638` |
+| 🏆 **Highest Intelligence in 32 GB (4-bit + Vision)** | **[Inkling-2-Mini 4-bit (`oMLX` / `Splash 1.8.0` / `mlx-serve`)](inkling-2-mini-4bit/README.md)** | 🟡 Moderate | `103–106` (`oMLX`) · `176.3` (`Splash 1.8.0` Track B) | **`92.7`** (`22/24`, `oMLX`) · `88.9` (`62/72`, `Splash 1.8.0`) | Set `a8_prefill_enabled: false` on M1–M4 |
+| 🚀 **All-Time Fastest Lab Peak (`307.1 tok/s`!)** | **[Nemotron-3.5-Lightning-30B (`TensorFold 1.4.2`)](nemotron-3.5-lightning-30b/README.md)** | 🟡 Moderate (`TensorFold 1.4.2`) | **`266.2` med (`225.2–307.1`)** Lab · `281.0` Track B | `75.0` (3-seed `53/72`, `TB=4096`) | Prebuilt `1.4.2` binary; `#638` merged |
 | 🥇 **Fastest Easy-Setup 35B MoE (`#1 Global`)** | **[Ornith-1.5-35B-A3B (`Q4_K_M + MTP`)](ornith-1.5-35b-a3b-q4km/README.md)** | 🟢 Easy (`llama.cpp`) | **`145.9 tok/s`** Lab (`b12843`) · `161.4` short | **`86.5`** (`20/24`, `RB=3072`) | Works on **M1–M5**; merged in `#638` |
 | 🧠 **Deep Math/Logic 27B (`100%` Math/Tools/LC)** | **[Qwen3.8-27B-Pi (`Q4_K_M`)](qwen3.8-27b-pi/README.md)** | 🟢 Easy (`llama.cpp`) | `28.2 tok/s` dec / `265` pref | **`90.6`** (`21/24`, `RB=2048`) | Works on **M1–M5** |
 | ✨ **Fastest Dense 27B (`#1 Global`)** | **[Swift-1.5-Qwen3.8-27B (`oQ4e + MTP`)](swift-1.5-qwen3.8-27b/README.md)** | 🟡 Moderate (`oMLX 0.8.4`) | **`64.4 tok/s`** Lab / `758` pref | **`86.5`** (`20/24`, `TB=3072`) | Strictly beats base `Qwen3.8-27B`; merged in `#638` |
@@ -25,7 +25,7 @@
 
 | Recipe | Engine | Quant | Context | Download Size | Lab Decode / Prefill | Track B v2 (24 tasks) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| **[nemotron-3.5-lightning-30b](nemotron-3.5-lightning-30b/README.md)** ★ | `TensorFold 1.3.7` | `MLX 4-bit + MTP` | `256K` | `17.0 GiB` | **`288.9`** / `2,213` | `78.1` (`18/24`, `TB=4096`) |
+| **[nemotron-3.5-lightning-30b](nemotron-3.5-lightning-30b/README.md)** ★ | `TensorFold 1.4.2` | `MLX 4-bit + MTP` | `256K` | `17.0 GiB` | **`266.2`** (`225.2–307.1`) / `2,198` | `75.0` (3-seed `53/72`, `TB=4096`) |
 | **[inkling-2-mini-4bit](inkling-2-mini-4bit/README.md)** ★ | `oMLX 0.8.4` / `mlx-serve` | `oQ4e MTP` / `4-bit + DFlash2` | `256K` | `16.0 GiB` | `103.2` / `111.8` (`TREE=0`, `157.3` short) | **`92.7`** (`22/24`, `oMLX TB=3072`) |
 | **[ornith-1.5-35b-a3b-q4km](ornith-1.5-35b-a3b-q4km/README.md)** ★ | `llama.cpp b12843` | `Q4_K_M` + `draft-mtp` | `256K` | `20.0 GiB` | **`145.9`** / `763` (`98.9 @64K`) | **`86.5`** (`20/24`, `RB=3072`) |
 | **[swift-1.5-qwen3.8-27b](swift-1.5-qwen3.8-27b/README.md)** ★ | `oMLX 0.8.4` | `oQ4e-mtp` (`A8` / `A16`) | `128K` | `16.0 GiB` | **`64.4`** / `758` (`61.5` A16) | **`86.5`** (`20/24`, `TB=3072`) |

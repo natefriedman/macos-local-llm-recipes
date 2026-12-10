@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "id": "32gb-36gb/nemotron-3.5-lightning-30b",
   "tier": "32gb-36gb",
-  "title": "Nemotron-3.5-Lightning-30B-A3B (`MLX 4-bit + MTP` · 256K)",
-  "badge": "🚀 All-Time M5 Max Speed Record (`288.9 tok/s`!)",
+  "title": "Nemotron-3.5-Lightning-30B-A3B (`TensorFold 1.4.2` MLX 4-bit + MTP · 256K)",
+  "badge": "🚀 All-Time M5 Max Decode Peak (`307.1 tok/s` · `266.2` med · `0.0 MiB` Swap)",
   "model_family": "NVIDIA Nemotron-3.5-Lightning-30B-A3B (30B hybrid MoE + native 4-bit MTP)",
   "served_alias": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
   "quantization": "TensorFold MLX 4-bit + bundled `mtp-4bit.safetensors`",
   "engine": "TensorFold",
-  "engine_version": "1.3.7 (`inkling2-exl3` @ `438a2ced`)",
+  "engine_version": "1.4.2 (official release; also merged on 1.3.7 in #638)",
   "context_tokens": 262144,
   "slots": 1,
   "vision": false,
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
   "provenance": "Measured on 128 GB M5 Max · Fits 32–36 GB+ Macs",
-  "chip_notes": "Runs across **M1–M5** Macs via native Metal `TensorFold`; M5 NAX delivers the full `280+ tok/s` peak.",
+  "chip_notes": "Runs across **M1–M5** Macs via official prebuilt `TensorFold v1.4.2` (no Zig build needed); M5 NAX delivers `225.2–307.1 tok/s` Lab (`281.0 / 277.2 tok/s` Track B). Paired A/B verified `TF_METAL4=0` vs `TF_METAL4=1` bit-identical (`3/3` SHA parity, `291.4 → 291.6 tok/s`, `+0.05%`).",
   "weights": [
     {
       "repo": "TensorFold/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit",
@@ -28,22 +28,24 @@
   ],
   "sampling": {
     "thinking_budget": 4096,
-    "notes": "TB=3072 jumped Track B v2 from 67.7 -> 74.0 (6.0m); TB=4096 climbed further to 78.1 (18/24, 1 trunc) at 274.1 / 283.6 tok/s."
+    "notes": "TensorFold 1.4.2 3-seed 72-task Track B v2 at TB=4096 scored 75.0 (53/72, 5 trunc @ 281.03 short / 277.24 LC tok/s). Prior 1.3.7 single-seed scored 78.1 (18/24) at TB=4096 and 74.0 (17/24) at TB=3072."
   },
   "metrics": {
-    "gates_passed": "6/6 ×2 + 15m soak",
-    "decode_tps": 288.9,
-    "prefill_tps": 2213,
+    "gates_passed": "6/6 ×2 (TensorFold 1.4.2) + 1.3.7 compliance & 15m soak",
+    "decode_tps": 266.2,
+    "decode_range_tps": "225.2–307.1 (1.4.2, n=2) | 234.0–288.9 (1.3.7, n=2)",
+    "prefill_tps": 2198,
+    "prefill_range_tps": "2,157–2,239 (1.4.2, n=2) | 2,204–2,213 (1.3.7, n=2)",
     "decode_64k_tps": 281.7,
     "prefill_64k_tps": 3887,
     "decode_116k_tps": 227.9,
     "swap_growth_mib": 0.0,
-    "track_b_suite": "Track B v2 Frontier (24 tasks)",
-    "track_b_score": 78.1,
-    "track_b_raw": "18/24 (TB=4096) | 17/24 (TB=3072: 74.0)",
-    "track_b_notes": "TB=4096: 274.1 short / 283.6 LC tok/s, 1 trunc. TB=3072: 74.0 (282.8 short / 293.0 LC, 11.5s med wall). Cortheon ReasonForge v5 AIME 2025: 17/30 (56.7%) vs 11/30 (36.7%) vanilla (+20.0 pts, 86.8s).",
+    "track_b_suite": "Track B v2 Frontier (3-seed, 72 tasks, TB=4096)",
+    "track_b_score": 75.0,
+    "track_b_raw": "53/72 (1.4.2 3-seed TB=4096, 5 trunc) | 18/24 (1.3.7 single-seed: 78.1)",
+    "track_b_notes": "TensorFold 1.4.2 (TB=4096, 3-seed 72 tasks): 75.0 (53/72, trunc=5 @ 281.03 short / 277.24 LC tok/s, 0.0 MiB swap). Cortheon ReasonForge v5 AIME 2025: 17/30 (56.7%) vs 11/30 (36.7%) vanilla (+20.0 pts, 86.8s). Paired TF_METAL4=0 vs 1 A/B: bit-identical (3/3 SHA) at 291.4 vs 291.6 tok/s (+0.05%).",
     "swap_out_mib": 0.0,
-    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+    "swap_out_note": "0.0 MiB vm_stat swap-out across all TensorFold 1.4.2 & 1.3.7 runs on M5 Max 128 GB"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

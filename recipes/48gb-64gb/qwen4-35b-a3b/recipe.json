@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "id": "48gb-64gb/qwen4-35b-a3b",
   "tier": "48gb-64gb",
-  "title": "Qwen4-35B-A3B (`Splash 1.7.6` `UD-Q4_K_M` + `DFlash2` · 128K / 256K)",
-  "badge": "🚀 #1 M5 Max Qwen4 Decode (`162.1–213.9 tok/s` 128K · `147.5` 256K · `93.8` Track B v2)",
-  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active MoE with PLE + RadixArk DFlash2)",
+  "title": "Qwen4-35B-A3B (`Splash 1.8.0` `UD-Q4_K_M` + `DFlash2` · 128K / 256K NVFP4)",
+  "badge": "🚀 Fastest High-Intelligence Qwen4 (`164.4–190.6 tok/s` Lab · `317.7` Track B · `48/48` & `32/32` Soaks)",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active MoE with PLE + incoai DFlash2)",
   "served_alias": "local/qwen4-35b-a3b",
-  "quantization": "Unsloth UD-Q4_K_M GGUF (32.76 GiB) + RadixArk DFlash2 drafter + resident PLE",
+  "quantization": "Unsloth UD-Q4_K_M GGUF (32.76 GiB) + incoai DFlash2 drafter + resident PLE (`int8` or `nvfp4` KV)",
   "engine": "Splash",
-  "engine_version": "1.7.6",
+  "engine_version": "1.8.0 (also verified on 1.7.8 & 1.7.6)",
   "context_tokens": 131072,
   "slots": 1,
   "vision": false,
@@ -17,7 +17,7 @@
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
   "provenance": "Measured on 128 GB M5 Max · Fits 64 GB+ Macs at 256K (44.42 GiB wired; 48 GB+ at 128K)",
-  "chip_notes": "Measured on M5 Max (NAX, `44.42 GiB` wired at `256K`, `0` swapouts). Pass `MAX_CONTEXT=256K` for `256K` (`147.5 / 3,695`, `222.9K` needle PASS); default `128K` hits `213.9 / 4,200`. For native Vision on Qwen4, see `recipes/48gb-64gb/qwen4-35b-a3b-mlx-serve/`.",
+  "chip_notes": "Measured on M5 Max (NAX, `0.0 MiB` swap-out). Default `128K` `int8` KV hits `161.1–167.7 / 4,373` (`n=2`), `48/48` (`100%`) clean 15m soak, and `91.3` (`64/72`) 3-seed Track B @ `317.68 / 308.81 tok/s`. Set `MAX_CONTEXT=256K KV_FORMAT=nvfp4` for `256K` (`155.7–225.5 / 4,068–4,076`, `n=2`, `32/32` clean 15m soak). Prior `Splash 1.7.8` hit `94.8` (`67/72`) 3-seed + `45/45` soak; `Splash 1.7.6` (`#651`) hit `162.1–213.9` at 128K. For native Vision on Qwen4, see `recipes/48gb-64gb/qwen4-35b-a3b-mlx-serve/` or `qwen4-35b-a3b-omlx/`.",
   "weights": [
     {
       "repo": "unsloth/Qwen4-35B-A3B-GGUF",
@@ -29,34 +29,36 @@
       "local_subdir": "qwen4-35b-a3b-ud-q4km"
     },
     {
-      "repo": "RadixArk/Qwen4-35B-A3B-Dflash2",
-      "revision": "cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7",
+      "repo": "incoai/Qwen4-35B-A3B-DFlash2",
+      "revision": "c5a9152602aa9af9165e518f1df3aa09688217fe",
       "files": null,
-      "local_subdir": "Qwen4-35B-A3B-Dflash2"
+      "local_subdir": "incoai-Qwen4-35B-A3B-DFlash2"
     }
   ],
   "sampling": {
     "thinking_budget": 3072,
-    "notes": "Track B v2 at TB=3072 scored 93.8 (22/24, 0 truncations) at 316.17 short / 306.39 LC tok/s."
+    "notes": "Splash 1.8.0 3-seed 72-task Track B v2 at TB=3072 scored 91.3 (64/72, 0 trunc, 317.68 short / 308.81 LC tok/s) on int8 KV and 90.6 (63/72, 0 trunc, 319.92 / 326.12 tok/s) on nvfp4 KV; Splash 1.7.8 scored 94.8 (67/72, 0 trunc, 311.77 / 311.19 tok/s)."
   },
   "metrics": {
-    "gates_passed": "6/6 ×2 (128K) + 6/6 compliance (256K) + 15m soak",
-    "decode_tps": 213.9,
-    "prefill_tps": 4200,
-    "decode_256k_tps": 147.5,
-    "prefill_256k_tps": 3695,
-    "short_decode_tps": 316.17,
-    "lc_decode_tps": 306.39,
+    "gates_passed": "6/6 ×2 (128K int8 + 256K nvfp4) + 15m soaks",
+    "decode_tps": 164.4,
+    "decode_range_tps": "161.1–167.7 (128K int8, n=2) | 155.7–225.5 (256K nvfp4, n=2) | 162.1–213.9 (1.7.6 128K, n=2)",
+    "prefill_tps": 4373,
+    "prefill_range_tps": "4,373 (128K int8, n=2) | 4,068–4,076 (256K nvfp4, n=2)",
+    "decode_256k_tps": 190.6,
+    "prefill_256k_tps": 4072,
+    "short_decode_tps": 317.68,
+    "lc_decode_tps": 308.81,
     "peak_wired_gib": 44.42,
     "swap_growth_mib": 0.0,
-    "soak": "15-min 128K soak partial: 36/48 requests passed (36/36 recall visible, 0/11 long turns visible due to 1,536-token harness output cap, 0 request errors, 0.0 MiB swap-out)",
-    "track_b_suite": "Track B v2 Frontier (24 tasks, TB=3072)",
-    "track_b_score": 93.8,
-    "track_b_raw": "22/24",
-    "track_b_notes": "100% Math, 100% Tools, 100% 64K-110K LC, 75% Coding, 0 truncations. 256K kit_needle PASS at 222,906 tokens (60.2s). Open in local-ai-registry #651.",
+    "soak": "15-min 128K int8 soak passed (48/48 valid visible turns, 100%, 47 pairs, 0 request errors, 0 empty, 0.0 MiB swap-out) + 256K nvfp4 soak passed (32/32 valid visible turns, 100%, 31 pairs, 0.0 MiB swap-out); note 128K nvfp4 soak failed at 46/48 (1 reasoning-cap empty turn)",
+    "track_b_suite": "Track B v2 Frontier (3-seed, 72 tasks, TB=3072)",
+    "track_b_score": 91.3,
+    "track_b_raw": "64/72 (1.8.0 int8, 0 trunc) | 67/72 (1.7.8: 94.8)",
+    "track_b_notes": "Splash 1.8.0 int8 128K: 91.3 (64/72, 0 trunc @ 317.68 short / 308.81 LC tok/s). Splash 1.8.0 nvfp4 128K: 90.6 (63/72, 0 trunc @ 319.92 / 326.12 tok/s). Splash 1.7.8: 94.8 (67/72, 0 trunc @ 311.77 / 311.19 tok/s, 45/45 soak). Splash 1.7.6 256K kit_needle PASS at 222,906 tokens (open in local-ai-registry #651).",
     "swap_out_mib": 0.0,
-    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB",
-    "soak_visible_answers": "36/48 (36/36 recall, 0/11 long capped at 1536 tok)"
+    "swap_out_note": "0.0 MiB vm_stat swap-out across all Splash 1.7.6/1.7.8/1.8.0 128K & 256K runs on M5 Max 128 GB",
+    "soak_visible_answers": "48/48 (100%, 128K int8) & 32/32 (100%, 256K nvfp4)"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

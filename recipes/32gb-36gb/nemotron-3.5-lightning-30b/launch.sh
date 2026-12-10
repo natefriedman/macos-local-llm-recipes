@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Nemotron-3.5-Lightning-30B-A3B (`MLX 4-bit + MTP` · 256K) — TensorFold (1.3.7 (`inkling2-exl3` @ `438a2ced`))
+# Nemotron-3.5-Lightning-30B-A3B (`TensorFold 1.4.2` MLX 4-bit + MTP · 256K) — TensorFold v1.4.2
 # Usage: ./launch.sh [--check] [--print-command]
-# Overrides: MODEL_DIR=~/models/Nemotron-3.5-Lightning-30B-4bit PORT=8080 TENSORFOLD_BIN=~/runtimes/tensorfold/zig-out/native/bin/tensorfold-native
+# Overrides: MODEL_DIR=~/models/Nemotron-3.5-Lightning-30B-4bit PORT=8080 TENSORFOLD_BIN=~/runtimes/tensorfold-1.4.2/tensorfold-1.4.2-macos-arm64/bin/tensorfold-native
 
 MODEL_DIR="${MODEL_DIR:-$HOME/models/Nemotron-3.5-Lightning-30B-4bit}"
 PORT="${PORT:-8080}"
 HOST="${HOST:-127.0.0.1}"
 THINKING_BUDGET="${THINKING_BUDGET:-4096}"
-TENSORFOLD_BIN="${TENSORFOLD_BIN:-$HOME/runtimes/tensorfold/zig-out/native/bin/tensorfold-native}"
+TENSORFOLD_BIN="${TENSORFOLD_BIN:-$HOME/runtimes/tensorfold-1.4.2/tensorfold-1.4.2-macos-arm64/bin/tensorfold-native}"
 
 CHECK_ONLY=0
 PRINT_ONLY=0
@@ -64,5 +64,5 @@ if (( CHECK_ONLY )); then
 fi
 
 export HF_HUB_OFFLINE=1
-echo "Starting NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit on http://$HOST:$PORT/v1 (TensorFold native Metal)..."
+echo "Starting NVIDIA-Nemotron-3.5-Lightning-30B-A3B-MLX-4bit on http://$HOST:$PORT/v1 (TensorFold v1.4.2 native Metal)..."
 exec "${CMD[@]}"

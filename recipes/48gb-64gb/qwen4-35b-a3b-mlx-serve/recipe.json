@@ -3,10 +3,10 @@
   "id": "48gb-64gb/qwen4-35b-a3b-mlx-serve",
   "tier": "48gb-64gb",
   "title": "Qwen4-35B-A3B (`mlx-serve 26.12.2` `oQ4e-mtp` + Vision · 256K)",
-  "badge": "🖼️ Fastest Mac 256K Prefill (`4,131 tok/s`) + Native Vision (`134.5 tok/s`)",
-  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active VLM MoE with native MTP + GPU PLE)",
+  "badge": "🖼️ Fastest Mac 256K Prefill (`4,644 tok/s`) + Native Vision (`168.3 tok/s` med · `33/33` Soak)",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active VLM MoE with Dec 7 1207 native MTP + GPU PLE)",
   "served_alias": "Qwen4-35B-A3B-oQ4e-mtp",
-  "quantization": "mlx-community oQ4e 4-bit + native MTP head + GPU-resident PLE (--ple-gpu)",
+  "quantization": "mlx-community oQ4e 4-bit (Dec 7 1207 MTP) + native MTP head + GPU-resident PLE (--ple-gpu)",
   "engine": "mlx-serve",
   "engine_version": "26.12.2",
   "context_tokens": 262144,
@@ -17,11 +17,11 @@
   "zero_sudo": true,
   "measured_on": "Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured)",
   "provenance": "Measured on 128 GB M5 Max · Fits 64 GB+ Macs at 256K (46.97 GiB wired; 48 GB+ at 128K)",
-  "chip_notes": "Beats oMLX 0.8.5 (`126.9 / 3,639`) on the exact same `oQ4e-mtp` weights at 256K (`+6.0%` decode, `+13.5%` prefill) with native Vision intact. Pass `CTX_SIZE=131072` for 128K (`155.2 tok/s`).",
+  "chip_notes": "Dec 7 `1207` MTP weights (`@b2ba2a33`) lifted 256K Lab decode to `150.5–186.0 tok/s` (`median 168.3`, `n=2`) and prefill to `4,593–4,694 tok/s` (`median 4,644`, `n=2`) with native Vision intact and `0.0 MiB` swap-out — up from `134.5 / 4,131` on prior MTP (`#651`, which also beat `oMLX 0.8.5` `#634`'s `126.9 / 3,639` on identical weights). Pass `CTX_SIZE=131072` for 128K (`33/33` clean 15m soak verified on `26.12.1`).",
   "weights": [
     {
       "repo": "mlx-community/Qwen4-35B-A3B-oQ4e-mtp",
-      "revision": "1818a053e7a73515b84be7661dd628c4db7e375f",
+      "revision": "b2ba2a33a33b9885ec2795ad418bcf54735499d1",
       "files": null,
       "local_subdir": "Qwen4-35B-A3B-oQ4e-mtp"
     }
@@ -31,20 +31,24 @@
     "notes": "Uses native MTP (--mtp), GPU-resident PLE (--ple-gpu), --reasoning-budget 3072 (REASONING_BUDGET=3072 default), and full Vision enabled."
   },
   "metrics": {
-    "gates_passed": "6/6 (256K compliance + 128K ×2)",
-    "decode_tps": 134.5,
-    "prefill_tps": 4131,
+    "gates_passed": "6/6 ×2 (256K 1207 MTP) + 256K compliance + 15m soak",
+    "decode_tps": 168.3,
+    "decode_range_tps": "150.5–186.0 (256K 1207 MTP, n=2) | 134.5 (256K prior MTP compliance)",
+    "prefill_tps": 4644,
+    "prefill_range_tps": "4,593–4,694 (256K 1207 MTP, n=2) | 4,131 (256K prior MTP compliance)",
     "decode_128k_tps": 155.2,
     "prefill_128k_tps": 2944,
     "peak_wired_gib": 46.97,
     "peak_rss_gib": 31.77,
     "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed on mlx-serve 26.12.1 prior MTP (33/33 valid visible turns, 100%, 32 pairs, 0 req_err, 0 empty, 0.0 MiB swap-out)",
+    "soak_visible_answers": "33/33 (100%)",
     "track_b_suite": "Track B v2 (24 tasks, RB=3072)",
     "track_b_score": 90.6,
     "track_b_raw": "21/24 (0 truncations)",
-    "track_b_notes": "256K kit_needle PASS at 222,906 tokens (55.4s), 46.97 GiB wired, 0.0 MiB swap-out; Track B v2 (observed --reasoning-budget 3072): 5/8 Coding, 6/6 Math, 6/6 Tools, 4/4 Long Context @ 169.66 short / 141.43 LC tok/s. 128K verified 2/2 on v26.12.1 (155.2/2,944 & 132.6/2,739). Open in local-ai-registry #651.",
+    "track_b_notes": "256K Dec 7 1207 MTP (v26.12.2): 6/6 x2 at 186.0/4,593 & 150.5/4,694 (0.0 MiB swap). Prior MTP (#651): 256K kit_needle PASS at 222,906 tokens (55.4s), 46.97 GiB wired, 0.0 MiB swap; Track B v2 (observed --reasoning-budget 3072): 5/8 Coding, 6/6 Math, 6/6 Tools, 4/4 Long Context @ 169.66 short / 141.43 LC tok/s.",
     "swap_out_mib": 0.0,
-    "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
+    "swap_out_note": "0.0 MiB vm_stat swap-out across all 256K & 128K runs on M5 Max 128 GB"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

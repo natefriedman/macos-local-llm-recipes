@@ -1,19 +1,21 @@
 # Engine Guide: `oMLX` (Apple Silicon MLX Server)
 
-**Difficulty:** 🟡 Moderate (3 minutes, Python 3.13 + `uv`) · **Pinned Versions:** `v0.8.0` and `v0.8.4` · **Upstream:** [jundot/omlx](https://github.com/jundot/omlx)
+**Difficulty:** 🟡 Moderate (3 minutes, Python 3.13 + `uv`) · **Pinned Versions:** `v0.8.0`, `v0.8.4`, `v0.8.5`, & `v0.8.6rc1` · **Upstream:** [jundot/omlx](https://github.com/jundot/omlx)
 
-`oMLX` powers our #1 128 GB daily driver (`Qwen3.8-Flash-Next`), `HY-4.0-Flash 220B + 64B SSD Engram`, `GLM-5.3-Flash 320B`, `Swift-1.5-27B`, `Qwen3.8-27B`, `Gemma 4 26B`, and our 16 GB `Qwen3.5-9B` (+65% over `llama.cpp`) and `Ornith-1.5-9B` recipes.
+`oMLX` powers our #1 128 GB daily driver (`Qwen3.8-Flash-Next`), `Qwen4-35B-A3B` (`93.4` 3-seed Track B & `6,142 tok/s` 128K prefill + Vision), `HY-4.0-Flash 220B + 64B SSD Engram`, `GLM-5.3-Flash 320B`, `Swift-1.5-27B`, `Qwen3.8-27B`, `Gemma 4 26B`, and our 16 GB `Qwen3.5-9B` (+65% over `llama.cpp`) and `Ornith-1.5-9B` recipes.
 
 ---
 
-## Pinned Versions Tested (`0.8.0` vs. `0.8.4`)
+## Pinned Versions Tested (`0.8.0`, `0.8.4`, `0.8.5`, & `0.8.6rc1`)
 
-Our recipes pin **`oMLX 0.8.0`** and **`oMLX 0.8.4`** in separate virtual environments so each launch matches the exact verified build:
+Our recipes pin each `oMLX` release in its own virtualenv so every launch matches the exact verified build:
 
 | Version | Use For These Recipes | Verified Scope |
 | :---: | :--- | :--- |
 | **`oMLX 0.8.0`** | `Qwen3.8-Flash-Next` (`128K` / `256K` / persistent SSD cache), `GLM-5.3-Flash 320B`, `Qwen3.8-27B` | Verified `0`-swap compliance (`#568` & `#577` merged), `107.9 tok/s` peak on `Flash-Next`, and `31.7–37.9 tok/s` 128K lab decode on `GLM-5.3-Flash 320B`. |
 | **`oMLX 0.8.4`** | `HY-4.0-Flash 220B`, `Swift-1.5-27B`, `Gemma 4 26B`, `Inkling-2-Mini oQ4e`, 16 GB `Qwen3.5-9B`, `Ornith-1.5-9B`, & `Bolt-E4B` (`16 GB` + `8 GB`) | Adds `HY-4.0` DFly2 + Engram SSD offload, `VLM MTP` for Gemma 4, DFlash drafters, TurboQuant 4-bit KV (`TQ4`), and full `1×128K` 16 GB serving. |
+| **`oMLX 0.8.5`** | `Qwen4-35B-A3B oQ4e-mtp` (`1207` MTP & prior MTP) + `Cortheon v2.11.0+` (`28/30` AIME) | `152.0–186.4 / 5,593` (`n=2`), **`93.4` (`66/72`)** 3-seed Track B + Vision + `48/48` clean soak (`0.0 MiB` swap). Requires `xgrammar` in the venv. |
+| **`oMLX 0.8.6rc1`** | `Qwen4-35B-A3B oQ4e` + `incoai` / `RadixArk` DFlash2 | Peak **`5,970–6,142 tok/s`** 128K prefill (`incoai` DF2) and **`56/56` (`100%`)** clean 15m soaks on both DFlash2 drafters (`0.0 MiB` swap). |
 
 ---
 
@@ -48,6 +50,20 @@ uv venv --python python3.13 ~/runtimes/omlx-0.8.4/venv
 uv pip install --python ~/runtimes/omlx-0.8.4/venv/bin/python \
   ~/runtimes/omlx-0.8.4/downloads/omlx-0.8.4-cp313-cp313-macosx_15_0_universal2.whl
 ```
+
+### Install `oMLX 0.8.5` (SHA-256 Verified, for `Qwen4-35B-A3B`)
+```bash
+mkdir -p ~/runtimes/omlx-0.8.5/downloads
+curl -fL "https://github.com/jundot/omlx/releases/download/v0.8.5/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl" \
+  -o ~/runtimes/omlx-0.8.5/downloads/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl
+echo "435da683ba7d7ddefff139042b8efa8a1595be99dd5788527833b7f2010c8859  $HOME/runtimes/omlx-0.8.5/downloads/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl" | shasum -a 256 -c -
+
+uv venv --python python3.13 ~/runtimes/omlx-0.8.5/venv
+uv pip install --python ~/runtimes/omlx-0.8.5/venv/bin/python \
+  ~/runtimes/omlx-0.8.5/downloads/omlx-0.8.5-cp313-cp313-macosx_15_0_universal2.whl xgrammar
+```
+
+*(For optional `oMLX 0.8.6rc1` DFlash2 runs: wheel `omlx-0.8.6rc1-cp313-cp313-macosx_15_0_universal2.whl`, SHA-256 `1da6257cf12d5e3e9040ee554a50bbdba27b82ba16255a0aaaa2eefe0c3b67a8`.)*
 
 ---
 

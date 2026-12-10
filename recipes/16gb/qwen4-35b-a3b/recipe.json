@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "id": "16gb/qwen4-35b-a3b",
+  "tier": "16gb",
+  "title": "Qwen4-35B-A3B (`UD-IQ1_S` + SSD-Lazy PLE + `RB=2048` · 128K)",
+  "badge": "🔥 First Qwen4-35B 128K on 16 GB (`32.0 tok/s` · `88.6` 3-Seed · `17/17` Soak · `0.0 MiB` Swap)",
+  "model_family": "Alibaba Qwen4-35B-A3B (35B total, 3B active MoE with Per-Layer Embeddings)",
+  "served_alias": "Qwen4-35B-A3B",
+  "quantization": "Unsloth UD-IQ1_S GGUF + SSD-lazy CPU PLE (`-ot per_layer_token_embd=CPU`) + q4_0 KV",
+  "engine": "llama.cpp",
+  "engine_version": "b13007+",
+  "context_tokens": 131072,
+  "slots": 1,
+  "vision": false,
+  "download_gib": 19.8,
+  "peak_rss_gib": 10.29,
+  "zero_sudo": true,
+  "measured_on": "Apple M1 Pro 16 GB (16-core GPU, 168.6 GB/s measured)",
+  "provenance": "Physically measured on 16 GB M1 Pro",
+  "chip_notes": "Works across **16 GB M1–M5 Macs** on AC power with weights stored on the internal SSD (`~19.8 GiB` download; lazy mmap keeps resident RSS at `10.14–10.29 GiB` inside the ~10.67 GiB default GPU budget with `0.0 MiB` swap-out). Close heavy browser tabs before loading. For 48–64 GB+ Macs, step up to `UD-Q4_K_M` / `oQ4e-mtp` in `recipes/48gb-64gb/`.",
+  "weights": [
+    {
+      "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+      "revision": "85a51187d937d87d799be9a10fa30732ee31432c",
+      "files": [
+        "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00001-of-00002.gguf",
+        "UD-IQ1_S/Qwen4-35B-A3B-UD-IQ1_S-00002-of-00002.gguf"
+      ],
+      "local_subdir": "qwen4-35b-a3b-ud-iq1s"
+    }
+  ],
+  "sampling": {
+    "temperature": 1.0,
+    "top_p": 0.95,
+    "top_k": 20,
+    "min_p": 0.0,
+    "presence_penalty": 0.0,
+    "reasoning_budget": 2048,
+    "notes": "Enforces --reasoning-budget 2048 in launch.sh (REASONING_BUDGET=2048 default). Uncapped runs failed the 15m soak visible-answer gate (12/15, 3 empty turns); RB=2048 cleared 17/17 (100%) visible turns and 88.6 (73/84, 0 trunc) 3-seed Track B."
+  },
+  "metrics": {
+    "gates_passed": "6/6 ×2 (128K uncapped) + RB=2048 15m soak + 3-seed Track B",
+    "decode_tps": 32.0,
+    "decode_range_tps": "31.9–32.0 (n=2)",
+    "prefill_tps": 270,
+    "prefill_range_tps": "269–271 (n=2)",
+    "peak_rss_gib": 10.29,
+    "swap_growth_mib": 0.0,
+    "soak": "15-min soak passed with RB=2048 (17/17 valid visible turns, 100%, 31.3 tok/s median, 0 request errors, 0 empty turns, 10.14 GiB RSS, 0.0 MiB swap-out; note uncapped arm returned 12/15 visible replies)",
+    "soak_visible_answers": "17/17 (100%)",
+    "track_b_suite": "Track B (16 GB, 3-seed 84 tasks, RB=2048)",
+    "track_b_score": 88.6,
+    "track_b_raw": "73/84 (3-seed, 0 truncations)",
+    "track_b_notes": "3-seed 84-task AST-graded Track B with --reasoning-budget 2048: Coding 66.7%, Tools 100.0%, Math 87.5%, Long Context 100.0%, 0 truncations, 543.8 avg tok/task, 0.0 MiB swap-out. Note: 2/2 6/6 qualification ran uncapped in R12 (32.0/271 & 31.9/269, 0.0 MiB swap); launch.sh enforces --reasoning-budget 2048.",
+    "swap_out_mib": 0.0,
+    "swap_out_note": "0.0 MiB vm_stat swap-out across both 128K qualification passes, 3-seed 84-task Track B, and 15m RB=2048 soak on M1 Pro 16 GB"
+  },
+  "last_verified": "2026-12-07"
+}

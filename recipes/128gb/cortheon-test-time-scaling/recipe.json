@@ -3,8 +3,8 @@
   "id": "128gb/cortheon-test-time-scaling",
   "tier": "128gb",
   "title": "Cortheon Test-Time Compute Scaling (ReasonForge v5, CodeForge v8 & SpecVerify)",
-  "badge": "🧪 30/30 AIME 2025 · 26/32 LiveCodeBench v6 Hard · 29/30 SpecVerify",
-  "model_family": "Qwen3.8-Flash-Next oQ4e + Inkling-2-Mini EXL3 + ashhart/Cortheon@8b06d65",
+  "badge": "🧪 30/30 AIME 2025 · 28/30 Qwen4-35B AIME · 26/32 LCB v6 Hard · 29/30 SpecVerify",
+  "model_family": "Qwen3.8-Flash-Next oQ4e + Qwen4-35B-A3B oQ4e + Inkling-2-Mini EXL3 + ashhart/Cortheon (@8b06d65 & v2.11.0+ @39ffb57)",
   "served_alias": "Qwen3.8-Flash-Next-oQ4e-mtp + Inkling-2-Mini-EXL3",
   "quantization": "4-bit oQ4e (verifier) + 2.49 bpw EXL3 (drafter)",
   "engine": "oMLX + TensorFold + Cortheon",
@@ -39,8 +39,11 @@
   "metrics": {
     "aime25_flash_next": "30/30 (100.0%, +16/-0 vs 14/30 vanilla)",
     "aime25_specverify": "29/30 (96.7%, 14/14 drafter precision, 9.13s accept wall)",
+    "aime25_qwen4_35b": "28/30 (93.3%, +13/-0 vs 15/30 vanilla, p=0.000244***, 136.2s avg, 0 swapouts, Cortheon v2.11.0+ @39ffb57)",
     "aime25_inkling_exl3": "25/30 (83.3%, +16/-0 vs 9/30 vanilla, 61.7s avg, 0 swapouts)",
+    "aime25_nemotron_lightning": "17/30 (56.7% vs 11/30 vanilla, 86.8s avg)",
     "livecodebench_v6_hard": "26/32 (81.25%, +7/-0 vs 19/32 vanilla, 132.1s avg)",
+    "livecodebench_v6_hard_qwen4_35b": "18/32 (56.25%, +13/-2 vs 7/32 vanilla, p=0.0074**, 118.0s avg, 0 swapouts, Cortheon v2.11.0+ @39ffb57)",
     "bigcodebench_hard": "9/30 (30.0%, +2/-0 vs 7/30 vanilla)",
     "decode_tps": 124.5,
     "prefill_tps": 2625,
@@ -49,5 +52,5 @@
     "swap_out_mib": 0.0,
     "swap_out_note": "0.0 MiB vm_stat swap-out on M5 Max 128 GB"
   },
-  "last_verified": "2026-12-05"
+  "last_verified": "2026-12-10"
 }

@@ -1,17 +1,19 @@
-# Nemotron-3.5-Bolt-74B-A9B (`24GB` Quant · 256K)
+# Nemotron-3.5-Bolt-74B-A9B (`24GB` Quant + `RB=3072` · 256K)
 
-> **🧩 74B Hybrid Architecture at Full 256K**  
+> **🧩 74B Hybrid Architecture at Full 256K (`90.3` 3-Seed Track B · `55.5 tok/s` med · `6/6` Clean Soak · `0.0 MiB` Swap-Out)**  
 > **Minimum Mac Memory:** `48GB-64GB` · **Verification:** Measured on 128 GB M5 Max · Fits 48–64 GB+ Macs · **Setup:** 🟢 Easy (5 min · Homebrew `llama.cpp`)
 
 ---
 
 ## Plain-English Summary
 
-First Apple Silicon recipe for NVIDIA's 74B hybrid Bolt model at full `256K` context (`21 GiB` download). On **`llama.cpp b12843` Metal**, it jumped **+2.85× in decode and +3.57× in prefill** over `b12600`, qualifying `6/6 ×2` cleanly at **`55.8 tok/s` / `685 tok/s` prefill** (~42 words/sec, faster than reading!) with `0.0 MiB` swap on M5 Max.
+First Apple Silicon recipe for NVIDIA's 74B hybrid Bolt model at full `256K` context (`21 GiB` download). On **`llama.cpp b12843` Metal**, it jumped **+2.85× in decode and +3.57× in prefill** over `b12600`, qualifying `6/6 ×2` cleanly at **`55.5 tok/s` median (`55.1–55.8`, `n=2`) / `675 tok/s` (`664–685`) prefill** with `0.0 MiB` swap-out on M5 Max.
+
+Adding `--reasoning-budget 3072` (baked into `launch.sh`) lifted intelligence from `80.2` (`18/24`, `6` truncations uncapped) to **`90.3` (`63/72`, `1` truncation) across a full 3-seed 72-task Track B v2 run** (`55.85` short / `44.73` LC tok/s, `0.0 MiB` swap-out), and a clean `b12843` 15-minute soak passed **`6/6` (`100%`) valid visible turns** with `0` errors and `0.0 MiB` swap-out.
 
 | At a Glance | Details |
 | :--- | :--- |
-| **What It Feels Like** | Faster than reading (`55.8 tok/s`, ~42 words/sec on M5 Max with `llama.cpp b12843`) |
+| **What It Feels Like** | Faster than reading (`55.1–55.8 tok/s`, ~42 words/sec on M5 Max with `llama.cpp b12843`) |
 | **Context Memory** | 256K (~600 pages) |
 | **Multitasking Headroom** | 🟡 Moderate on 48 GB; 🟢 Plenty on 64 GB+ |
 | **Download Size** | `~21.0 GiB` *(keep ≥ 20 GiB extra SSD free)* |
@@ -47,22 +49,21 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 ## Verified Benchmark Metrics
 
-- **Measured Hardware:** Apple M5 Max 128 GB (40-core GPU, 524.6 GB/s measured) (`iogpu.wired_limit_mb=0`, AC power, zero `sudo` tweaks)
+- **Measured Hardware:** Apple M5 Max 128 GB (40-core GPU, `524.6 GB/s` measured, `iogpu.wired_limit_mb=0`, AC power, zero `sudo` tweaks)
 
 | Metric | Measured Result |
 | :--- | :--- |
-| **6-Gate Qualification** | **`6/6 ×2` + compliance** (`55.1 / 55.8` ×2; compliance `54.9 / 647`, `0.0 MiB` swap-out) |
-| **15-Min Endurance Soak** | **Incomplete (`4/6` passed, `0` request errors, `1` quality failure, time budget expired)** — `launch.json` referenced `b12600` (no build line logged in `server.log`); `0.0 MiB` swap-out (see [CORRECTIONS.md](../../../CORRECTIONS.md)) |
-| **Decode Speed (`b12843`)** | **`55.8 tok/s`** (`55.1–55.8` across 2 passes; `b12600` was `19.6 tok/s`) |
-| **Prefill Speed (`b12843`)** | **`685 tok/s`** (`647` compliance; `b12600` was `197 tok/s`) |
-| **Intelligence (Track B v2, uncapped)** | **`80.2`** (`18/24`, `53.9` short / `43.4` LC tok/s; `launch.sh` defaults `--reasoning-budget 3072` via `REASONING_BUDGET`, set `0` for uncapped) |
-| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** |
+| **6-Gate Qualification (`b12843`)** | **`6/6 ×2` + compliance** — Pass 1: `55.1 / 664` · Pass 2: `55.8 / 685` (median **`55.5 / 675`**) · compliance `54.9 / 647` · `0.0 MiB` swap-out |
+| **15-Min Endurance Soak (`b12843`, `2026-12-07`)** | **PASSED (`6/6` valid visible turns = `100%`, `5` pairs, `0` request errors, `0` quality failures, `0.0 MiB` swap-out)** *(supersedes earlier `b12600` `4/6` soak logged in [CORRECTIONS.md](../../../CORRECTIONS.md))* |
+| **3-Seed Track B v2 (`72` tasks, `RB=3072`)** | **`90.3`** (**`63/72`**, `1` truncation @ **`55.85`** short / **`44.73`** LC tok/s, `0.0 MiB` swap-out) *(uncapped single-seed was `80.2`, `18/24`, `6` truncations)* |
+| **macOS Swap-Out (`vm_stat`)** | **`0.0 MiB`** across qualification, compliance, soak, and 3-seed Track B |
 
 ---
 
 ## Technical Details & Why These Settings Work
 
 - `-b 4096 -ub 2048 --poll 0`: stable 256K hybrid state residency with zero swap.
+- `--reasoning-budget 3072` (default in `launch.sh`; override with `REASONING_BUDGET=0` for uncapped): clears `90+` 3-seed AST intelligence by preventing mid-answer reasoning cutoffs.
 
 ### Exact Pinned Checkpoints
 
@@ -72,6 +73,6 @@ Open **[http://127.0.0.1:8080](http://127.0.0.1:8080)** in Safari or Chrome to c
 
 ### Verify on Your Own Mac
 ```bash
-macos-llm-bench readiness --base-url http://127.0.0.1:8080/v1 --context-tokens 65536
+macos-llm-bench check --base-url http://127.0.0.1:8080/v1
 macos-llm-bench track-b-frontier --base-url http://127.0.0.1:8080/v1
 ```

@@ -17,6 +17,7 @@
 | 📷 **Instant Tiny Helper & Vision (Images)** | **[LFM3-VL-2B (`QAD-Q4_0`)](lfm3-vl-2b/README.md)** | 🟢 Easy (`llama.cpp`) | **Blink-and-it's-done** (`110.2 tok/s`, ~82 words/s) | 🟢 Plenty of room (`3.1 GiB`) | `50.0` (100% Tools + Vision) |
 | 🧠 **Highest-Accuracy Gemma / 26B MoE** | **[Gemma 4 26B-A4B (`IQ3_S` / `IQ2_M`)](gemma-4-26b-a4b/README.md)** | 🟢 Easy (`llama.cpp`) | **Steady reading pace** (`24.5–28.6 tok/s`, ~18–21 words/s) | 🟠 Close heavy tabs (`10.1–11.1 GiB`) | **`96.9`** (`27/28`) |
 | 🪶 **Low-RAM Qwen 9B (with Thinking Budget)** | **[Qwen3.5-9B (`oMLX 4-bit`)](qwen3.5-9b/README.md)** | 🟡 Moderate (`oMLX`) | **Faster than reading** (`33.9 tok/s`, ~25 words/s) | 🟢 Plenty of room (`5.4 GiB`) | **`87.5`** (`24/28`, `TB=2048`) |
+| 🔥 **128K `Qwen4-35B-A3B` on 16 GB (`0.0 MiB` Swap)** | **[Qwen4-35B-A3B (`UD-IQ1_S` + Lazy PLE)](qwen4-35b-a3b/README.md)** | 🟢 Easy (`llama.cpp b13007+`) | **Faster than reading** (`32.0 tok/s`, `17/17` soak) | 🟠 Close heavy tabs (`10.2 GiB` RSS, `19.8 GiB` SSD) | **`88.6`** (3-seed `73/84`, `RB=2048`) |
 | 🔥 **35B MoE 100% on GPU** | **[Ornith-1.5-35B-A3B (`IQ2_XXS`)](ornith-1.5-35b-a3b/README.md)** | 🟢 Easy (`llama.cpp`) | **Faster than reading** (`41.2 tok/s`, ~31 words/s) | 🟡 Chrome + VS Code OK (`6.9 GiB`) | **`84.4`** (`23/28`, `RB=2048`) |
 | 🎯 **Compact Coding/Math Ace (`2×64K` / `128K`)** | **[Nemotron-3.5-Bolt-E4B (`Q4_0`)](nemotron-3.5-bolt-e4b/README.md)** · **[`oMLX` 128K](nemotron-3.5-bolt-e4b-omlx/README.md)** | 🟢 Easy / 🟡 `oMLX` | **Faster than reading** (`44.4–46.7 tok/s`) | 🟢–🟡 `4.86–6.64 GiB` RSS | **`90.6`** (`llama`) / `84.4` (`oMLX`) |
 | 🧩 **128K `Inkling-2-Mini` on 16 GB** | **[Inkling-2-Mini (`Ora 2.4 bpw` · 128K)](inkling-2-mini-ora/README.md)** | 🟢 Easy (`llama.cpp`) | **Steady reading pace** (`17.5 tok/s`, 15m soaked) | 🟠 Close heavy tabs (`9.8 GiB`) | **`81.2`** (`24/28`, `0` truncs!) |
@@ -42,11 +43,12 @@ Every recipe in this folder fits inside the **same `~10.67 GiB` default GPU cap*
 
 ---
 
-## Complete Verified 16 GB Roster (All 12 Passed `6/6` Qualification Gates — Core Suite Merged in `local-ai-registry #579`)
+## Complete Verified 16 GB Roster (All 13 Passed `6/6` Qualification Gates — Core Suite Merged in `local-ai-registry #579`)
 
 | Recipe | Engine | Quant | Context | Decode (tok/s) | Prefill (tok/s) | Peak RSS | Download Size | Track B (28 tasks) |
 | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
 | **[groot-19b-a3b](groot-19b-a3b/README.md)** ★ | `llama.cpp b12843` | `Q4_0` (`q4_0` KV) | `128K` | **`47.6`** | `169` | `7.31 GiB` | `10.3 GiB` | **`100.0`** (`28/28`) |
+| **[qwen4-35b-a3b](qwen4-35b-a3b/README.md)** ★ | `llama.cpp b13007+` | `UD-IQ1_S` + SSD-Lazy PLE (`RB=2048`) | `128K` | **`32.0`** | `270` | `10.29 GiB` | `19.8 GiB` | **`88.6`** (3-seed `73/84`, `17/17` soak, `0.0 MiB` swap) |
 | **[lfm2.5-24b-a2b](lfm2.5-24b-a2b/README.md)** ★ | `llama.cpp b12600/b12843` | `QAD-Q2_K_L` (`q8_0`/`q4_0` KV) | `128K` | **`62.1`** | `292–315` | `4.75–10.41 GiB` | `8.9 GiB` | **`90.6`** (`25/28`) |
 | **[lfm3-vl-2b](lfm3-vl-2b/README.md)** ★ | `llama.cpp b12600` | `QAD-Q4_0` + Vision | `2×125K` | **`110.2`** | **`592`** | `3.13 GiB` | `1.9 GiB` | `50.0` (`15/28`, 100% Tools) |
 | **[gemma-4-26b-a4b](gemma-4-26b-a4b/README.md)** ★ | `llama.cpp b12600` | `UD-IQ3_S` (`ncmoe 6`) / `UD-IQ2_M` | `2×64K` | `25.5` / `28.6` | `80` / `86` | `11.1` / `10.2 GiB` | `10.6` / `9.2 GiB` | **`96.9`** / `93.8` |

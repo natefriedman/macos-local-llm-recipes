@@ -44,7 +44,7 @@ TIER_META: dict[str, dict[str, Any]] = {
         "measured_on_tier": True,
         "gpu_budget": "~10.7 GiB",
         "practical_note": (
-            "All 12 recipes were physically measured on a 16 GB M1 Pro (168.6 GB/s) under default "
+            "All 13 recipes were physically measured on a 16 GB M1 Pro (168.6 GB/s) under default "
             "macOS GPU caps (zero sudo). Watch individual vm_stat swap-out badges on tight 26B/256K configs."
         ),
         "merged_pr": "https://github.com/sybil-solutions/local-ai-registry/pull/579",
@@ -210,6 +210,95 @@ OOTB_SMALL_MAC_BASELINES: list[dict[str, Any]] = [
         "swap_mib": 123.94,
         "status": "warn",
         "finding": "Auto-fit shrank context to 4,096 tokens while hitting 123.94 MiB swap-outs on load + 3 short turns.",
+    },
+    {
+        "host": "M2 Air 8 GB",
+        "incumbent": "llama-server b12843 (zero flags vs tuned)",
+        "model": "Granite-4.2-3B (Q4_0, 2026-12-07)",
+        "default_cfg": "stock: n_slots=4, n_ctx_slot=27904 vs tuned: -c 32768 -np 1 -ctk q4_0 -ctv q4_0 -fa on",
+        "gates": "stock 4/6 (abort) → tuned 6/6 PASS",
+        "visible_turns": "stock 2/2 → tuned 4/4",
+        "speed": "tuned 26.81 tok/s (26.57–27.05, n=2)",
+        "swap_mib": 196.62,
+        "status": "bad",
+        "finding": "Zero-flag stock aborted at 196.62 MiB swap-out on the 5,439-tok context gate; tuned flags passed 6/6 with 4/4 visible replies, 334.77 tok/s prefill, and 0.0 MiB swap-out.",
+    },
+]
+
+# Physically measured sandboxed completed-work controls (2026-12-05–2026-12-06, n=6 multi-file Python micro-repos,
+# macOS sandbox-exec, deadline=120s, max_attempts=3, max_tokens=8192). Accuracy differences at n=6 are statistical ties (p=0.0625–1.0).
+COMPLETED_WORK_CLOUD_CONTROLS: list[dict[str, Any]] = [
+    {
+        "endpoint": "Local M5 Max — Qwen4-35B-A3B (Splash 1.7.6 + DFlash2)",
+        "reasoning": "TB=3072 (bounded)",
+        "passed": "5/6",
+        "wall": "18.4 s (7.1–55.7 s)",
+        "visible_ttft": "11.4 s",
+        "status": "ok",
+        "note": "0 empty patches, 0.0 MiB swap-out (-44.4% median wall vs uncapped 4/6 at 33.0 s).",
+    },
+    {
+        "endpoint": "Local M5 Max — Qwen4-35B-A3B (Splash 1.7.6 + DFlash2)",
+        "reasoning": "Uncapped default",
+        "passed": "4/6",
+        "wall": "33.0 s (8.7–93.7 s)",
+        "visible_ttft": "13.6 s",
+        "status": "warn",
+        "note": "2 retries burned all 8,192 tokens inside <think> leaving empty patches.",
+    },
+    {
+        "endpoint": "Direct OpenAI — gpt-6.2-sol",
+        "reasoning": "Default",
+        "passed": "5/6",
+        "wall": "17.1 s (10.0–51.2 s)",
+        "visible_ttft": "3.4 s",
+        "status": "ok",
+        "note": "0 timeouts ($0.189 total); vs M5 Qwen4 TB=3072 exact McNemar p=1.0 (tie).",
+    },
+    {
+        "endpoint": "Direct Anthropic — claude-opus-5-5",
+        "reasoning": "Default",
+        "passed": "5/6",
+        "wall": "28.4 s (16.8–89.4 s)",
+        "visible_ttft": "4.0 s",
+        "status": "ok",
+        "note": "0 timeouts; identical 5/6 pass/fail pattern to M5 Qwen4 TB=3072 (p=1.0).",
+    },
+    {
+        "endpoint": "Direct Anthropic — claude-sonnet-5-5 / haiku-5-5",
+        "reasoning": "Default",
+        "passed": "4/6 each",
+        "wall": "18.5 s / 20.4 s",
+        "visible_ttft": "1.1 s / 6.4 s",
+        "status": "ok",
+        "note": "0 timeouts; vs M5 Qwen4 TB=3072 exact McNemar p=1.0 (tie).",
+    },
+    {
+        "endpoint": "Direct OpenAI — gpt-6-luna",
+        "reasoning": "Default",
+        "passed": "4/6",
+        "wall": "11.9 s (5.8–35.4 s)",
+        "visible_ttft": "5.2 s",
+        "status": "ok",
+        "note": "Fastest Cloud median wall ($0.011); vs M5 Qwen4 TB=3072 p=1.0 (tie).",
+    },
+    {
+        "endpoint": "OpenRouter Google — gemini-4-neon",
+        "reasoning": "effort=\"low\" (vs uncapped default)",
+        "passed": "6/6 (was 2/6)",
+        "wall": "39.4 s (was 120.1 s)",
+        "visible_ttft": "20.0 s (was 32.8 s)",
+        "status": "ok",
+        "note": "Default uncapped burned 8,192 tok in reasoning on 4/4 failures; effort=\"low\" cut wall -67.2% and hit 6/6 (p=1.0 vs M5).",
+    },
+    {
+        "endpoint": "OpenRouter Google — gemini-4-hydrogen",
+        "reasoning": "effort=\"low\" (vs uncapped default)",
+        "passed": "4/6 (was 3/6)",
+        "wall": "19.0 s (was 81.1 s)",
+        "visible_ttft": "6.7 s (was 21.9 s)",
+        "status": "ok",
+        "note": "Same uncapped 8,192-tok reasoning burnout on default; effort=\"low\" cut wall -76.6% (p=1.0 vs M5).",
     },
 ]
 
@@ -441,6 +530,7 @@ def build_records() -> dict[str, Any]:
         "tiers": TIER_META,
         "m5_reference_ids": list(M5_REFERENCE_IDS),
         "ootb_small_mac_baselines": OOTB_SMALL_MAC_BASELINES,
+        "completed_work_cloud_controls": COMPLETED_WORK_CLOUD_CONTROLS,
         "recipes": recipes,
     }
 
@@ -865,7 +955,7 @@ def render_html(records_doc: dict[str, Any]) -> str:
     <div id="cards" class="grid"></div>
 
     <section class="ref-strip" aria-label="Measured Out-of-the-Box 8 GB and 16 GB Baselines">
-      <h2>Why Tuned Flags Matter: Measured Out-of-the-Box 8 GB &amp; 16 GB Reality (2026-12-05)</h2>
+      <h2>Why Tuned Flags Matter: Measured Out-of-the-Box 8 GB &amp; 16 GB Reality (2026-12-05&ndash;2026-12-07)</h2>
       <p>
         Physically measured on AC power with unmodified official <strong>Ollama v0.40.21</strong> (zero env overrides) and stock zero-flag
         <strong>llama-server</strong> using our <code>128 MiB</code> <code>vm_stat</code> swap-out watchdog.
@@ -891,11 +981,36 @@ def render_html(records_doc: dict[str, Any]) -> str:
       </div>
     </section>
 
+    <section class="ref-strip" aria-label="Sandboxed Local vs Cloud API Controls">
+      <h2>Sandboxed Completed-Work Controls: Local M5 Max vs. Cloud APIs (<code>n=6</code>, 2026-12-05&ndash;2026-12-06)</h2>
+      <p>
+        Identical 6 multi-file Python bug-fix micro-repos graded inside macOS <code>sandbox-exec</code> (public + hidden unit tests,
+        <code>deadline=120s</code>, <code>max_attempts=3</code>, <code>max_tokens=8192</code>).
+        Both local and Cloud reasoning models hit the same <code>8,192</code>-token uncapped thinking trap until bounded.
+        <em>Statistical note: at <code>n=6</code>, all accuracy differences across local and Cloud endpoints are statistical ties (exact McNemar <code>p = 0.0625&ndash;1.0</code>).</em>
+      </p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Model / Endpoint</th>
+              <th>Reasoning Config</th>
+              <th>Pass (<code>k/6</code>)</th>
+              <th>Median Wall (Range)</th>
+              <th><code>visible_ttft</code></th>
+              <th>Observed Notes</th>
+            </tr>
+          </thead>
+          <tbody id="cloud-ctrl-body"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="ref-strip" aria-label="M5 Max 128 GB Reference Rows">
       <h2>M5 Max 128 GB Reference Ceiling (5 Anchor Rows)</h2>
       <p>
         Physically measured upper-bound reference points on Apple M5 Max 128 GB (<code>524.6 GB/s</code>, default <code>iogpu.wired_limit_mb=0</code>).
-        Direct Cloud API, LM Studio, and <code>llama.app</code> GUI deltas appear only once matched receipts are committed.
+        <em>LM Studio and <code>llama.app</code> GUI remain omitted until directly measured.</em>
       </p>
       <div class="table-wrap">
         <table class="ref-table">
@@ -906,7 +1021,7 @@ def render_html(records_doc: dict[str, Any]) -> str:
               <th>Context</th>
               <th>Decode / Prefill</th>
               <th>Track B / Benchmark</th>
-              <th>Swap-Out (`vm_stat`)</th>
+              <th>Swap-Out (<code>vm_stat</code>)</th>
             </tr>
           </thead>
           <tbody id="m5-ref-body"></tbody>
@@ -1155,6 +1270,21 @@ def render_html(records_doc: dict[str, Any]) -> str:
         `).join("");
       }}
 
+      function renderCloudControls() {{
+        const elCloud = document.getElementById("cloud-ctrl-body");
+        if (!elCloud || !Array.isArray(DATA.completed_work_cloud_controls)) return;
+        elCloud.innerHTML = DATA.completed_work_cloud_controls.map(row => `
+          <tr>
+            <td><strong>${{esc(row.endpoint)}}</strong></td>
+            <td><code>${{esc(row.reasoning)}}</code></td>
+            <td><span class="b4 ${{esc(row.status)}}">${{esc(row.passed)}}</span></td>
+            <td>${{esc(row.wall)}}</td>
+            <td>${{esc(row.visible_ttft)}}</td>
+            <td style="max-width:340px">${{esc(row.note)}}</td>
+          </tr>
+        `).join("");
+      }}
+
       function renderM5Reference() {{
         const refs = DATA.m5_reference_ids
           .map(id => DATA.recipes.find(r => r.id === id))
@@ -1183,6 +1313,7 @@ def render_html(records_doc: dict[str, Any]) -> str:
       }});
 
       renderOotbBaselines();
+      renderCloudControls();
       renderM5Reference();
       render();
     }})();

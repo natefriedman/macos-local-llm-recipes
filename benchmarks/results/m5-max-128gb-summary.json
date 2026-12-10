@@ -45,25 +45,37 @@
     },
     {
       "recipe_id": "48gb-64gb/qwen4-35b-a3b",
-      "model": "Qwen4-35B-A3B UD-Q4_K_M + DFlash2 (resident PLE, TB=3072)",
-      "engine": "Splash 1.7.6",
-      "context": "128K (256K option)",
-      "gates": "6/6 x2 (128K) + 6/6 (256K) + 15m soak (#651)",
-      "lab_decode_tps": 213.9,
-      "lab_prefill_tps": 4200,
+      "model": "Qwen4-35B-A3B UD-Q4_K_M + incoai DFlash2 (resident PLE, TB=3072)",
+      "engine": "Splash 1.8.0 (also 1.7.8 & 1.7.6)",
+      "context": "128K int8 / 256K nvfp4",
+      "gates": "6/6 x2 + 15m soaks (48/48 128K int8 & 32/32 256K nvfp4)",
+      "lab_decode_tps": 164.4,
+      "lab_prefill_tps": 4373,
       "track_b_v2_seed42": 93.8,
-      "track_b_v2_3seed": null,
+      "track_b_v2_3seed": 91.3,
+      "pareto_champion": true
+    },
+    {
+      "recipe_id": "48gb-64gb/qwen4-35b-a3b-omlx",
+      "model": "Qwen4-35B-A3B oQ4e-mtp (Dec 7 1207 MTP, A8, Vision, TB=3072)",
+      "engine": "oMLX 0.8.5 (also 0.8.6rc1 + incoai DF2 6,142 pref)",
+      "context": "128K",
+      "gates": "6/6 x2 + 15m soaks (48/48 0.8.5 & 56/56 0.8.6rc1)",
+      "lab_decode_tps": 169.2,
+      "lab_prefill_tps": 5593,
+      "track_b_v2_seed42": null,
+      "track_b_v2_3seed": 93.4,
       "pareto_champion": true
     },
     {
       "recipe_id": "48gb-64gb/qwen4-35b-a3b-mlx-serve",
-      "model": "Qwen4-35B-A3B oQ4e-mtp (--mtp --ple-gpu, Vision)",
+      "model": "Qwen4-35B-A3B oQ4e-mtp (Dec 7 1207 MTP, --mtp --ple-gpu, Vision)",
       "engine": "mlx-serve 26.12.2",
       "context": "256K",
-      "gates": "6/6 (256K + 222.9K needle) + 128K x2 (#651)",
-      "lab_decode_tps": 134.5,
-      "lab_prefill_tps": 4131,
-      "track_b_v2_seed42": null,
+      "gates": "6/6 x2 (256K 1207 MTP) + 256K compliance (#651) + 15m soak (33/33)",
+      "lab_decode_tps": 168.3,
+      "lab_prefill_tps": 4644,
+      "track_b_v2_seed42": 90.6,
       "track_b_v2_3seed": null,
       "pareto_champion": true
     },
@@ -93,14 +105,14 @@
     },
     {
       "recipe_id": "24gb/inkling-2-mini-exl3",
-      "model": "Inkling-2-Mini EXL3 2.49 bpw + DFlash2 (TB=3072)",
-      "engine": "TensorFold 1.3.7",
+      "model": "Inkling-2-Mini EXL3 V2 2.67 bpw + DFlash2 (TB=3072)",
+      "engine": "TensorFold 1.4.2",
       "context": "256K",
-      "gates": "6/6 x2",
-      "lab_decode_tps": 145.7,
-      "lab_prefill_tps": 1864,
+      "gates": "6/6 x2 (1.4.2 V2) + 256K compliance (#654)",
+      "lab_decode_tps": 135.5,
+      "lab_prefill_tps": 1541,
       "track_b_v2_seed42": 90.6,
-      "track_b_v2_3seed": 90.3,
+      "track_b_v2_3seed": 92.0,
       "pareto_champion": true
     },
     {
@@ -226,13 +238,13 @@
     {
       "recipe_id": "32gb-36gb/nemotron-3.5-lightning-30b",
       "model": "Nemotron-3.5-Lightning-30B-A3B 4-bit + MTP (TB=4096)",
-      "engine": "TensorFold 1.3.7",
+      "engine": "TensorFold 1.4.2",
       "context": "256K",
-      "gates": "6/6 x2 + compliance (#638 merged) + 15m soak",
-      "lab_decode_tps": 288.9,
-      "lab_prefill_tps": 2213,
+      "gates": "6/6 x2 (1.4.2, 307.1 peak) + compliance (#638 merged) + 15m soak",
+      "lab_decode_tps": 266.2,
+      "lab_prefill_tps": 2198,
       "track_b_v2_seed42": 78.1,
-      "track_b_v2_3seed": null,
+      "track_b_v2_3seed": 75.0,
       "pareto_champion": true
     },
     {
@@ -249,20 +261,20 @@
     },
     {
       "recipe_id": "48gb-64gb/nemotron-3.5-bolt-74b-a9b",
-      "model": "Nemotron-3.5-Bolt-74B-A9B (24GB quant, TB=3072)",
+      "model": "Nemotron-3.5-Bolt-74B-A9B (24GB quant, RB=3072)",
       "engine": "llama.cpp b12843",
       "context": "256K",
-      "gates": "6/6 x2 + compliance + 15m soak",
-      "lab_decode_tps": 55.8,
-      "lab_prefill_tps": 685,
+      "gates": "6/6 x2 + compliance + 15m soak (6/6 valid)",
+      "lab_decode_tps": 55.5,
+      "lab_prefill_tps": 675,
       "track_b_v2_seed42": 80.2,
-      "track_b_v2_3seed": null,
+      "track_b_v2_3seed": 90.3,
       "pareto_champion": false
     }
   ],
   "cortheon_official_benchmarks": {
     "upstream_repo": "ashhart/Cortheon",
-    "upstream_commit": "8b06d65",
+    "upstream_commit": "8b06d65 (plus v2.11.0+ @39ffb57 for Qwen4-35B-A3B)",
     "results": [
       {
         "benchmark": "AIME 2025 (30)",
@@ -282,6 +294,14 @@
       },
       {
         "benchmark": "AIME 2025 (30)",
+        "arm": "Cortheon v2.11.0+ @39ffb57 (Qwen4-35B-A3B oQ4e, oMLX 0.8.5 c=4)",
+        "vanilla": "15/30 (50.0%)",
+        "cortheon": "28/30 (93.3%)",
+        "paired_delta": "+13 / -0",
+        "mcnemar_p": 0.000244
+      },
+      {
+        "benchmark": "AIME 2025 (30)",
         "arm": "ReasonForge v5 (Inkling-2-Mini EXL3, TensorFold c=8, 9.4 GiB)",
         "vanilla": "9/30 (30.0%)",
         "cortheon": "25/30 (83.3%)",
@@ -295,6 +315,14 @@
         "cortheon": "26/32 (81.25%)",
         "paired_delta": "+7 / -0",
         "mcnemar_p": 0.0156
+      },
+      {
+        "benchmark": "LiveCodeBench v6 Hard (32 ABC Hard)",
+        "arm": "Cortheon v2.11.0+ @39ffb57 (Qwen4-35B-A3B oQ4e, oMLX 0.8.5 c=4)",
+        "vanilla": "7/32 (21.9%)",
+        "cortheon": "18/32 (56.25%)",
+        "paired_delta": "+13 / -2",
+        "mcnemar_p": 0.0074
       },
       {
         "benchmark": "BigCodeBench-Hard v0.1.4 (30 instruct)",

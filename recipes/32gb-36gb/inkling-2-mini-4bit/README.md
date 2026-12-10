@@ -58,6 +58,7 @@ Connect Open WebUI, Cursor, Claude Code, Cline, or Python to `http://127.0.0.1:8
 
 ## Verified Variants
 
+- **`Splash 1.8.0` + `DFlash2` (`128K`, `TB=3072`, `2026-12-10`):** Using the same `mlx-community/Inkling-2-Mini-4bit@9c0e2960` + `incoai/Inkling-2-Mini-DFlash2@4f9088ea` weights on `Splash 1.8.0` (`--thinking-token-budget 3072`) scored **`88.9` (`62/72`, `1` trunc)** across 3-seed Track B v2 at **`176.3 tok/s` short / `155.31 tok/s` LC** (`+12%` decode and `+27%` LC decode over `mlx-serve 26.11.4`, `0.0 MiB` swap-out).
 - **`mlx-serve 26.11.4` + `DFlash2` Speed Variant (`130.7 tok/s` chain / `116.8 @64K` / `98.6 @116K` · `87.5` Track B `TB=3072` @ `153.8 / 119.5 tok/s` · 15-min soak passed):**
   Download `mlx-community/Inkling-2-Mini-4bit@9c0e2960609ba7cb40daf92c6f7bf8ed56e1dd62` (`16 GiB`) and `incoai/Inkling-2-Mini-DFlash2@4f9088ea66c21f2b99ed657d1941c306b03e84d2` (`0.94 GiB`), symlink the drafter into `<model>/drafter` (required by `plugins/inkling2`!), and launch:
   ```bash
